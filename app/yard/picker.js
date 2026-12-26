@@ -289,7 +289,10 @@ export class Picker {
     this.stage = el('div', { className: 'stage' }, this.view.dom);
     this.now = el('span', { className: 'now' });
     this.scale = el('span', { className: 'scale' });
-    this.stage.append(this.now, this.scale);
+    // Each plant grows from a random number. The button is on the picture, so that the change shows where the user looks.
+    const shuffle = button('Shuffle', () => { this.currentModel.setSeed(this.currentModel.seed + 1); this.reload(true); }, { className: 'shuffle', title: 'Grow another random plant of this species', ariaLabel: 'Shuffle: grow another random plant of this species' });
+    shuffle.insertAdjacentHTML('afterbegin', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3c5 0 7 10 12 10h3M3 17h3c2 0 3.5-1.6 4.8-3.6M13.5 9.8C14.8 8.2 16.2 7 18 7h3M18 4l3 3-3 3M18 14l3 3-3 3"/></svg>');
+    this.stage.append(this.now, this.scale, shuffle);
     this.years = el('div', { className: 'years' });
     this.band = el('canvas', { width: 365, height: 1, className: 'band' });
     this.slider = el('input', { type: 'range', min: 0, max: 364, step: 1, ariaLabel: 'Day of the year', oninput: () => { this.setPlaying(false); this.setTime(this.year, Number(this.slider.value)); } });
@@ -306,8 +309,7 @@ export class Picker {
       el('div', { className: 'time' }, this.years, this.play),
       el('div', { className: 'line' }, this.band, this.slider, letters, this.key),
       el('div', { className: 'below' },
-        el('div', { className: 'row' }, button('Show another plant of this kind', () => { this.currentModel.setSeed(this.currentModel.seed + 1); this.reload(true); }, { title: 'Each plant differs a little in size, shape and timing' }),
-          el('label', {}, 'Sizes ', this.choices[0].box), this.livesLabel = el('label', {}, 'Lifespan ', this.choices[1].box)),
+        el('div', { className: 'row' }, el('label', {}, 'Sizes ', this.choices[0].box), this.livesLabel = el('label', {}, 'Lifespan ', this.choices[1].box)),
         this.grid, this.facts));
     new ResizeObserver(() => this.resize()).observe(this.stage);
   }
