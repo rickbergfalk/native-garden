@@ -214,7 +214,6 @@
     #garden h3 { margin-top: 8px; min-height: 38px; }
     #panel label { margin: 10px 0; }
     #panel button, #editor button { min-height: 42px; padding: 6px 13px; border: 1px solid #c8cbbd; border-radius: 10px; background: #fff; color: #26302a; font: 15px system-ui, sans-serif; }
-    #panel .views button { min-width: 46px; margin: 3px 2px; }
     #panel select, #panel input:not([type]), #editor input, #panel input[type=text] { min-height: 44px; margin: 4px 0; padding: 4px 8px; border: 1px solid #c8cbbd; border-radius: 10px; background: #fff; color: #26302a; }
     #panel select { width: 100%; }
     #panel input[type=checkbox] { width: 22px; height: 22px; vertical-align: -5px; accent-color: #2f5d3a; }
@@ -304,8 +303,8 @@
   <label>Annuals and short-lived plants <select id="lives"></select></label>
   <p class="muted" id="lost"></p>
 
-  <h3>Camera</h3>
-  <div class="views" id="views"></div>
+  <h3 class="indock">View</h3>
+  <div class="views indock" id="views"></div>
   <h3>Sun</h3>
   <label><input id="sunmap" type="checkbox"> Hours of direct sun on the ground</label>
   <div id="beds"></div>

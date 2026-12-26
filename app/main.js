@@ -5,7 +5,7 @@
 import * as THREE from 'three';
 import { loadJson as getJson } from './load.js';
 import { loadSpecies } from './species.js';
-import { dayOfYear, plantState } from './season.js';
+import { dayOfYear } from './season.js';
 import { sunPosition, solarToDate, sunVector } from './sun.js';
 import { outlineOf } from './shape.js';
 import { buildSite, box, mat, FT } from './yard/site.js';
@@ -13,7 +13,7 @@ import { fillYard, spacingOf } from './yard/planting.js';
 import { newPlants } from './reseed.js';
 import { PlantField } from './yard/field.js';
 import { SunMap, classColor } from './yard/sunlight.js';
-import { Cameras, AZ } from './yard/cameras.js';
+import { Cameras } from './yard/cameras.js';
 import { Editor } from './yard/editor.js';
 import { Grid } from './yard/grid.js';
 import { Gardens } from './yard/gardens.js';
@@ -23,7 +23,6 @@ import { ColorStrip } from './yard/strip.js';
 import { Dock, bestDay } from './yard/dock.js';
 import { welcome, isFirstVisit } from './yard/welcome.js';
 import { yearOfColor } from './bloom.js';
-import { stageOfYear } from './catalog.js';
 import { isPhone, touch, Click } from './phone.js';
 import { loadState, saveState, sunAt } from './states.js';
 import { shareGarden, sharedIn, unpack } from './share.js';
@@ -261,16 +260,16 @@ function refreshSunMap() {
     const mine = plants.map((s, i) => ({ s, h: hours[i] })).filter(({ s }) => bedAt(s.x, s.z) === (b ?? undefined));
     if (!mine.length) return '';
     const hrs = mine.map((m) => m.h), avg = hrs.reduce((a, h) => a + h, 0) / hrs.length;
-    const misfit = mine.filter(({ s, h }) => !s.sp.plant.sun.value.includes(sunMap.classOf(h))).length;
+    // The names of the plants that get less sun, or more, than their data file says.
+    const order = ['shade', 'part', 'full'], misfit = [['too shady', (at, needs) => at < Math.min(...needs)], ['too sunny', (at, needs) => at > Math.max(...needs)]].map(([text, bad]) =>
+      [text, [...new Set(mine.filter(({ s, h }) => bad(order.indexOf(sunMap.classOf(h)), s.sp.plant.sun.value.map((v) => order.indexOf(v)))).map(({ s }) => index[s.plant].name))].sort()]).filter(([, names]) => names.length);
     const facing = b && sunMap.facing(b);
     return `<tr><td>${b ? escapeHtml(b.name) : 'Outside the beds'}${facing ? `<br><span class="muted">faces ${facing}</span>` : ''}</td><td>${mine.length}</td>
       <td>${Math.min(...hrs).toFixed(1)}–${Math.max(...hrs).toFixed(1)} h<br><span class="muted">avg ${avg.toFixed(1)}, ${sunMap.classOf(avg)}</span></td>
-      <td>${misfit ? `<b style="color:#a33">${misfit} too shady</b>` : 'all fit'}</td></tr>`;
+      <td>${misfit.map(([text, names]) => `<b style="color:#a33">${text}:</b> ${names.slice(0, 3).join(', ')}${names.length > 3 ? ` and ${names.length - 3} more` : ''}`).join('<br>') || 'all fit'}</td></tr>`;
   });
   $('beds').innerHTML = `<h3>Beds on ${fmtDate()}</h3>
-    <table><tr><th>Bed</th><th>Plants</th><th>Direct sun</th><th>Fit</th></tr>${rows.join('')}</table>
-    <p class="muted">Sun needs, from the data files: ${Object.values(species).filter((sp) => plants.some((s) => s.sp === sp)).map((sp) => `${sp.plant.scientific_name}: ${sp.plant.sun.value.join(' or ')}`).join('; ')}.
-    ${C.note}</p>`;
+    <table><tr><th>Bed</th><th>Plants</th><th>Direct sun</th><th>Fit</th></tr>${rows.join('')}</table>`;
 }
 
 // Panel.
@@ -290,15 +289,7 @@ for (const [key, options] of Object.entries(CHOICES)) {
   $(key).onchange = () => { saveView(localStorage, key, $(key).value); applyView({ ...state, [key]: $(key).value }); };
 }
 $('age').value = state.age;
-const showNotes = () => { $('notes').textContent = [G.note, Y.note, Y.location.note].filter(Boolean).join(' '); };
-showNotes();
-for (const [label, kind, az] of [...cameras.views.map((v) => [v[0].toUpperCase() + v.slice(1), v]), ...Object.keys(AZ).map((a) => [a, 'iso', a])]) {
-  const b = document.createElement('button');
-  b.textContent = label;
-  b.title = kind === 'iso' ? `Isometric, from ${az}` : label;
-  b.onclick = () => setCamera(kind, az);
-  $('views').appendChild(b);
-}
+$('notes').textContent = (!editable && G.note) || ''; // what an example garden shows
 // The size and lifespan choices, from this panel or from the plant guide.
 function applyView({ sizes, lives }) {
   if (sizes !== state.sizes) field.setSizes(sizes);
@@ -388,9 +379,11 @@ const dock = new Dock($('dock'), {
     menu: () => { $('look').hidden = true; showMenu(!document.body.classList.contains('menu')); },
   },
 });
+// The views to choose from: under "View" on a phone, in the panel on a computer.
 const LOOK = { garden: 'Stand at the garden', sidewalk: 'From the sidewalk', street: 'From the street', orbit: 'The whole garden', plan: 'From above' };
-$('look').replaceChildren(...Object.entries(LOOK).filter(([k]) => cameras.views.includes(k)).map(([k, t]) => Object.assign(document.createElement('button'), { textContent: t, onclick: () => { $('look').hidden = true; setCamera(k); } })),
-  Object.assign(document.createElement('button'), { textContent: 'Year of color, plant by plant', onclick: () => { $('look').hidden = true; $('strip').querySelector('.fold')?.click(); } }));
+const lookButtons = () => Object.entries(LOOK).filter(([k]) => cameras.views.includes(k)).map(([k, t]) => Object.assign(document.createElement('button'), { textContent: t, onclick: () => { $('look').hidden = true; setCamera(k); } }));
+$('views').replaceChildren(...lookButtons());
+$('look').replaceChildren(...lookButtons(), Object.assign(document.createElement('button'), { textContent: 'Year of color, plant by plant', onclick: () => { $('look').hidden = true; $('strip').querySelector('.fold')?.click(); } }));
 
 updatePlants();
 for (const p of scenePlants) spots.set(p.seed, field.add(p));
@@ -460,7 +453,7 @@ function setHome(change) {
   saveState(localStorage, home);
   if (!('state' in change)) return;
   if (editable) { G.state = home.state || undefined; save(); }
-  placeSun(); applySun(); showNotes(); refreshSunMap(); menu.showState();
+  placeSun(); applySun(); refreshSunMap(); menu.showState();
 }
 const picker = new Picker({ index, home: () => home, onHome: setHome, choice: () => state, onChoice: (key, value) => { saveView(localStorage, key, value); applyView({ ...state, [key]: value }); } });
 const pick = (options) => { if (seasonPlaying) setPlay(false); return picker.open(options); };
@@ -516,8 +509,7 @@ function showName(s) {
   $('name').hidden = false;
   const card = index[s.plant], dot = Object.assign(document.createElement('span'), { className: 'dot' }), text = document.createElement('span');
   dot.style.background = card.bloom;
-  const stage = stageOfYear(plantState(s.cal, field.day, field.ageOf(s)))[1];
-  text.append(Object.assign(document.createElement('b'), { textContent: card.name }), Object.assign(document.createElement('small'), { textContent: `${s.sp.plant.scientific_name} · ${stage}` }));
+  text.append(Object.assign(document.createElement('b'), { textContent: card.name }), Object.assign(document.createElement('small'), { textContent: s.sp.plant.scientific_name }));
   $('name').replaceChildren(dot, text, Object.assign(document.createElement('button'), { textContent: 'About', onclick: () => pick({ id: s.plant }) }));
 }
 let press = null;
