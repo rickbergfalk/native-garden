@@ -1,0 +1,15 @@
+{
+ "examples": [
+  [
+   "garden=western",
+   "Western garden: poppies, camas and fuchsia"
+  ],
+  [
+   "garden=prairie-patch",
+   "Prairie patch"
+  ]
+ ],
+ "places": [
+  "open-land"
+ ]
+}

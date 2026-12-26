@@ -1,0 +1,244 @@
+id: ceanothus-americanus
+scientific_name: Ceanothus americanus
+dnr_taxon: Ceanothus americanus
+family: Rhamnaceae
+common_names:
+- New Jersey tea
+state_native:
+  MN:
+    value: true
+    sources:
+    - mn-dnr-checklist
+native_states:
+  value:
+  - AL
+  - AR
+  - CT
+  - DC
+  - DE
+  - FL
+  - GA
+  - IA
+  - IL
+  - IN
+  - KS
+  - KY
+  - LA
+  - MA
+  - MD
+  - ME
+  - MI
+  - MN
+  - MO
+  - MS
+  - NC
+  - NE
+  - NH
+  - NJ
+  - NY
+  - OH
+  - OK
+  - PA
+  - RI
+  - SC
+  - TN
+  - TX
+  - VA
+  - VT
+  - WI
+  - WV
+  sources:
+  - kew-wcvp
+introduced_states:
+  value: []
+  sources:
+  - kew-wcvp
+type:
+  value: shrub
+  sources:
+  - minnesota-wildflowers
+  - usfs-feis
+  note: Minnesota Wildflowers says the lower stems stay woody while the upper branches die back each year.
+lifespan:
+  value:
+  - perennial
+  sources:
+  - mn-dnr-checklist
+height_in:
+  value:
+    min: 12
+    max: 36
+  sources:
+  - minnesota-wildflowers
+  note: Minnesota Wildflowers says it is rarely over 2 ft in Minnesota.
+  disagreements:
+  - value:
+      min: 18
+      max: 42
+    sources:
+    - usfs-feis
+spread_in:
+  value:
+    min: 36
+    max: 60
+  sources:
+  - ncsu-plant-toolbox
+spacing_in: null
+bloom_months:
+  value:
+  - 6
+  - 7
+  - 8
+  sources:
+  - minnesota-wildflowers
+  disagreements:
+  - value:
+    - 5
+    - 6
+    - 7
+    sources:
+    - usfs-feis
+bloom_colors:
+  value:
+  - white
+  sources:
+  - minnesota-wildflowers
+sun:
+  value:
+  - full
+  - part
+  sources:
+  - minnesota-wildflowers
+soil: null
+moisture:
+  value:
+  - dry
+  - medium
+  sources:
+  - ncsu-plant-toolbox
+season:
+  emergence_months: null
+  fruit_months: null
+  fall_color: null
+  winter_form: null
+  years_to_first_bloom: null
+wildlife:
+  pollinators: null
+  specialists:
+    value:
+    - Erynnis martialis
+    - Protandrena pauper
+    - Ancylis semiovana
+    - Apodrepanulatrix liberaria
+    - Erastria coloraria
+    sources:
+    - mn-dnr-pollination-guide
+  notes: null
+simulation:
+  clonal:
+    value: true
+    sources:
+    - mn-dnr-pollination-guide
+  spread_methods: null
+  aggressiveness:
+    value: 1
+    estimate: true
+    sources:
+    - usfs-feis
+    note: FEIS says it can colonize disturbed sites and increases with fire, but declines as vegetation matures.
+  seed_production:
+    value: medium
+    estimate: true
+    sources:
+    - minnesota-wildflowers
+    note: Many flower clusters, but each capsule holds only 3 seeds. No source gives seed counts per plant.
+  self_seeding: null
+  ease_from_seed: null
+references:
+  kew-wcvp: https://www.gbif.org/species/207661375
+  mn-dnr-checklist: https://files.dnr.state.mn.us/natural_resources/plants/2026-mn-vascular-plant-checklist.xlsx
+  mn-dnr-pollination-guide: https://files.dnr.state.mn.us/eco/mcbs/pollinators/pollination-guide.xlsx
+  minnesota-wildflowers: https://www.minnesotawildflowers.info/shrub/new-jersey-tea
+  usfs-feis: https://www.fs.usda.gov/database/feis/plants/shrub/ceaame/all.html
+  ncsu-plant-toolbox: https://plants.ces.ncsu.edu/plants/ceanothus-americanus/
+art_references:
+- url: https://www.inaturalist.org/observations/271127058
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/487667080/large.jpg
+  author: Matt Tomlinson
+  license: CC BY-NC
+  notes: 'Leaf-out: young leaves near the base of old, bare stems. April 17, Illinois'
+  stage:
+  - spring
+- url: https://www.inaturalist.org/observations/288509079
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/518857324/large.jpg
+  author: Jo Roberts
+  license: CC BY
+  notes: Young, deeply veined leaves around green flower buds. June 10, Minneapolis
+  stage:
+  - spring
+  - bud
+- url: https://www.inaturalist.org/observations/376544762
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/688481890/large.jpg
+  author: Bob
+  license: CC BY
+  notes: White round to oval clusters on long stalks over broad oval leaves, with buds and open flowers together. June 29, Theodore Wirth Park, Minnesota
+  stage:
+  - bud
+  - bloom
+- url: https://www.inaturalist.org/observations/125319455
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/212511348/large.jpg
+  author: cmo4nature
+  license: CC BY-NC
+  notes: Airy white clusters over dark green leaves. July 8, Carpenter Nature Center, Minnesota
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/229968596
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/408270704/large.jpeg
+  author: infiniteuniverse
+  license: CC0
+  notes: 'Whole bush: a dark green mound with white clusters over the top and sides, some past bloom. July 16, Sherburne National Wildlife Refuge, Minnesota'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/131477624
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/225123143/large.jpeg
+  author: dominilynn
+  license: CC BY-NC
+  notes: A bush with red-brown groups of young capsules above the leaves. August 19, Bloomington, Minnesota
+  stage:
+  - fruit
+- url: https://www.inaturalist.org/observations/34462088
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/54242086/large.jpg
+  author: tcacek
+  license: CC BY-NC
+  notes: Black capsules and pale cups over dull green leaves. October 16, Sherburne National Wildlife Refuge, Minnesota
+  stage:
+  - fruit
+  - fall
+- url: https://www.inaturalist.org/observations/138396834
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/236540673/large.jpg
+  author: georgee123
+  license: CC BY-NC
+  notes: Whole stems with dull, bronzed leaves and dark seed groups. October 11, La Crosse, Wisconsin. It can be planted
+  stage:
+  - fall
+- url: https://www.inaturalist.org/observations/252440381
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/451903389/large.jpeg
+  author: Deana Tempest Thomas
+  license: CC BY
+  notes: Yellow-brown leaves on a red-brown stem. November 20, Connecticut
+  stage:
+  - fall
+- url: https://www.inaturalist.org/observations/102582378
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/171513496/large.jpeg
+  author: chris buelow
+  license: CC BY-NC
+  notes: The dark, saucer-like cups on their stalks. December 5, Albany, New York
+  stage:
+  - winter
+- url: https://www.inaturalist.org/observations/10299816
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/14265326/large.jpg
+  author: Pat Deacon
+  license: CC BY-NC
+  notes: Bare, forked, dark brown stems with groups of cups at the tips. March 18, Toronto, Ontario. The main photo for the woody frame
+  stage:
+  - winter

@@ -1,0 +1,215 @@
+id: dalea-candida
+scientific_name: Dalea candida
+dnr_taxon: Dalea candida
+family: Fabaceae
+common_names:
+- white prairie clover
+state_native:
+  MN:
+    value: true
+    sources:
+    - mn-dnr-checklist
+native_states:
+  value:
+  - AL
+  - AR
+  - AZ
+  - CO
+  - IA
+  - IL
+  - IN
+  - KS
+  - KY
+  - LA
+  - MN
+  - MO
+  - MS
+  - MT
+  - ND
+  - NE
+  - NM
+  - OK
+  - SD
+  - TN
+  - TX
+  - UT
+  - WI
+  - WY
+  sources:
+  - kew-wcvp
+introduced_states:
+  value: []
+  sources:
+  - kew-wcvp
+type:
+  value: forb
+  sources:
+  - mn-dnr-checklist
+lifespan:
+  value:
+  - perennial
+  sources:
+  - mn-dnr-checklist
+height_in:
+  value:
+    min: 12
+    max: 36
+  sources:
+  - minnesota-wildflowers
+spread_in:
+  value:
+    min: 9
+    max: 18
+  sources:
+  - ncsu-plant-toolbox
+spacing_in: null
+bloom_months:
+  value:
+  - 6
+  - 7
+  sources:
+  - minnesota-wildflowers
+  disagreements:
+  - value:
+    - 6
+    - 7
+    - 8
+    sources:
+    - usda-plants
+bloom_colors:
+  value:
+  - white
+  sources:
+  - minnesota-wildflowers
+sun:
+  value:
+  - full
+  sources:
+  - minnesota-wildflowers
+  - ncsu-plant-toolbox
+soil: null
+moisture:
+  value:
+  - dry
+  - medium
+  sources:
+  - minnesota-wildflowers
+wildlife:
+  pollinators: null
+  specialists:
+    value:
+    - Chlorochlamys chloroleucaria
+    sources:
+    - mn-dnr-pollination-guide
+    note: 'The guide also lists: Numerous bee species.'
+  notes: null
+season:
+  emergence_months: null
+  fruit_months: null
+  fall_color: null
+  winter_form: null
+  years_to_first_bloom: null
+simulation:
+  clonal:
+    value: true
+    sources:
+    - mn-dnr-pollination-guide
+    disagreements:
+    - value: false
+      sources:
+      - usda-plants
+      note: The USDA plant guide says it does not spread aggressively by vegetative means.
+  spread_methods: null
+  aggressiveness:
+    value: 1
+    sources:
+    - usda-plants
+    estimate: true
+    note: Both say that it does not spread aggressively.
+  seed_production: null
+  self_seeding:
+    value: 2
+    estimate: true
+    sources:
+    - usda-plants
+  ease_from_seed: null
+references:
+  kew-wcvp: https://www.gbif.org/species/207065509
+  mn-dnr-checklist: https://files.dnr.state.mn.us/natural_resources/plants/2026-mn-vascular-plant-checklist.xlsx
+  mn-dnr-pollination-guide: https://files.dnr.state.mn.us/eco/mcbs/pollinators/pollination-guide.xlsx
+  minnesota-wildflowers: https://www.minnesotawildflowers.info/flower/white-prairie-clover
+  usda-plants: https://plants.usda.gov/DocumentLibrary/plantguide/pdf/pg_daca7.pdf
+  ncsu-plant-toolbox: https://plants.ces.ncsu.edu/plants/dalea-candida/
+art_references:
+- url: https://www.inaturalist.org/observations/353788415
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/645405154/large.jpg
+  author: Jared Gorrell
+  license: CC BY-NC
+  notes: 'Young shoots: flat leaves of 5 to 7 oval leaflets, much wider than on purple prairie clover. April 22, Illinois (not Minnesota)'
+  stage:
+  - spring
+- url: https://www.inaturalist.org/observations/283166526
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/508787061/large.jpg
+  author: lorienweed
+  license: CC BY-NC
+  notes: 'Leafy shoot close up: gray-green, narrow oval leaflets with a gap between the leaves. May 15, Yorkville, Illinois (not Minnesota)'
+  stage:
+  - spring
+- url: https://www.inaturalist.org/observations/124119538
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/210345874/large.jpg
+  author: Lindsey M
+  license: CC BY-NC
+  notes: Green heads with one white ring low on a long cone; side heads are smaller and later. June 30, Rogers, Minnesota
+  stage:
+  - bud
+  - bloom
+- url: https://www.inaturalist.org/observations/376020816
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/687467098/large.jpg
+  author: Amber Benbow
+  license: CC BY-NC
+  notes: 'Whole garden plant: a leafy clump with round white heads at many heights. June 27, Bloomington, Minnesota'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/3534722
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/4119045/large.jpg
+  author: Seth Hendriks
+  license: CC BY-NC
+  notes: 'Plant in prairie grass: a white ring under a tall green cylinder, and bud heads beside it. June 27, Pipestone National Monument, Minnesota'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/85023536
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/139820861/large.jpg
+  author: janastasi
+  license: CC BY-NC
+  notes: 'Head close up: a tall white band of ragged flowers and stamens, with a brown-green tip. June 29, Lindstrom, Minnesota'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/234807891
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/417494300/large.jpeg
+  author: njwilson85
+  license: CC BY-NC
+  notes: 'Two heads: one just open at its base, one in flower along nearly its whole length. August 9, Fern Township, Minnesota'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/265974558
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/477834956/large.jpg
+  author: flwrs4evr
+  license: CC BY-NC
+  notes: 'Whole plant in seed: long, dark red-brown cylinders on upright stems. September 6, Fort Ridgely State Park, Minnesota'
+  stage:
+  - fruit
+- url: https://www.inaturalist.org/observations/187136305
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/327198166/large.jpeg
+  author: Emily Taege
+  license: CC BY
+  notes: Gray-brown heads over a leafy green clump. October 11, Watson, Minnesota
+  stage:
+  - fruit
+  - fall
+- url: https://www.inaturalist.org/observations/332845497
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/604143957/large.jpg
+  author: Avery Allert
+  license: CC BY-NC
+  notes: 'Seed heads close up: partly shed, with a thin tan core. December 30, Illinois (not Minnesota)'
+  stage:
+  - winter

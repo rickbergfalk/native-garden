@@ -1,0 +1,236 @@
+id: carex-pensylvanica
+scientific_name: Carex pensylvanica
+dnr_taxon: Carex pensylvanica
+family: Cyperaceae
+common_names:
+- Pennsylvania sedge
+state_native:
+  MN:
+    value: true
+    sources:
+    - mn-dnr-checklist
+native_states:
+  value:
+  - AL
+  - AR
+  - CT
+  - DE
+  - GA
+  - IA
+  - IL
+  - IN
+  - KY
+  - MA
+  - MD
+  - ME
+  - MI
+  - MN
+  - MO
+  - NC
+  - NH
+  - NJ
+  - NY
+  - OH
+  - PA
+  - RI
+  - SD
+  - TN
+  - VA
+  - VT
+  - WI
+  - WV
+  sources:
+  - kew-wcvp
+introduced_states:
+  value: []
+  sources:
+  - kew-wcvp
+type:
+  value: sedge
+  sources:
+  - mn-dnr-checklist
+lifespan:
+  value:
+  - perennial
+  sources:
+  - mn-dnr-checklist
+height_in:
+  value:
+    min: 4
+    max: 18
+  sources:
+  - minnesota-wildflowers
+  note: Minnesota Wildflowers says stems are often 4-6 in at flowering and lengthen later.
+spread_in: null
+spacing_in: null
+bloom_months:
+  value:
+  - 4
+  - 5
+  sources:
+  - ncsu-plant-toolbox
+  note: Minnesota Wildflowers gives a fruiting season of May-June and calls it one of the earliest woodland bloomers.
+bloom_colors:
+  value:
+  - cream
+  - purple
+  - white
+  sources:
+  - minnesota-wildflowers
+  note: Wind-pollinated sedge; the colors are the cream stamens, dark purplish scales and white styles.
+sun:
+  value:
+  - full
+  - part
+  - shade
+  sources:
+  - ncsu-plant-toolbox
+  disagreements:
+  - value:
+    - full
+    - part
+    sources:
+    - minnesota-wildflowers
+    note: part shade and sun
+soil: null
+moisture:
+  value:
+  - dry
+  - medium
+  sources:
+  - minnesota-wildflowers
+season:
+  emergence_months:
+    value:
+    - 4
+    sources:
+    - minnesota-wildflowers
+  fruit_months:
+    value:
+    - 5
+    - 6
+    sources:
+    - minnesota-wildflowers
+    - ncsu-plant-toolbox
+    note: Both give May-June. The fruits are tiny and then drop.
+  fall_color:
+    value:
+    - yellow
+    sources:
+    - ncsu-plant-toolbox
+    note: Gold or yellow, from a North Carolina source. No source describes the color in Minnesota.
+  winter_form:
+    value: collapsed
+    sources:
+    - ncsu-plant-toolbox
+    note: Inference for Minnesota. NC State says it is semi-evergreen but dies back in very cold weather. The dead leaves stay on the plant around the new growth.
+  years_to_first_bloom: null
+wildlife:
+  pollinators: null
+  specialists:
+    value: []
+    sources:
+    - mn-dnr-pollination-guide
+    note: 'The guide also lists: Numerous butterfly species.'
+  notes: null
+simulation:
+  clonal:
+    value: true
+    sources:
+    - mn-dnr-pollination-guide
+  spread_methods:
+    value:
+    - rhizome
+    sources:
+    - minnesota-wildflowers
+    note: Spreads mainly by rhizomes into loose colonies.
+  aggressiveness:
+    value: 3
+    estimate: true
+    sources:
+    - minnesota-wildflowers
+    note: Minnesota Wildflowers notes it tolerates disturbance well and is often abundant in degraded woods.
+  seed_production:
+    value: low
+    estimate: true
+    sources:
+    - minnesota-wildflowers
+  self_seeding: null
+  ease_from_seed: null
+references:
+  kew-wcvp: https://www.gbif.org/species/206994324
+  mn-dnr-checklist: https://files.dnr.state.mn.us/natural_resources/plants/2026-mn-vascular-plant-checklist.xlsx
+  mn-dnr-pollination-guide: https://files.dnr.state.mn.us/eco/mcbs/pollinators/pollination-guide.xlsx
+  minnesota-wildflowers: https://www.minnesotawildflowers.info/grass-sedge-rush/pennsylvania-sedge
+  ncsu-plant-toolbox: https://plants.ces.ncsu.edu/plants/carex-pensylvanica/
+art_references:
+- url: https://www.inaturalist.org/observations/267782803
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/481268120/large.jpg
+  author: Uri Sarig
+  license: CC BY-NC
+  notes: Cream-yellow male spikes on thin stems, over a hand. March 30, New York
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/199302378
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/351457140/large.jpg
+  author: susankirt
+  license: CC BY-NC
+  notes: A small tuft with two flower stems above the leaves. April 24, Indiana
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/278267239
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/499650319/large.jpeg
+  author: peteromba
+  license: CC BY-NC
+  notes: Cream spikes over new green and old, pale leaves. May 3, Wisconsin
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/77989503
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/127583920/large.jpeg
+  author: Erin Haase
+  license: CC BY-NC
+  notes: A carpet of soft, bright green tufts under trees. May 8, Illinois
+  stage:
+  - spring
+- url: https://www.inaturalist.org/observations/278573436
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/500200269/large.jpeg
+  author: Darby Burk
+  license: CC BY-NC
+  notes: A dense, bright green drift. May 4, Illinois
+  stage:
+  - spring
+- url: https://www.inaturalist.org/observations/142650535
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/244603178/large.jpg
+  author: Ben Redding
+  license: CC BY-NC
+  notes: An arching, lawn-like carpet on a slope. September 17, Wisconsin
+  stage:
+  - summer
+- url: https://www.inaturalist.org/observations/180794470
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/314992682/large.jpeg
+  author: sbritton
+  license: CC BY-NC
+  notes: Fine, long blades that start to turn yellow. August 27, Massachusetts
+  stage:
+  - summer
+- url: https://www.inaturalist.org/observations/328426851
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/595128064/large.jpg
+  author: Fraser Gibson
+  license: CC BY-NC
+  notes: Tufts that turn yellow and tan from the tips down, green at the base. November 26, Ontario
+  stage:
+  - fall
+- url: https://www.inaturalist.org/observations/195070738
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/343077756/large.jpeg
+  author: katrinachickadee
+  license: CC BY-NC
+  notes: A flat, tan-orange mop. December 25, Massachusetts
+  stage:
+  - winter
+- url: https://www.inaturalist.org/observations/65354548
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/105173574/large.jpg
+  author: Pat Deacon
+  license: CC BY-NC
+  notes: Tan tufts among leaf litter. November 21, Ontario
+  stage:
+  - winter

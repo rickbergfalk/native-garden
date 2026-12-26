@@ -1,0 +1,182 @@
+id: astragalus-crassicarpus
+scientific_name: Astragalus crassicarpus
+dnr_taxon: Astragalus crassicarpus var. crassicarpus
+family: Fabaceae
+common_names:
+- ground plum
+- groundplum milkvetch
+state_native:
+  MN:
+    value: true
+    sources:
+    - mn-dnr-checklist
+native_states:
+  value:
+  - AR
+  - AZ
+  - CO
+  - IA
+  - IL
+  - KS
+  - LA
+  - MN
+  - MO
+  - MT
+  - ND
+  - NE
+  - NM
+  - OK
+  - SD
+  - TX
+  - WI
+  - WY
+  sources:
+  - kew-wcvp
+introduced_states:
+  value: []
+  sources:
+  - kew-wcvp
+type:
+  value: forb
+  sources:
+  - mn-dnr-checklist
+lifespan:
+  value:
+  - perennial
+  sources:
+  - mn-dnr-pollination-guide
+height_in:
+  value:
+    min: 4
+    max: 24
+  sources:
+  - minnesota-wildflowers
+  note: The stems sprawl and rise at their tips, so the plant stays low. This may be the length of the stems.
+spread_in: null
+spacing_in: null
+bloom_months:
+  value:
+  - 4
+  - 5
+  sources:
+  - minnesota-wildflowers
+bloom_colors:
+  value:
+  - purple
+  - pink
+  sources:
+  - minnesota-wildflowers
+  note: Pink-purple to lavender or blue-violet. Some populations are cream or white.
+sun:
+  value:
+  - full
+  sources:
+  - minnesota-wildflowers
+soil: null
+moisture:
+  value:
+  - dry
+  sources:
+  - minnesota-wildflowers
+  note: Minnesota Wildflowers says dry ground.
+wildlife:
+  pollinators: null
+  specialists:
+    value:
+    - Eucera lepida
+    sources:
+    - mn-dnr-pollination-guide
+    note: 'The guide also lists: Plebejus melissa melissa.'
+  notes: null
+season:
+  emergence_months: null
+  fruit_months: null
+  fall_color: null
+  winter_form: null
+  years_to_first_bloom: null
+simulation:
+  clonal:
+    value: true
+    sources:
+    - mn-dnr-pollination-guide
+  spread_methods: null
+  aggressiveness: null
+  seed_production: null
+  self_seeding: null
+  ease_from_seed: null
+references:
+  kew-wcvp: https://www.gbif.org/species/207083467
+  mn-dnr-checklist: https://files.dnr.state.mn.us/natural_resources/plants/2026-mn-vascular-plant-checklist.xlsx
+  mn-dnr-pollination-guide: https://files.dnr.state.mn.us/eco/mcbs/pollinators/pollination-guide.xlsx
+  minnesota-wildflowers: https://www.minnesotawildflowers.info/flower/ground-plum
+art_references:
+- url: https://www.inaturalist.org/observations/74660068
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/122047643/large.jpg
+  author: Jan Johnson
+  license: CC BY-NC
+  notes: 'A whole flat plant from above: stems spread from one center, with pink-purple clusters around the edge. April 19, place given only as Skyline Park'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/164648011
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/284905027/large.jpg
+  author: keziahbartel
+  license: CC BY-NC
+  notes: Deep magenta-purple clusters on red stems. May 25, Armstrong, Manitoba
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/259893376
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/466621363/large.jpeg
+  author: pbulman
+  license: CC BY-NC
+  notes: 'The pale form: white and pink clusters over gray-green leaves. May 23, Calgary, Alberta'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/216889912
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/383622719/large.jpg
+  author: Jonathan Sellman
+  license: CC BY-NC
+  notes: A whole mat of leaves with dark red plums in its open center. May 19, Red Wing, Minnesota
+  stage:
+  - fruit
+- url: https://www.inaturalist.org/observations/118013040
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/199367307/large.jpg
+  author: GeneJ
+  license: CC BY-NC
+  notes: One pink-red plum close up on the ground. May 21, Austin, Texas
+  stage:
+  - fruit
+- url: https://www.inaturalist.org/observations/175110832
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/304286534/large.jpeg
+  author: Matthew Thompson
+  license: CC BY-NC
+  notes: Young plums, half green and half red. June 2, Minnesota
+  stage:
+  - fruit
+- url: https://www.inaturalist.org/observations/221721656
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/392674922/large.jpeg
+  author: Sarah Nagel
+  license: CC BY-NC
+  notes: 'A whole plant from the side: many red-brown plums on the soil at the edge of the leaves. June 6, Lund Township, Minnesota'
+  stage:
+  - fruit
+- url: https://www.inaturalist.org/observations/237916037
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/423487710/large.jpeg
+  author: Fraser Watson
+  license: CC BY-NC
+  notes: Dry, tan plums on straw. August 8, Hammond, Montana
+  stage:
+  - fruit
+- url: https://www.inaturalist.org/observations/179418269
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/312355151/large.jpeg
+  author: kootenai
+  license: CC BY-NC
+  notes: Late leaves that turn yellow-green. August 20, Sciota Township, Minnesota
+  stage:
+  - fall
+- url: https://www.inaturalist.org/observations/202907442
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/358422162/large.jpg
+  author: wibz
+  license: CC BY-NC
+  notes: Gray, wrinkled plums on the ground after winter. March 17, Choteau, Montana
+  stage:
+  - winter

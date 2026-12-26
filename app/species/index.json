@@ -1,0 +1,357 @@
+{
+ "echinacea-angustifolia": {
+  "name": "Narrow-leaved coneflower",
+  "bloom": "#e88fb5",
+  "fall": "#8c6b3c"
+ },
+ "schizachyrium-scoparium": {
+  "name": "Little bluestem",
+  "bloom": "#b98aa0",
+  "fall": "#c4643a"
+ },
+ "monarda-fistulosa": {
+  "name": "Wild bergamot",
+  "bloom": "#b98ae0",
+  "fall": "#6a4a3a"
+ },
+ "geum-triflorum": {
+  "name": "Prairie smoke",
+  "bloom": "#d6506f",
+  "fall": "#8a4a4a"
+ },
+ "asclepias-tuberosa": {
+  "name": "Butterfly milkweed",
+  "bloom": "#ff8800",
+  "fall": "#f2c02e"
+ },
+ "symphyotrichum-novae-angliae": {
+  "name": "New England aster",
+  "bloom": "#8a48dc",
+  "fall": "#dcb83a"
+ },
+ "sporobolus-heterolepis": {
+  "name": "Prairie dropseed",
+  "bloom": "#e0b8b0",
+  "fall": "#e8b038"
+ },
+ "andropogon-gerardii": {
+  "name": "Big bluestem",
+  "bloom": "#8a3a5a",
+  "fall": "#b0563a"
+ },
+ "asclepias-syriaca": {
+  "name": "Common milkweed",
+  "bloom": "#d080ac",
+  "fall": "#f0d71c"
+ },
+ "liatris-aspera": {
+  "name": "Button blazing star",
+  "bloom": "#b850d8",
+  "fall": "#97452f"
+ },
+ "dalea-purpurea": {
+  "name": "Purple prairie clover",
+  "bloom": "#c43cc4",
+  "fall": "#a8a254"
+ },
+ "zizia-aurea": {
+  "name": "Golden alexanders",
+  "bloom": "#ffd200",
+  "fall": "#b8503c"
+ },
+ "aquilegia-canadensis": {
+  "name": "Wild columbine",
+  "bloom": "#e23434",
+  "fall": "#c9b45e"
+ },
+ "rudbeckia-hirta": {
+  "name": "Black-eyed Susan",
+  "bloom": "#ffbe0a",
+  "fall": "#8a7a4a"
+ },
+ "symphyotrichum-oblongifolium": {
+  "name": "Aromatic aster",
+  "bloom": "#9488ea",
+  "fall": "#a58a52"
+ },
+ "monarda-bradburiana": {
+  "name": "Bradbury's monarda",
+  "bloom": "#ecc8e2",
+  "fall": "#8e2f3c"
+ },
+ "pycnanthemum-tenuifolium": {
+  "name": "Slender mountain mint",
+  "bloom": "#f6f6ee",
+  "fall": "#b0a04a"
+ },
+ "ratibida-pinnata": {
+  "name": "Gray-headed coneflower",
+  "bloom": "#fcd020",
+  "fall": "#81776c"
+ },
+ "asclepias-incarnata": {
+  "name": "Swamp milkweed",
+  "bloom": "#dc78aa",
+  "fall": "#8a3550"
+ },
+ "eutrochium-maculatum": {
+  "name": "Spotted Joe-Pye weed",
+  "bloom": "#cf9cc0",
+  "fall": "#b8a24a"
+ },
+ "anemone-patens": {
+  "name": "Pasqueflower",
+  "bloom": "#b9a6e0",
+  "fall": "#b89a4c"
+ },
+ "penstemon-grandiflorus": {
+  "name": "Large-flowered beardtongue",
+  "bloom": "#c9a0dc",
+  "fall": "#c98a7c"
+ },
+ "carex-pensylvanica": {
+  "name": "Pennsylvania sedge",
+  "bloom": "#d9d08e",
+  "fall": "#cdb55a"
+ },
+ "amorpha-canescens": {
+  "name": "Leadplant",
+  "bloom": "#7d4cc8",
+  "fall": "#a8a37c"
+ },
+ "ceanothus-americanus": {
+  "name": "New Jersey tea",
+  "bloom": "#f6f6f0",
+  "fall": "#9a6a44"
+ },
+ "clematis-virginiana": {
+  "name": "Virgin's bower",
+  "bloom": "#f7f5e2",
+  "fall": "#c9a94a"
+ },
+ "quercus-macrocarpa": {
+  "name": "Bur oak (sapling)",
+  "bloom": "#a9b45a",
+  "fall": "#c08c38"
+ },
+ "dalea-candida": {
+  "name": "White prairie clover",
+  "bloom": "#f7f7f0",
+  "fall": "#a9a45c"
+ },
+ "elymus-canadensis": {
+  "name": "Canada wild rye",
+  "bloom": "#a9bfa0",
+  "fall": "#d2b98a"
+ },
+ "chamaecrista-fasciculata": {
+  "name": "Partridge pea",
+  "bloom": "#ffd21a",
+  "fall": "#8c4a38"
+ },
+ "heliopsis-helianthoides": {
+  "name": "Ox-eye (false sunflower)",
+  "bloom": "#ffb000",
+  "fall": "#d0b832"
+ },
+ "helianthus-petiolaris": {
+  "name": "Prairie sunflower",
+  "bloom": "#ffd21c",
+  "fall": "#5a4634"
+ },
+ "rudbeckia-triloba": {
+  "name": "Brown-eyed Susan",
+  "bloom": "#fdb904",
+  "fall": "#5e4a38"
+ },
+ "bidens-polylepis": {
+  "name": "Bearded beggarticks",
+  "bloom": "#ffd000",
+  "fall": "#8a4a4c"
+ },
+ "boltonia-asteroides": {
+  "name": "False aster",
+  "bloom": "#fbfbfb",
+  "fall": "#c8b04a"
+ },
+ "verbena-hastata": {
+  "name": "Blue vervain",
+  "bloom": "#8a62e6",
+  "fall": "#9a5a3a"
+ },
+ "verbena-stricta": {
+  "name": "Hoary vervain",
+  "bloom": "#b48ae8",
+  "fall": "#6b4a38"
+ },
+ "juncus-torreyi": {
+  "name": "Torrey's rush",
+  "bloom": "#d2da74",
+  "fall": "#93401f"
+ },
+ "lobelia-siphilitica": {
+  "name": "Great blue lobelia",
+  "bloom": "#5a68ee",
+  "fall": "#c2bc5c"
+ },
+ "gentianella-quinquefolia": {
+  "name": "Stiff gentian",
+  "bloom": "#9a88f0",
+  "fall": "#7a4a48"
+ },
+ "astragalus-canadensis": {
+  "name": "Canada milk-vetch",
+  "bloom": "#f0eec0",
+  "fall": "#4f3a2a"
+ },
+ "baptisia-tinctoria": {
+  "name": "Yellow wild indigo",
+  "bloom": "#ffdf14",
+  "fall": "#3a3c44"
+ },
+ "eryngium-yuccifolium": {
+  "name": "Rattlesnake master",
+  "bloom": "#e6ecd2",
+  "fall": "#7a5636"
+ },
+ "pycnanthemum-virginianum": {
+  "name": "Virginia mountain mint",
+  "bloom": "#ffffff",
+  "fall": "#9a968e"
+ },
+ "symphyotrichum-laeve": {
+  "name": "Smooth blue aster",
+  "bloom": "#a9a2f2",
+  "fall": "#a8485a"
+ },
+ "antennaria-neglecta": {
+  "name": "Field pussytoes",
+  "bloom": "#f4f2ea",
+  "fall": "#8d9284"
+ },
+ "fragaria-virginiana": {
+  "name": "Wild strawberry",
+  "bloom": "#ffffff",
+  "fall": "#b03a34"
+ },
+ "bouteloua-gracilis": {
+  "name": "Blue grama",
+  "bloom": "#a8788c",
+  "fall": "#d0ac5c"
+ },
+ "symphyotrichum-sericeum": {
+  "name": "Silky aster",
+  "bloom": "#a660f4",
+  "fall": "#b4b098"
+ },
+ "solidago-nemoralis": {
+  "name": "Gray goldenrod",
+  "bloom": "#ffd10a",
+  "fall": "#dcc8a2"
+ },
+ "anaphalis-margaritacea": {
+  "name": "Pearly everlasting",
+  "bloom": "#ffffff",
+  "fall": "#e8dfc8"
+ },
+ "ruellia-humilis": {
+  "name": "Wild petunia",
+  "bloom": "#ac94f0",
+  "fall": "#b8b05c"
+ },
+ "monarda-punctata": {
+  "name": "Spotted bee balm",
+  "bloom": "#e69acf",
+  "fall": "#c9a08c"
+ },
+ "phlox-pilosa": {
+  "name": "Prairie phlox",
+  "bloom": "#ee8fdc",
+  "fall": "#b7b660"
+ },
+ "asclepias-verticillata": {
+  "name": "Whorled milkweed",
+  "bloom": "#f4f8e8",
+  "fall": "#efcf3c"
+ },
+ "sisyrinchium-campestre": {
+  "name": "Prairie blue-eyed grass",
+  "bloom": "#b4ccff",
+  "fall": "#c8b468"
+ },
+ "astragalus-crassicarpus": {
+  "name": "Ground plum",
+  "bloom": "#b55cc8",
+  "fall": "#c6c070"
+ },
+ "symphyotrichum-oolentangiense": {
+  "name": "Sky blue aster",
+  "bloom": "#9db0ff",
+  "fall": "#96704c"
+ },
+ "asclepias-ovalifolia": {
+  "name": "Oval-leaf milkweed",
+  "bloom": "#fffdf4",
+  "fall": "#ecc93e"
+ },
+ "camassia-quamash": {
+  "name": "Common camas",
+  "bloom": "#8a7cf0",
+  "fall": "#cdb27c"
+ },
+ "aquilegia-formosa": {
+  "name": "Western columbine",
+  "bloom": "#f0402c",
+  "fall": "#d8d888"
+ },
+ "linum-lewisii": {
+  "name": "Lewis flax",
+  "bloom": "#9ab8ff",
+  "fall": "#d2b680"
+ },
+ "penstemon-strictus": {
+  "name": "Rocky Mountain penstemon",
+  "bloom": "#5a44dc",
+  "fall": "#4f6a40"
+ },
+ "eschscholzia-californica": {
+  "name": "California poppy",
+  "bloom": "#ff9414",
+  "fall": "#c8a070"
+ },
+ "epilobium-canum": {
+  "name": "California fuchsia",
+  "bloom": "#f23a1c",
+  "fall": "#a89880"
+ },
+ "sisyrinchium-bellum": {
+  "name": "Western blue-eyed grass",
+  "bloom": "#7860e8",
+  "fall": "#8a5c42"
+ },
+ "asclepias-fascicularis": {
+  "name": "Narrowleaf milkweed",
+  "bloom": "#f0c4d6",
+  "fall": "#dcc25a"
+ },
+ "eriogonum-umbellatum": {
+  "name": "Sulphur buckwheat",
+  "bloom": "#f4e410",
+  "fall": "#c84a22"
+ },
+ "gaillardia-aristata": {
+  "name": "Blanketflower",
+  "bloom": "#ffc010",
+  "fall": "#c89a50"
+ },
+ "festuca-idahoensis": {
+  "name": "Idaho fescue",
+  "bloom": "#9cb4a0",
+  "fall": "#d8c088"
+ },
+ "eriophyllum-lanatum": {
+  "name": "Oregon sunshine",
+  "bloom": "#ffcc10",
+  "fall": "#a8b0a0"
+ }
+}

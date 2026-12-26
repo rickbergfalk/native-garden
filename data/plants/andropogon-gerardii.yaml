@@ -1,0 +1,333 @@
+id: andropogon-gerardii
+scientific_name: Andropogon gerardii
+dnr_taxon: Andropogon gerardii
+synonyms:
+- Andropogon gerardi
+family: Poaceae
+common_names:
+- big bluestem
+state_native:
+  MN:
+    value: true
+    sources:
+    - mn-dnr-checklist
+native_states:
+  value:
+  - AL
+  - AR
+  - AZ
+  - CO
+  - CT
+  - DC
+  - DE
+  - FL
+  - GA
+  - IA
+  - IL
+  - IN
+  - KS
+  - KY
+  - LA
+  - MA
+  - MD
+  - ME
+  - MI
+  - MN
+  - MO
+  - MS
+  - MT
+  - NC
+  - ND
+  - NE
+  - NH
+  - NJ
+  - NM
+  - NY
+  - OH
+  - OK
+  - PA
+  - RI
+  - SC
+  - SD
+  - TN
+  - TX
+  - UT
+  - VA
+  - VT
+  - WI
+  - WV
+  - WY
+  sources:
+  - kew-wcvp
+  note: Kew lists this plant as Andropogon gerardi.
+introduced_states:
+  value:
+  - HI
+  sources:
+  - kew-wcvp
+  note: Kew lists this plant as Andropogon gerardi.
+type:
+  value: grass
+  sources:
+  - mn-dnr-checklist
+lifespan:
+  value:
+  - perennial
+  sources:
+  - mn-dnr-checklist
+height_in:
+  value:
+    min: 24
+    max: 84
+  sources:
+  - minnesota-wildflowers
+  disagreements:
+  - value:
+      min: 36
+      max: 96
+    sources:
+    - umn-extension
+  - value:
+      min: 48
+      max: 96
+    sources:
+    - mn-bwsr
+    - umn-native-grasses
+spread_in: null
+spacing_in: null
+bloom_months:
+  value:
+  - 7
+  - 8
+  - 9
+  sources:
+  - mn-bwsr
+  - umn-extension
+  - season-watch
+  note: 'Combined from the Minnesota sources: BWSR says July and August, and UMN Extension says August-September. Season Watch photos show flower heads just out on July 16-25 and open flowers on August 4. Minnesota Wildflowers gives only a fruiting season (July-August).'
+  disagreements:
+  - value:
+    - 7
+    - 8
+    sources:
+    - mn-bwsr
+  - value:
+    - 8
+    - 9
+    sources:
+    - umn-extension
+    - tallgrass-prairie-center
+  - value:
+    - 7
+    - 8
+    - 9
+    - 10
+    sources:
+    - usda-plants
+bloom_colors:
+  value:
+  - purple
+  - yellow
+  sources:
+  - minnesota-wildflowers
+  note: Wind-pollinated grass; the colors are the flower spikes and anthers.
+sun:
+  value:
+  - full
+  - part
+  sources:
+  - minnesota-wildflowers
+soil: null
+moisture:
+  value:
+  - dry
+  - medium
+  sources:
+  - minnesota-wildflowers
+season:
+  emergence_months:
+    value:
+    - 5
+    sources:
+    - usfs-feis
+    note: 'Inference: FEIS says growth begins in mid to late spring, several weeks after cool-season grasses, and in Kansas between April 15 and May 1; we read that as May for Minnesota. It can be later: in a study that FEIS cites, plants were still dormant on May 15 and 5-10 cm tall on June 16.'
+  fruit_months:
+    value:
+    - 8
+    - 9
+    - 10
+    sources:
+    - season-watch
+    - mn-bwsr
+    - usfs-feis
+    note: Combined. Season Watch shows ripening seed heads on August 16 (Kittson County) and a seed head on October 13 (Hennepin County). BWSR says to collect seed in October. FEIS lists two Minnesota seed strains with the first mature seed on August 20 and shattering from September 4.
+    disagreements:
+    - value:
+      - 7
+      - 8
+      sources:
+      - minnesota-wildflowers
+      note: listed as the fruiting season; likely the flower heads, because BWSR gives these months for bloom
+    - value:
+      - 9
+      - 10
+      - 11
+      sources:
+      - tallgrass-prairie-center
+      note: seed is mature in October in northern Iowa; harvests ran from September 12 to November 2
+  fall_color:
+    value:
+    - bronze
+    - red
+    - purple
+    sources:
+    - mn-bwsr
+    - umn-native-grasses
+    note: Combined. BWSR says the stems are red, purple or bronze in fall. The UMN grass book says the leaves turn a rich bronze. The copper look is mapped to bronze.
+    disagreements:
+    - value:
+      - bronze
+      sources:
+      - umn-native-grasses
+      - uw-extension-hort
+  winter_form:
+    value: standing
+    sources:
+    - usda-plants
+    note: The USDA plant guide says the culms stay erect through the winter. Season Watch shows dry growth from the year before on January 29 (Dakota County).
+  years_to_first_bloom:
+    value:
+      min: 2
+      max: 2
+    sources:
+    - tallgrass-prairie-center
+    note: Flowers and seed at the end of the second growing season from direct seeding; the stand takes about 3 years to fill. BWSR says top growth is minimal in the first year.
+wildlife:
+  pollinators: null
+  specialists:
+    value: []
+    sources:
+    - mn-dnr-pollination-guide
+    note: 'The guide also lists: Numerous butterfly species.'
+  notes: null
+simulation:
+  clonal:
+    value: true
+    sources:
+    - mn-dnr-pollination-guide
+  spread_methods:
+    value:
+    - rhizome
+    - seed_gravity
+    estimate: true
+    sources:
+    - minnesota-wildflowers
+    note: 'The seed mode is an estimate: the whole spikelet drops off when ripe (Minnesota Wildflowers).'
+  aggressiveness: null
+  seed_production: null
+  self_seeding: null
+  ease_from_seed:
+    value: 5
+    estimate: true
+    sources:
+    - mn-bwsr
+    note: BWSR says at least two weeks of cold may improve germination.
+references:
+  kew-wcvp: https://www.gbif.org/species/207641570
+  mn-dnr-checklist: https://files.dnr.state.mn.us/natural_resources/plants/2026-mn-vascular-plant-checklist.xlsx
+  mn-dnr-pollination-guide: https://files.dnr.state.mn.us/eco/mcbs/pollinators/pollination-guide.xlsx
+  minnesota-wildflowers: https://www.minnesotawildflowers.info/grass-sedge-rush/big-bluestem
+  mn-bwsr: https://bwsr.state.mn.us/sites/default/files/2023-10/featured_plant_november_2023_big_bluestem.pdf
+  umn-extension: https://extension.umn.edu/planting-and-growing-guides/planting-and-maintaining-prairie-garden
+  umn-native-grasses: https://open.lib.umn.edu/nativegrasses/chapter/big-bluestem-andropogon-gerardii/
+  season-watch: https://seasonwatch.umn.edu/big-bluestem
+  uw-extension-hort: https://hort.extension.wisc.edu/gardening-with-native-ornamental-grasses/
+  tallgrass-prairie-center: https://tallgrassprairiecenter.org/native-seed-production-manual/species-production-guides/warm-season-grasses/big-bluestem
+  usda-plants: https://plants.usda.gov/DocumentLibrary/plantguide/pdf/pg_ange.pdf
+  usfs-feis: https://research.fs.usda.gov/feis/species-reviews/andger
+art_references:
+- url: https://www.inaturalist.org/observations/46098850
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/73112935/large.jpeg
+  author: annl
+  license: CC BY-NC
+  notes: 'Spring: a few dry stems from last year still stand, and others lie flat on the ground. The green ground cover is probably other grasses. May 16, Todd County, Minnesota'
+  stage:
+  - spring
+- url: https://www.inaturalist.org/observations/122598364
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/207590244/large.jpeg
+  author: kimcwren
+  license: CC BY-NC
+  notes: Early summer leaf shoots with a purple tinge. June 19, Goodhue County, Minnesota
+  stage:
+  - summer
+- url: https://www.inaturalist.org/observations/230390699
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/409081206/large.jpeg
+  author: dbujold
+  license: CC BY-NC
+  notes: 'Whole clump before the flower stems rise: broad arching leaves, green with a purple cast. The thin spikes in front are other grasses. July 1, Kasota, Minnesota'
+  stage:
+  - summer
+- url: https://www.inaturalist.org/observations/384580166
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/703999397/large.jpg
+  author: Mara
+  license: CC BY-NC
+  notes: Young flower head with three dark red-purple spikes, no anthers yet. July 24, Carlos Township, Minnesota
+  stage:
+  - bud
+- url: https://www.inaturalist.org/observations/246983342
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/441022320/large.jpeg
+  author: flwrs4evr
+  license: CC BY-NC
+  notes: 'Flower head close up: three spikes with orange and yellow anthers that hang down. August 4, Hastings, Minnesota'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/137648711
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/235119976/large.jpg
+  author: earnoodles
+  license: CC BY-NC
+  notes: The three-parted "turkey foot" head. August 8, Sherburne County, Minnesota
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/176704615
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/307243906/large.jpg
+  author: cbujold
+  license: CC BY-NC
+  notes: 'Height reference: tall flower stems above the other plants. August 4, Faribault, Minnesota'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/310205211
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/559838315/large.jpg
+  author: kristinabar
+  license: CC BY-NC
+  notes: Whole clump with ripening heads. August 27, Glyndon, Minnesota
+  stage:
+  - fruit
+- url: https://www.inaturalist.org/observations/404708259
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/743257556/large.jpg
+  author: Christina Cotnor
+  license: CC BY-NC
+  notes: Copper fall color. Low sun makes the color stronger. September 30, Glyndon, Minnesota
+  stage:
+  - fall
+- url: https://www.inaturalist.org/observations/247680977
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/442409660/large.jpeg
+  author: sls42
+  license: CC BY-NC
+  notes: Tan seed heads on orange-tan stems, close up. October 12, Lake Elmo, Minnesota
+  stage:
+  - fruit
+  - fall
+- url: https://www.inaturalist.org/observations/331303288
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/600986044/large.jpg
+  author: jhigbie
+  license: CC BY-NC
+  notes: Dry brown seed head close up, above snow. December 17, Eden Prairie, Minnesota
+  stage:
+  - winter
+- url: https://www.inaturalist.org/observations/343630452
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/625996436/large.jpg
+  author: sls42
+  license: CC BY-NC
+  notes: Bare tan stems that stand and lean above snow; most seed is gone. Low sun makes the color stronger. January 21, Afton, Minnesota
+  stage:
+  - winter

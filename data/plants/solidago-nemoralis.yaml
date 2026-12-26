@@ -1,0 +1,272 @@
+id: solidago-nemoralis
+scientific_name: Solidago nemoralis
+dnr_taxon: Solidago nemoralis
+family: Asteraceae
+common_names:
+- gray goldenrod
+state_native:
+  MN:
+    value: true
+    sources:
+    - mn-dnr-checklist
+native_states:
+  value:
+  - AL
+  - AR
+  - CT
+  - DE
+  - FL
+  - GA
+  - IA
+  - IL
+  - IN
+  - KS
+  - KY
+  - LA
+  - MA
+  - MD
+  - ME
+  - MI
+  - MN
+  - MO
+  - MS
+  - NC
+  - ND
+  - NE
+  - NH
+  - NJ
+  - NY
+  - OH
+  - OK
+  - PA
+  - RI
+  - SC
+  - SD
+  - TN
+  - TX
+  - VT
+  - WI
+  - WV
+  sources:
+  - kew-wcvp
+introduced_states:
+  value: []
+  sources:
+  - kew-wcvp
+type:
+  value: forb
+  sources:
+  - mn-dnr-checklist
+lifespan:
+  value:
+  - perennial
+  sources:
+  - mn-dnr-checklist
+height_in:
+  value:
+    min: 6
+    max: 30
+  sources:
+  - usda-plants
+  disagreements:
+  - value:
+      min: 12
+      max: 36
+    sources:
+    - minnesota-wildflowers
+    note: Minnesota Wildflowers says that it is often 2 ft or less
+  - value:
+      min: 6
+      max: 24
+    sources:
+    - ncsu-plant-toolbox
+spread_in:
+  value:
+    min: 6
+    max: 24
+  sources:
+  - ncsu-plant-toolbox
+spacing_in: null
+bloom_months:
+  value:
+  - 8
+  - 9
+  - 10
+  sources:
+  - minnesota-wildflowers
+  disagreements:
+  - value:
+    - 8
+    - 9
+    - 10
+    - 11
+    sources:
+    - ncsu-plant-toolbox
+bloom_colors:
+  value:
+  - yellow
+  sources:
+  - minnesota-wildflowers
+sun:
+  value:
+  - full
+  - part
+  sources:
+  - minnesota-wildflowers
+  disagreements:
+  - value:
+    - full
+    sources:
+    - usda-plants
+    - ncsu-plant-toolbox
+soil: null
+moisture:
+  value:
+  - dry
+  sources:
+  - minnesota-wildflowers
+  - usda-plants
+  note: Minnesota Wildflowers says dry ground.
+wildlife:
+  pollinators:
+    value:
+    - bees
+    - wasps
+    - flies
+    - butterflies
+    - moths
+    - beetles
+    sources:
+    - usda-plants
+  specialists:
+    value: []
+    sources:
+    - mn-dnr-pollination-guide
+    note: 'The guide also lists: Numerous bee species.'
+  notes:
+    value: Goldfinches and other songbirds eat the seeds. The caterpillars of many moths feed on goldenrods. Several specialist bees collect the pollen of goldenrods. Deer and rabbits eat it only sometimes.
+    sources:
+    - ncsu-plant-toolbox
+season:
+  emergence_months: null
+  fruit_months: null
+  fall_color: null
+  winter_form: null
+  years_to_first_bloom: null
+simulation:
+  clonal:
+    value: true
+    sources:
+    - mn-dnr-pollination-guide
+  spread_methods:
+    value:
+    - rhizome
+    - seed_wind
+    sources:
+    - usda-plants
+  aggressiveness:
+    value: 3
+    estimate: true
+    sources:
+    - ncsu-plant-toolbox
+    - usda-plants
+    note: Sources differ. NC State calls it somewhat weedy.
+  seed_production:
+    value: high
+    estimate: true
+    sources:
+    - minnesota-wildflowers
+    note: An estimate. The author mentions a high seed production in a comment on the page. No source gives a yield.
+  self_seeding:
+    value: 3
+    estimate: true
+    sources:
+    - ncsu-plant-toolbox
+    note: All three say that it self-seeds. NC State says to cut the old flowers to limit it.
+  ease_from_seed:
+    value: 3
+    estimate: true
+    sources:
+    - usda-plants
+    note: The USDA fact sheet says 90 days, or sow in fall.
+references:
+  kew-wcvp: https://www.gbif.org/species/206756478
+  mn-dnr-checklist: https://files.dnr.state.mn.us/natural_resources/plants/2026-mn-vascular-plant-checklist.xlsx
+  mn-dnr-pollination-guide: https://files.dnr.state.mn.us/eco/mcbs/pollinators/pollination-guide.xlsx
+  minnesota-wildflowers: https://www.minnesotawildflowers.info/flower/gray-goldenrod
+  ncsu-plant-toolbox: https://plants.ces.ncsu.edu/plants/solidago-nemoralis/
+  usda-plants: https://plants.sc.egov.usda.gov/DocumentLibrary/factsheet/pdf/fs_sone.pdf
+art_references:
+- url: https://www.inaturalist.org/observations/276381987
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/496336266/large.jpg
+  author: Jimmy Triplett
+  license: CC BY-NC
+  notes: 'Leafy spring clump: gray-green, lance-shaped leaves on short stems. Used for the spring habit. April 28, Jacksonville, Alabama'
+  stage:
+  - spring
+- url: https://www.inaturalist.org/observations/368003270
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/672104796/large.jpg
+  author: skyjfox
+  license: CC BY-NC
+  notes: A young stem over a tuft of oval, gray-green leaves. May 29, Rockingham, NC, US
+  stage:
+  - spring
+  - summer
+- url: https://www.inaturalist.org/observations/143719753
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/246528640/large.jpeg
+  author: Andy Fyon
+  license: CC BY-NC
+  notes: Thin stems that end in narrow, one-sided, nodding plumes. September 23, Harwich, Chatham-Kent, ON, Canada
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/59839184
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/95643826/large.jpg
+  author: Ken Kneidel
+  license: CC0
+  notes: A clump of stems with small leaves and many arching yellow plumes. Fuller than most plants. September 16, Charlotte, NC, US
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/186344102
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/325626522/large.jpg
+  author: Ryan Sorrells
+  license: CC BY
+  notes: One narrow, upright plume in gold, with groups of heads along the stem. October 5, United States
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/326621397
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/591584095/large.jpg
+  author: eseaton
+  license: CC BY-NC
+  notes: A stem with small gray-green leaves, and a dense plume that nods to one side. November 14, Goreville, IL, US
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/141308498
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/242050358/large.jpg
+  author: Liza Hagey
+  license: CC BY-NC
+  notes: Several plumes of deep yellow, wider in the middle, that lean different ways. November 6, Hickory, NC, US
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/327255223
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/592847421/large.jpg
+  author: vivianbouse
+  license: CC BY-NC
+  notes: Closed, brown-gold plumes on dark red stems, with a tuft of leaves. November 18, Villa Ridge, MO, US
+  stage:
+  - fruit
+  - fall
+- url: https://www.inaturalist.org/observations/260011370
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/466855637/large.jpg
+  author: Becky Dill
+  license: CC0
+  notes: Close view of tan fluff in curved, one-sided plumes, with curled gray leaves. January 29, Polkton, NC, US
+  stage:
+  - fruit
+  - winter
+- url: https://www.inaturalist.org/observations/420097008
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/774334057/large.jpg
+  author: Becky Dill
+  license: CC0
+  notes: A field of standing gray-tan fluffy plumes in December. December 13, Wadesboro, NC, US
+  stage:
+  - winter

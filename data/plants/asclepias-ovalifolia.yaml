@@ -1,0 +1,216 @@
+id: asclepias-ovalifolia
+scientific_name: Asclepias ovalifolia
+dnr_taxon: Asclepias ovalifolia
+family: Apocynaceae
+common_names:
+- oval-leaved milkweed
+- dwarf milkweed
+- oval-leaf milkweed
+state_native:
+  MN:
+    value: true
+    sources:
+    - mn-dnr-checklist
+native_states:
+  value:
+  - IA
+  - IL
+  - MI
+  - MN
+  - MT
+  - ND
+  - SD
+  - WI
+  - WY
+  sources:
+  - kew-wcvp
+introduced_states:
+  value: []
+  sources:
+  - kew-wcvp
+type:
+  value: forb
+  sources:
+  - mn-dnr-checklist
+lifespan:
+  value:
+  - perennial
+  sources:
+  - mn-dnr-checklist
+height_in:
+  value:
+    min: 10
+    max: 24
+  sources:
+  - minnesota-wildflowers
+  disagreements:
+  - value:
+      min: 8
+      max: 24
+    sources:
+    - wisconsin-dnr
+spread_in: null
+spacing_in: null
+bloom_months:
+  value:
+  - 6
+  - 7
+  sources:
+  - minnesota-wildflowers
+  - wisconsin-dnr
+  note: The Wisconsin DNR says early June to early July.
+bloom_colors:
+  value:
+  - white
+  - green
+  sources:
+  - minnesota-wildflowers
+  note: White hoods above petals that are white with a green or purple tint. The flowers turn yellow with age (Minnesota Wildflowers).
+  disagreements:
+  - value:
+    - cream
+    - green
+    - purple
+    sources:
+    - wisconsin-dnr
+sun:
+  value:
+  - full
+  - part
+  sources:
+  - minnesota-wildflowers
+soil:
+  value:
+  - sand
+  sources:
+  - minnesota-wildflowers
+moisture:
+  value:
+  - dry
+  sources:
+  - minnesota-wildflowers
+wildlife:
+  pollinators: null
+  specialists:
+    value:
+    - Danaus plexippus
+    sources:
+    - mn-dnr-pollination-guide
+  notes:
+    value: 'Monarch caterpillars eat the leaves. The milky sap is toxic, so mammals usually leave the plant alone. Goldfinches sometimes line their nests with the silk of the seeds. It is rare in parts of its range: Illinois lists it as endangered, and Wisconsin as threatened.'
+    sources:
+    - wisconsin-dnr
+season:
+  emergence_months: null
+  fruit_months:
+    value:
+    - 6
+    - 7
+    - 8
+    sources:
+    - wisconsin-dnr
+    note: Late June to late August.
+  fall_color: null
+  winter_form: null
+  years_to_first_bloom: null
+simulation:
+  clonal:
+    value: true
+    sources:
+    - mn-dnr-pollination-guide
+    - wisconsin-dnr
+    note: A slender rhizome (Wisconsin DNR).
+  spread_methods: null
+  aggressiveness:
+    value: 2
+    estimate: true
+    sources:
+    - minnesota-wildflowers
+    note: It grows as groups of single stems, and comes back easily on sandy road edges (Minnesota Wildflowers).
+  seed_production:
+    value: low
+    estimate: true
+    note: A guess from the photos, which show 1 to 4 pods on a stem.
+  self_seeding:
+    value: 2
+    estimate: true
+    sources:
+    - minnesota-wildflowers
+    note: No source speaks of seedlings in a garden. See aggressiveness.
+  ease_from_seed:
+    value: 2
+    estimate: true
+    sources:
+    - kaye-milkweed-2018
+    note: 'The seed needs a long time in the cold: 120 days in an older study that Kaye and others list.'
+references:
+  kew-wcvp: https://www.gbif.org/species/206553652
+  mn-dnr-checklist: https://files.dnr.state.mn.us/natural_resources/plants/2026-mn-vascular-plant-checklist.xlsx
+  mn-dnr-pollination-guide: https://files.dnr.state.mn.us/eco/mcbs/pollinators/pollination-guide.xlsx
+  minnesota-wildflowers: https://www.minnesotawildflowers.info/flower/oval-leaf-milkweed
+  wisconsin-dnr: https://apps.dnr.wi.gov/biodiversity/Home/detail/plants/8679
+  kaye-milkweed-2018: https://pmc.ncbi.nlm.nih.gov/articles/PMC5861461/
+art_references:
+- url: https://www.inaturalist.org/observations/364715983
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/666411007/large.jpg
+  author: potatosackz
+  license: CC BY-NC
+  notes: 'A young shoot: four oval, light green leaves on bare ground. May 24, Wisconsin, US'
+  stage:
+  - spring
+- url: https://www.inaturalist.org/observations/80930501
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/132687900/large.jpg
+  author: starrbright651
+  license: CC BY-NC
+  notes: A short stem with downy, gray-green leaves around a cluster of round green buds. May 30, Burnett County, US-WI, US
+  stage:
+  - bud
+- url: https://www.inaturalist.org/observations/51061603
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/81111348/large.jpeg
+  author: Craig Ontl
+  license: CC BY-NC
+  notes: 'A whole plant: pairs of blue-green oval leaves with pale veins, and a loose white cluster above them. June 26, Wisconsin, US'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/123178170
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/208644583/large.jpeg
+  author: Esben Kjaer
+  license: CC BY
+  notes: White hoods above pale green petals, with purple-gray buds in the middle. June 23, Sibley, ND, USA
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/225647300
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/400083537/large.jpg
+  author: Shaun Michael
+  license: CC BY-NC
+  notes: A leafy stem with a few large, separate flowers. The old ones turn yellow. June 27, North Dakota, US
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/129675107
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/220405129/large.jpeg
+  author: mrabenberg
+  license: CC BY-NC
+  notes: A stem top with four upright, slim, downy, pale green pods. August 5, DSL tract W of Wing, Burleigh County, ND, USA
+  stage:
+  - fruit
+- url: https://www.inaturalist.org/observations/131091789
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/223102061/large.jpeg
+  author: DianeN
+  license: CC BY-NC
+  notes: Two gray-green pods that point up among the top leaves. August 16, Percy Township, MN, USA
+  stage:
+  - fruit
+- url: https://www.inaturalist.org/observations/310283057
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/559983171/large.jpg
+  author: hillie_wildflower
+  license: CC BY-NC
+  notes: An open tan pod with shining white silk and brown seeds. August 30, Wisconsin, US
+  stage:
+  - fruit
+- url: https://www.inaturalist.org/observations/318796506
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/576206529/large.jpg
+  author: John Waidner
+  license: CC BY-NC
+  notes: Two stems with yellow leaves; the low ones are dry. October 4, Grassy Butte, ND 58634, USA
+  stage:
+  - fall

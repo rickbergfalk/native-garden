@@ -1,0 +1,209 @@
+id: monarda-bradburiana
+scientific_name: Monarda bradburiana
+dnr_taxon: Monarda bradburiana
+synonyms:
+- Monarda bradburyana
+- Monarda russeliana
+family: Lamiaceae
+common_names:
+- Bradbury's monarda
+- Bradbury's bee balm
+- eastern beebalm
+state_native:
+  MN:
+    value: false
+    sources:
+    - mn-dnr-checklist
+    note: Not in the Minnesota checklist.
+native_states:
+  value:
+  - AL
+  - AR
+  - IL
+  - IN
+  - KS
+  - KY
+  - MO
+  - NE
+  - OK
+  - TN
+  - TX
+  sources:
+  - kew-wcvp
+  note: Kew lists this plant as Monarda bradburyana.
+introduced_states:
+  value: []
+  sources:
+  - kew-wcvp
+  note: Kew lists this plant as Monarda bradburyana.
+type:
+  value: forb
+  sources:
+  - usda-plants
+lifespan:
+  value:
+  - perennial
+  sources:
+  - usda-plants
+  - ncsu-plant-toolbox
+height_in:
+  value:
+    min: 12
+    max: 24
+  sources:
+  - ncsu-plant-toolbox
+spread_in:
+  value:
+    min: 12
+    max: 24
+  sources:
+  - illinois-extension
+  disagreements:
+  - value:
+      min: 24
+      max: 36
+    sources:
+    - ncsu-plant-toolbox
+spacing_in: null
+bloom_months:
+  value:
+  - 5
+  sources:
+  - illinois-extension
+  note: 'In central Illinois: from around May, for a few weeks. It is probably later farther north.'
+  disagreements:
+  - value:
+    - 4
+    - 5
+    sources:
+    - ncsu-plant-toolbox
+    note: North Carolina
+bloom_colors:
+  value:
+  - pink
+  - white
+  sources:
+  - ncsu-plant-toolbox
+  note: Pale pink to white flowers with purple spots. Leafy bracts tinged pink or purple sit under each head.
+sun:
+  value:
+  - full
+  - part
+  sources:
+  - ncsu-plant-toolbox
+soil:
+  value:
+  - loam
+  - clay
+  - sand
+  - rocky
+  sources:
+  - ncsu-plant-toolbox
+moisture:
+  value:
+  - dry
+  - medium
+  sources:
+  - ncsu-plant-toolbox
+season:
+  emergence_months: null
+  fruit_months: null
+  fall_color:
+    value:
+    - red
+    - purple
+    sources:
+    - illinois-extension
+    note: Leaves turn burgundy red or purple. The color starts slowly, gets stronger in cool weather (seen in mid-November in central Illinois), and fades to brown by midwinter.
+  winter_form:
+    value: standing
+    sources:
+    - illinois-extension
+    note: The coarse seed heads and the brown leaves stay on for most of the winter in central Illinois.
+  years_to_first_bloom: null
+wildlife:
+  pollinators: null
+  specialists: null
+  notes:
+    value: Deer and rabbits mostly avoid the oregano-scented leaves.
+    sources:
+    - ncsu-plant-toolbox
+simulation:
+  clonal: null
+  spread_methods: null
+  aggressiveness:
+    value: 2
+    estimate: true
+    sources:
+    - illinois-extension
+  seed_production: null
+  self_seeding:
+    value: 3
+    estimate: true
+    sources:
+    - ncsu-plant-toolbox
+  ease_from_seed: null
+references:
+  kew-wcvp: https://www.gbif.org/species/207237121
+  mn-dnr-checklist: https://files.dnr.state.mn.us/natural_resources/plants/2026-mn-vascular-plant-checklist.xlsx
+  ncsu-plant-toolbox: https://plants.ces.ncsu.edu/plants/monarda-bradburyana/
+  illinois-extension: https://extension.illinois.edu/blogs/garden-scoop/2025-11-18-late-season-standouts
+  usda-plants: https://plants.usda.gov/plant-profile/MOBR2
+art_references:
+- url: https://www.inaturalist.org/observations/205030049
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/362471198/large.jpg
+  author: Matt Tomlinson
+  license: CC BY-NC
+  notes: 'Many young stems in spring: broad yellow-green leaves tinged rose. April 1, Illinois'
+  stage:
+  - spring
+- url: https://www.inaturalist.org/observations/280617707
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/504015626/large.jpg
+  author: Liatris
+  license: CC BY-NC
+  notes: 'A bud: a green button on a star of pale purple-pink bracts, over broad leaves. May 12, Illinois'
+  stage:
+  - bud
+- url: https://www.inaturalist.org/observations/285225294
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/512666377/large.jpg
+  author: earthtoerin
+  license: CC BY-NC
+  notes: 'Two stems in bloom in the woods: pairs of broad leaves, and one head per stem. May 6, Missouri'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/12899431
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/18732191/large.jpeg
+  author: Trevor Edmonson
+  license: CC BY
+  notes: 'A dense stand in bloom: pale pink heads over dark leaves, with some spent heads. May 28'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/351010765
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/640481730/large.jpg
+  author: Devin Moon
+  license: CC BY-NC
+  notes: 'A white head close up: the wide lower lips hang and have magenta spots, the narrow upper lips curl up. April 13, Arkansas'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/70408240
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/114454727/large.jpeg
+  author: Theo Witsell
+  license: CC BY-NC
+  notes: Round red-brown seed heads over yellow-green leaves. August 21, Arkansas
+  stage:
+  - fruit
+- url: https://www.inaturalist.org/observations/250366939
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/447754069/large.jpeg
+  author: Conway Hawn
+  license: CC0
+  notes: 'Fall leaves: some red, some still green. November 3, Missouri'
+  stage:
+  - fall
+- url: https://www.inaturalist.org/observations/140937073
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/241335024/large.jpeg
+  author: Jennifer Anderson-Cruz
+  license: CC BY-NC
+  notes: A round gray-brown seed head on a dark stem, with tan leaves still on it. November 2, Illinois
+  stage:
+  - winter
+notes: 'Not in the Minnesota checklist, so dnr_taxon repeats the scientific name. Some Illinois Extension facts (size, May bloom, winter seed heads) are on a second page: https://extension.illinois.edu/blogs/garden-scoop/2024-12-02-falls-final-flourish-native-plants-late-season-color'

@@ -1,0 +1,286 @@
+id: anaphalis-margaritacea
+scientific_name: Anaphalis margaritacea
+dnr_taxon: Anaphalis margaritacea
+family: Asteraceae
+common_names:
+- pearly everlasting
+- western pearly everlasting
+state_native:
+  MN:
+    value: true
+    sources:
+    - mn-dnr-checklist
+native_states:
+  value:
+  - AK
+  - AR
+  - AZ
+  - CA
+  - CO
+  - CT
+  - DE
+  - IA
+  - ID
+  - IL
+  - IN
+  - KY
+  - MA
+  - MD
+  - ME
+  - MI
+  - MN
+  - MT
+  - NC
+  - NE
+  - NH
+  - NJ
+  - NM
+  - NV
+  - NY
+  - OH
+  - OR
+  - PA
+  - RI
+  - SD
+  - TN
+  - TX
+  - UT
+  - VA
+  - VT
+  - WA
+  - WI
+  - WV
+  - WY
+  sources:
+  - kew-wcvp
+introduced_states:
+  value: []
+  sources:
+  - kew-wcvp
+type:
+  value: forb
+  sources:
+  - mn-dnr-checklist
+lifespan:
+  value:
+  - perennial
+  sources:
+  - mn-dnr-checklist
+height_in:
+  value:
+    min: 12
+    max: 36
+  sources:
+  - minnesota-wildflowers
+  disagreements:
+  - value:
+      min: 9
+      max: 36
+    sources:
+    - ncsu-plant-toolbox
+  - value:
+      min: 36
+      max: 36
+    sources:
+    - mn-bwsr
+    note: up to 3 ft
+spread_in:
+  value:
+    min: 12
+    max: 24
+  sources:
+  - ncsu-plant-toolbox
+  note: The size of one clump. It keeps spreading by its roots.
+  disagreements:
+  - value:
+      min: 36
+      max: 36
+    sources:
+    - mn-bwsr
+    note: up to 3 ft
+spacing_in: null
+bloom_months:
+  value:
+  - 7
+  - 8
+  - 9
+  - 10
+  sources:
+  - minnesota-wildflowers
+bloom_colors:
+  value:
+  - white
+  sources:
+  - minnesota-wildflowers
+  note: White papery bracts around a small yellow center. Male and female flowers usually grow on separate plants.
+sun:
+  value:
+  - full
+  - part
+  sources:
+  - minnesota-wildflowers
+  - ncsu-plant-toolbox
+  - mn-bwsr
+soil:
+  value:
+  - sand
+  - loam
+  - clay
+  - rocky
+  sources:
+  - mn-bwsr
+  disagreements:
+  - value:
+    - sand
+    - loam
+    sources:
+    - ncsu-plant-toolbox
+moisture:
+  value:
+  - dry
+  sources:
+  - minnesota-wildflowers
+  note: Minnesota Wildflowers says dry ground.
+wildlife:
+  pollinators:
+    value:
+    - bees
+    - butterflies
+    sources:
+    - mn-bwsr
+  specialists:
+    value:
+    - Vanessa virginiensis
+    sources:
+    - mn-dnr-pollination-guide
+  notes:
+    value: The caterpillars of the American lady butterfly feed inside nests of silk and leaves. The plant can look ragged in summer, and then recovers and blooms. Deer leave it alone.
+    sources:
+    - mn-bwsr
+season:
+  emergence_months: null
+  fruit_months:
+    value:
+    - 9
+    - 10
+    sources:
+    - ncsu-plant-toolbox
+    note: NC State says that the seed ripens in fall; we read that as September and October.
+  fall_color: null
+  winter_form: null
+  years_to_first_bloom: null
+simulation:
+  clonal:
+    value: true
+    sources:
+    - mn-dnr-pollination-guide
+  spread_methods:
+    value:
+    - rhizome
+    - seed_wind
+    sources:
+    - minnesota-wildflowers
+  aggressiveness:
+    value: 4
+    estimate: true
+    sources:
+    - minnesota-wildflowers
+  seed_production:
+    value: medium
+    estimate: true
+    sources:
+    - minnesota-wildflowers
+    note: No source gives a yield. A plant is usually all male or all female, and only female plants make much seed.
+  self_seeding:
+    value: 3
+    estimate: true
+    sources:
+    - minnesota-wildflowers
+    note: The wind carries the seed. No source says how freely it seeds itself in a garden.
+  ease_from_seed:
+    value: 4
+    estimate: true
+    sources:
+    - mn-bwsr
+    note: A customer there got nearly all seeds to grow without cold, only more slowly.
+references:
+  kew-wcvp: https://www.gbif.org/species/206730025
+  mn-dnr-checklist: https://files.dnr.state.mn.us/natural_resources/plants/2026-mn-vascular-plant-checklist.xlsx
+  mn-dnr-pollination-guide: https://files.dnr.state.mn.us/eco/mcbs/pollinators/pollination-guide.xlsx
+  minnesota-wildflowers: https://www.minnesotawildflowers.info/flower/pearly-everlasting
+  mn-bwsr: https://bwsr.state.mn.us/sites/default/files/2025-02/featured_plant_march_2025_pearly_everlasting.pdf
+  ncsu-plant-toolbox: https://plants.ces.ncsu.edu/plants/anaphalis-margaritacea/
+art_references:
+- url: https://www.inaturalist.org/observations/26110816
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/40515835/large.jpg
+  author: Hannah Edstrom
+  license: CC BY-NC
+  notes: 'A new shoot: a rosette of broad, felted, silver-green leaves. May 28, Superior National Forest, Minnesota'
+  stage:
+  - spring
+- url: https://www.inaturalist.org/observations/38985757
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/61903250/large.jpg
+  author: Marisa Lee
+  license: CC BY-NC
+  notes: A group of leafy shoots, gray-green with pale undersides. May 26, Duluth, Minnesota
+  stage:
+  - spring
+- url: https://www.inaturalist.org/observations/88892024
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/146727414/large.jpg
+  author: Tom Zeiner
+  license: CC BY-NC
+  notes: 'A patch as the heads open: tight white knobs above narrow green leaves that arch. July 27, Somerset, Colorado'
+  stage:
+  - bud
+  - bloom
+- url: https://www.inaturalist.org/observations/90355733
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/149327300/large.jpg
+  author: jacobengel
+  license: CC BY-NC
+  notes: 'One flat cluster from above: round white heads with yellow centers. August 6, Blackduck, Minnesota'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/174391867
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/302919147/large.jpeg
+  author: meganphillipslowery
+  license: CC BY-NC
+  notes: 'A stand from the side: upright leafy stems, and white clusters at different heights. August 13, Larimer County, Colorado'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/239393549
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/426357995/large.jpeg
+  author: Sami Dolan
+  license: CC BY-NC
+  notes: 'A dense patch: a sheet of white clusters with small brown centers, over silver-gray leaves. September 1, Aitkin, Minnesota'
+  stage:
+  - bloom
+  - fruit
+- url: https://www.inaturalist.org/observations/187508759
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/327930873/large.jpeg
+  author: Ed Mallam
+  license: CC BY-NC
+  notes: One cluster that is still white, with tan centers. October 14, Duluth, Minnesota
+  stage:
+  - fruit
+  - fall
+- url: https://www.inaturalist.org/observations/219871486
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/389215501/large.jpg
+  author: cbradley
+  license: CC BY-NC
+  notes: 'A whole dry clump: cream-white heads over brown stems and leaves. October 4, Ouray County, Colorado'
+  stage:
+  - fall
+- url: https://www.inaturalist.org/observations/410610892
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/755208840/large.jpg
+  author: Laura Baxley
+  license: CC BY-NC
+  notes: Cream-tan, fluffy heads on dead stems. October 24, Hastings, Minnesota
+  stage:
+  - fall
+- url: https://www.inaturalist.org/observations/274369033
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/493269890/large.jpg
+  author: LeAnn Plinske
+  license: CC BY-NC
+  notes: 'Old heads after winter, close up: gray-white, open, papery stars. April 26, Merrifield, Minnesota'
+  stage:
+  - winter

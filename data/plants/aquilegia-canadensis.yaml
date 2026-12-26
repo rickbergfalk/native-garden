@@ -1,0 +1,224 @@
+id: aquilegia-canadensis
+scientific_name: Aquilegia canadensis
+dnr_taxon: Aquilegia canadensis
+family: Ranunculaceae
+common_names:
+- columbine
+- red columbine
+state_native:
+  MN:
+    value: true
+    sources:
+    - mn-dnr-checklist
+native_states:
+  value:
+  - AL
+  - AR
+  - CT
+  - DE
+  - FL
+  - GA
+  - IA
+  - IL
+  - IN
+  - KS
+  - KY
+  - MA
+  - MD
+  - ME
+  - MI
+  - MN
+  - MO
+  - MS
+  - NC
+  - ND
+  - NE
+  - NH
+  - NJ
+  - NY
+  - OH
+  - OK
+  - PA
+  - RI
+  - SC
+  - SD
+  - TN
+  - TX
+  - VA
+  - VT
+  - WI
+  - WV
+  sources:
+  - kew-wcvp
+introduced_states:
+  value: []
+  sources:
+  - kew-wcvp
+type:
+  value: forb
+  sources:
+  - mn-dnr-checklist
+lifespan:
+  value:
+  - perennial
+  sources:
+  - mn-dnr-checklist
+height_in:
+  value:
+    min: 12
+    max: 36
+  sources:
+  - minnesota-wildflowers
+spread_in:
+  value:
+    min: 12
+    max: 18
+  sources:
+  - ncsu-plant-toolbox
+spacing_in: null
+bloom_months:
+  value:
+  - 5
+  - 6
+  - 7
+  sources:
+  - minnesota-wildflowers
+bloom_colors:
+  value:
+  - red
+  - yellow
+  sources:
+  - minnesota-wildflowers
+  note: Red spurs and sepals with yellow petals.
+sun:
+  value:
+  - full
+  - part
+  - shade
+  sources:
+  - minnesota-wildflowers
+  note: Prefers light or part shade.
+soil: null
+moisture:
+  value:
+  - dry
+  - medium
+  sources:
+  - ncsu-plant-toolbox
+  note: It needs good drainage.
+wildlife:
+  pollinators: null
+  specialists:
+    value:
+    - Erynnis lucilius
+    - Papaipema leucostigma
+    sources:
+    - mn-dnr-pollination-guide
+  notes:
+    value: Finches and buntings eat the seeds. Larval host of the columbine duskywing. The foliage is toxic, so mammals mostly leave it alone, though one MNW commenter reports deer damage.
+    sources:
+    - minnesota-wildflowers
+simulation:
+  clonal:
+    value: true
+    sources:
+    - mn-dnr-pollination-guide
+  spread_methods:
+    value:
+    - seed_gravity
+    - rhizome
+    sources:
+    - minnesota-wildflowers
+    note: IL says rhizomes form only now and then.
+  aggressiveness:
+    value: 2
+    sources:
+    - minnesota-wildflowers
+    estimate: true
+  seed_production:
+    value: high
+    sources:
+    - minnesota-wildflowers
+    estimate: true
+    note: Each pod releases many seeds and the plant increases quickly by self-seeding.
+  self_seeding: null
+  ease_from_seed: null
+references:
+  kew-wcvp: https://www.gbif.org/species/207650258
+  mn-dnr-checklist: https://files.dnr.state.mn.us/natural_resources/plants/2026-mn-vascular-plant-checklist.xlsx
+  mn-dnr-pollination-guide: https://files.dnr.state.mn.us/eco/mcbs/pollinators/pollination-guide.xlsx
+  minnesota-wildflowers: https://www.minnesotawildflowers.info/flower/red-columbine
+  ncsu-plant-toolbox: https://plants.ces.ncsu.edu/plants/aquilegia-canadensis/
+art_references:
+- url: https://www.inaturalist.org/observations/71252888
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/115975685/large.jpg
+  author: Linda Russell
+  license: CC BY-NC
+  notes: Dark purple, folded new leaves on red-purple stalks. March 14, Minnetonka, Minnesota
+  stage:
+  - spring
+- url: https://www.inaturalist.org/observations/75114273
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/122844561/large.jpg
+  author: Jesse
+  license: CC BY-NC
+  notes: 'Low leaves from above: rounded, lobed leaflets in threes, blue-green with a purple tint in the middle. April 24, Nerstrand, Minnesota'
+  stage:
+  - spring
+- url: https://www.inaturalist.org/observations/6023480
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/7538752/large.jpeg
+  author: Scott Sauer
+  license: CC BY-NC
+  notes: 'Whole plant: many branched dark red stems, hanging buds and first flowers above the leaves. April 29, Black Earth, Wisconsin (not Minnesota)'
+  stage:
+  - bud
+  - bloom
+- url: https://www.inaturalist.org/observations/284179762
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/510696560/large.jpg
+  author: Andrzej Affek
+  license: CC BY-NC
+  notes: 'Whole plant in full bloom: red drops at many heights, thin stems. May 25, Cross Plains, Wisconsin (not Minnesota)'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/745816
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/937643/large.jpg
+  author: Greg Lasley
+  license: CC BY-NC
+  notes: 'One flower from the side: arched red stalk, five spurs with knobs, red sepals, yellow petal mouths and stamens. June 19, St. Louis County, Minnesota'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/421587955
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/777379569/large.jpg
+  author: adrianhegeman
+  license: CC BY-NC
+  notes: Upright, yellow-green, beaked pods on straight stalks, with the last flowers. June 29, Schroeder, Minnesota
+  stage:
+  - bloom
+  - fruit
+- url: https://www.inaturalist.org/observations/374815575
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/685136488/large.jpg
+  author: Halen Cloud
+  license: CC BY-NC
+  notes: An open, dry tan pod group from above with black seeds, beside green pods with long beaks. June 9, Sioux City, Iowa (not Minnesota)
+  stage:
+  - fruit
+- url: https://www.inaturalist.org/observations/396045372
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/726259733/large.jpg
+  author: Shroom Enjoyer
+  license: CC BY-NC
+  notes: 'Low leaves: some pink-purple with yellow veins, some still green, dark dead stalks. August 30, McGregor, Minnesota'
+  stage:
+  - fall
+- url: https://www.inaturalist.org/observations/34723295
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/54672195/large.jpeg
+  author: Angus Mossman
+  license: CC BY-NC
+  notes: Low leaves turned pale yellow, a little purple at the edges. October 20, Lake County, Minnesota
+  stage:
+  - fall
+- url: https://www.inaturalist.org/observations/326406875
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/591135271/large.jpg
+  author: wirich
+  license: CC BY-NC
+  notes: Low leaves still dark green among fallen tree leaves, with bare straw-colored stalks. November 13, Janesville, Wisconsin (not Minnesota)
+  stage:
+  - fall

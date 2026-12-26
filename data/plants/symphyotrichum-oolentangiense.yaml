@@ -1,0 +1,232 @@
+id: symphyotrichum-oolentangiense
+scientific_name: Symphyotrichum oolentangiense
+dnr_taxon: Symphyotrichum oolentangiense
+family: Asteraceae
+common_names:
+- skyblue aster
+state_native:
+  MN:
+    value: true
+    sources:
+    - mn-dnr-checklist
+native_states:
+  value:
+  - AL
+  - AR
+  - FL
+  - GA
+  - IA
+  - IL
+  - IN
+  - KS
+  - KY
+  - LA
+  - MI
+  - MN
+  - MO
+  - MS
+  - NE
+  - NY
+  - OH
+  - OK
+  - PA
+  - SD
+  - TN
+  - TX
+  - WI
+  sources:
+  - kew-wcvp
+introduced_states:
+  value: []
+  sources:
+  - kew-wcvp
+type:
+  value: forb
+  sources:
+  - mn-dnr-checklist
+lifespan:
+  value:
+  - perennial
+  sources:
+  - mn-dnr-checklist
+height_in:
+  value:
+    min: 12
+    max: 40
+  sources:
+  - minnesota-wildflowers
+  note: Minnesota Wildflowers says 12 to 40 in.
+  disagreements:
+  - value:
+      min: 24
+      max: 24
+    sources:
+    - ncsu-plant-toolbox
+spread_in:
+  value:
+    min: 18
+    max: 24
+  sources:
+  - ncsu-plant-toolbox
+spacing_in: null
+bloom_months:
+  value:
+  - 8
+  - 9
+  - 10
+  sources:
+  - minnesota-wildflowers
+  disagreements:
+  - value:
+    - 8
+    - 9
+    - 10
+    - 11
+    sources:
+    - ncsu-plant-toolbox
+bloom_colors:
+  value:
+  - blue
+  - purple
+  sources:
+  - minnesota-wildflowers
+  - ncsu-plant-toolbox
+  note: Pale blue to blue-violet or lavender, and rarely white. The yellow centers turn red with age.
+sun:
+  value:
+  - full
+  - part
+  sources:
+  - minnesota-wildflowers
+  - ncsu-plant-toolbox
+soil: null
+moisture:
+  value:
+  - dry
+  sources:
+  - minnesota-wildflowers
+  note: Minnesota Wildflowers says dry ground.
+wildlife:
+  pollinators: null
+  specialists:
+    value: []
+    sources:
+    - mn-dnr-pollination-guide
+    note: 'The guide also lists: Numerous bee species.'
+  notes: null
+season:
+  emergence_months: null
+  fruit_months:
+    value:
+    - 9
+    - 10
+    - 11
+    sources:
+    - ncsu-plant-toolbox
+    note: The source says only 'fall'.
+  fall_color: null
+  winter_form: null
+  years_to_first_bloom: null
+simulation:
+  clonal:
+    value: true
+    sources:
+    - mn-dnr-pollination-guide
+    - ncsu-plant-toolbox
+  spread_methods:
+    value:
+    - rhizome
+    - seed_wind
+    sources:
+    - ncsu-plant-toolbox
+  aggressiveness:
+    value: 2
+    estimate: true
+    sources:
+    - ncsu-plant-toolbox
+    note: All three call it not aggressive.
+  seed_production: null
+  self_seeding:
+    value: 3
+    estimate: true
+    sources:
+    - ncsu-plant-toolbox
+    note: It seeds itself.
+  ease_from_seed: null
+references:
+  kew-wcvp: https://www.gbif.org/species/206655280
+  mn-dnr-checklist: https://files.dnr.state.mn.us/natural_resources/plants/2026-mn-vascular-plant-checklist.xlsx
+  mn-dnr-pollination-guide: https://files.dnr.state.mn.us/eco/mcbs/pollinators/pollination-guide.xlsx
+  minnesota-wildflowers: https://www.minnesotawildflowers.info/flower/sky-blue-aster
+  ncsu-plant-toolbox: https://plants.ces.ncsu.edu/plants/symphyotrichum-oolentangiense/
+art_references:
+- url: https://www.inaturalist.org/observations/278486041
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/500032929/large.jpeg
+  author: Brandon Corder
+  license: CC BY
+  notes: A rosette of rough, arrow-shaped, gray-green leaves on long stalks. May 4, Dane County, WI, USA
+  stage:
+  - spring
+- url: https://www.inaturalist.org/observations/27117312
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/42153603/large.jpg
+  author: cassi saari
+  license: CC BY-NC
+  notes: 'A flat rosette from above: broad, heart-shaped leaves on long stalks. June 15, Walworth, Wisconsin, United States'
+  stage:
+  - summer
+- url: https://www.inaturalist.org/observations/307721026
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/555084327/large.jpg
+  author: Lauren McLaurin
+  license: CC BY
+  notes: An open, much-branched top with very many small green buds and one flower. August 19, Juneau County, WI, USA
+  stage:
+  - bud
+- url: https://www.inaturalist.org/observations/93187345
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/154411650/large.jpg
+  author: Jeff Steele
+  license: CC BY-NC
+  notes: A thin, dark, upright stem without large leaves, with lavender flowers held far apart in an open top. August 31, University of Wisconsin–Madison Arboretum, Fitchburg, WI, US
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/239668215
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/426867798/large.jpeg
+  author: rayrob
+  license: CC BY-NC
+  notes: 'A group in bloom: an airy haze of small lavender flowers above the grass. August 31, Schluckebier Prairie, Sauk County, WI, USA'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/239103205
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/425786215/large.jpeg
+  author: blaneydavid
+  license: CC BY-NC
+  notes: 'The branched top from above: blue-lavender rays, and centers from yellow to red. August 31, 321st Ave NW, Princeton, MN, US'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/409302843
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/752538482/large.jpg
+  author: Eric Howe
+  license: CC BY-NC
+  notes: Two round heads of tan fluff. October 17, Pleasant Prairie, WI, US
+  stage:
+  - fruit
+- url: https://www.inaturalist.org/observations/100880360
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/168418497/large.jpeg
+  author: Jaxon Lane
+  license: CC BY-NC
+  notes: Purple-brown low leaves and dry seed heads. November 11, St Paul, MN 55119, USA
+  stage:
+  - fall
+- url: https://www.inaturalist.org/observations/416176617
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/766414427/large.jpg
+  author: Josh Yank
+  license: CC BY-NC
+  notes: A low leaf in yellow and pink. November 21, Denmark Township, MN, USA
+  stage:
+  - fall
+- url: https://www.inaturalist.org/observations/66344833
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/106932854/large.jpg
+  author: Dra. Leah
+  license: CC BY-NC
+  notes: Red-brown, stiff, open branches with a few late flowers. December 9, Lakeshore State Park, Milwaukee, WI, US
+  stage:
+  - winter

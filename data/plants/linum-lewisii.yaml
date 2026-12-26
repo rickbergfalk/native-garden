@@ -1,0 +1,317 @@
+id: linum-lewisii
+scientific_name: Linum lewisii
+synonyms:
+- Linum perenne var. lewisii
+family: Linaceae
+common_names:
+- Lewis flax
+- prairie flax
+- wild blue flax
+- western blue flax
+native_states:
+  value:
+  - AK
+  - AR
+  - AZ
+  - CA
+  - CO
+  - ID
+  - KS
+  - MN
+  - MT
+  - ND
+  - NE
+  - NM
+  - NV
+  - OK
+  - OR
+  - SD
+  - TX
+  - UT
+  - WA
+  - WY
+  sources:
+  - kew-wcvp
+introduced_states:
+  value:
+  - LA
+  - MO
+  - WV
+  sources:
+  - kew-wcvp
+type:
+  value: forb
+  sources:
+  - usda-plants
+  - ncsu-plant-toolbox
+  - usu-extension
+lifespan:
+  value:
+  - perennial
+  sources:
+  - usda-plants
+  - ncsu-plant-toolbox
+  - usu-extension
+  note: 'Short-lived: NC State says that a plant lasts only a few years. It seeds itself, so a group stays.'
+height_in:
+  value:
+    min: 12
+    max: 36
+  sources:
+  - usda-plants
+  disagreements:
+  - value:
+      min: 24
+      max: 36
+    sources:
+    - usu-extension
+  - value:
+      min: 24
+      max: 24
+    sources:
+    - conservation-garden-park
+spread_in:
+  value:
+    min: 12
+    max: 24
+  sources:
+  - ncsu-plant-toolbox
+  disagreements:
+  - value:
+      min: 12
+      max: 12
+    sources:
+    - conservation-garden-park
+    - usu-extension
+spacing_in:
+  value:
+    min: 12
+    max: 36
+  sources:
+  - ncsu-plant-toolbox
+bloom_months:
+  value:
+  - 5
+  - 6
+  - 7
+  sources:
+  - usu-extension
+  note: From the middle of May. USDA says about six weeks. A flower opens in the morning and drops its petals the same day (NC State).
+  disagreements:
+  - value:
+    - 5
+    sources:
+    - conservation-garden-park
+bloom_colors:
+  value:
+  - blue
+  sources:
+  - usu-extension
+  - ncsu-plant-toolbox
+  - usda-plants
+  note: Sky blue with darker lines and a yellow middle.
+  disagreements:
+  - value:
+    - blue
+    - purple
+    sources:
+    - conservation-garden-park
+sun:
+  value:
+  - full
+  - part
+  sources:
+  - usda-plants
+  - usu-extension
+  note: It grows best in the open, and tolerates some shade.
+  disagreements:
+  - value:
+    - full
+    sources:
+    - ncsu-plant-toolbox
+    - conservation-garden-park
+soil:
+  value:
+  - sand
+  - loam
+  - rocky
+  sources:
+  - ncsu-plant-toolbox
+  note: It needs good drainage. In rich, moist soil it droops and sprawls.
+moisture:
+  value:
+  - dry
+  sources:
+  - ncsu-plant-toolbox
+  - conservation-garden-park
+wildlife:
+  pollinators:
+    value:
+    - bees
+    - flies
+    sources:
+    - ncsu-plant-toolbox
+    - uw-propagation-protocols
+    note: Small bees take nectar, and flies take pollen.
+  specialists: null
+  notes:
+    value: 'Poisonous if eaten raw: the leaves, stems and seeds contain a cyanide compound, and the sap can irritate the skin. Birds eat the seeds and capsules in fall and winter, and deer and antelope eat the plant. Check the label when you buy it: blue flax seed is often the similar Linum perenne from Europe and Asia. The variety ''Appar'' was first sold as native Lewis flax by mistake.'
+    sources:
+    - ncsu-plant-toolbox
+    - usda-plants
+season:
+  emergence_months:
+    value:
+    - 3
+    sources:
+    - usu-extension
+    - usda-plants
+    note: Both say early spring, which is read here as March.
+  fruit_months:
+    value:
+    - 7
+    - 8
+    sources:
+    - usda-plants
+    note: Growers cut the seed from late July to the middle of August. The lower capsules ripen while the upper flowers still open.
+  fall_color: null
+  winter_form:
+    value: standing
+    sources:
+    - usda-plants
+    note: Birds take the capsules in winter. Art reference 336839059 (January 31, Utah) shows the dry stems with round capsules above snow.
+    disagreements:
+    - value: evergreen
+      sources:
+      - usu-extension
+      note: Semi-evergreen. Short leafy shoots at the base can stay green in mild winters
+    - value: collapsed
+      sources:
+      - conservation-garden-park
+      note: It dies back in winter
+  years_to_first_bloom:
+    value:
+      min: 2
+      max: 3
+    sources:
+    - usda-plants
+    - ncsu-plant-toolbox
+    note: Not before the second year (USDA), and up to 3 years (NC State).
+simulation:
+  clonal:
+    value: false
+    sources:
+    - usda-plants
+    - usu-extension
+    note: A long taproot, no rhizomes.
+  spread_methods:
+    value:
+    - seed_gravity
+    estimate: true
+    sources:
+    - usda-plants
+    note: The seed falls when the capsules open.
+  aggressiveness:
+    value: 2
+    estimate: true
+    sources:
+    - usda-plants
+    note: Not weedy or invasive, but it can spread by seed into nearby plantings in good conditions.
+  seed_production:
+    value: high
+    estimate: true
+    sources:
+    - ncsu-plant-toolbox
+    note: About 10 flowers at the end of each stem, and up to 10 seeds in each capsule.
+  self_seeding:
+    value: 4
+    estimate: true
+    sources:
+    - ncsu-plant-toolbox
+    note: It readily seeds itself. Cut back the top half after bloom if you do not want seedlings.
+  ease_from_seed:
+    value: 4
+    estimate: true
+    sources:
+    - usda-plants
+    - uw-propagation-protocols
+    note: USDA says that it grows quickly and easily from seed. Sow it in late fall or very early spring. Some seed waits for the second year, and a University of Washington protocol gives low germination.
+references:
+  kew-wcvp: https://www.gbif.org/species/207224553
+  usda-plants: https://plants.usda.gov/DocumentLibrary/plantguide/pdf/pg_lile3.pdf
+  ncsu-plant-toolbox: https://plants.ces.ncsu.edu/plants/linum-lewisii/
+  uw-propagation-protocols: https://courses.washington.edu/esrm412/protocols/2012/LILE3.pdf
+  usu-extension: https://extension.usu.edu/rangeplants/forbs-herbaceous/lewis-flax
+  conservation-garden-park: https://conservationgardenpark.jvwcd.gov/plants/258/blue-flax
+art_references:
+- url: https://www.inaturalist.org/observations/208498465
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/368918571/large.jpg
+  author: John C Sullivan
+  license: CC BY-NC
+  notes: 'A whole plant: a narrow sheaf of very thin, blue-green stems, with flowers only at the nodding tops, and old straw at the base. April 20, 2024, Lane County, OR'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/338979636
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/616546742/large.jpg
+  author: Sam Jolly
+  license: CC BY-NC
+  notes: 'Winter shoots: short, blue-green and densely leafy, flat on the ground. February 14, 2026, The Dalles, OR'
+  stage:
+  - winter
+- url: https://www.inaturalist.org/observations/112719702
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/190410831/large.jpg
+  author: Dallas Wiltz
+  license: CC BY-NC
+  notes: An open, airy plant with many fine branches and few flowers. April 24, 2022, Coconino National Forest, Flagstaff, AZ
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/362416484
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/661470509/large.jpg
+  author: Bill Gibson
+  license: CC BY-NC
+  notes: Many sky-blue flowers and small green capsules over fine stems. May 16, 2026, N Pope St, Silver City, NM
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/6716537
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/116323243/large.jpeg
+  author: Jim Dreier
+  license: CC BY
+  notes: A plant that leans over, with flowers at the ends and fallen petals below. August 26, 2011, Tahoe Rim trail, Washoe County, NV
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/147111543
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/253079571/large.jpg
+  author: emerson_smith
+  license: CC BY-NC
+  notes: A few stems with open, flat flowers, and nodding buds and capsules beside them. July 19, 2020, Yellowstone National Park, Alta, WY
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/15849970
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/23699410/large.jpg
+  author: Joan
+  license: CC BY-NC
+  notes: 'Late summer: green leafy stems, tan capsules and one last flower. August 24, 2018, Grand County-UT'
+  stage:
+  - fruit
+- url: https://www.inaturalist.org/observations/190288204
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/333631691/large.jpg
+  author: danaduran923
+  license: CC BY-NC
+  notes: 'November: a green base, dry stems and many round, pale capsules. November 6, 2023, Saint Charles, ID'
+  stage:
+  - fall
+- url: https://www.inaturalist.org/observations/336839059
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/612193880/large.jpg
+  author: shandeesmith
+  license: CC BY-NC
+  notes: Dry, arching stems with round capsules above snow. January 31, 2026, New Canyon Road, Ephraim, UT
+  stage:
+  - winter
+- url: https://www.inaturalist.org/observations/351897819
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/642221592/large.jpg
+  author: Kyler Ken Bowers
+  license: CC BY-NC
+  notes: A young garden plant with a few large, pale blue flowers in April. April 12, 2026, Bluffdale, UT
+  stage:
+  - young
+  - bloom

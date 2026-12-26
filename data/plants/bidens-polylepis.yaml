@@ -1,0 +1,210 @@
+id: bidens-polylepis
+scientific_name: Bidens polylepis
+dnr_taxon: Bidens polylepis
+synonyms:
+- Bidens aristosa
+- Bidens aristosa var. retrorsa
+- Bidens involucrata
+family: Asteraceae
+common_names:
+- bearded beggarticks
+- long-bracted tickseed sunflower
+- tickseed sunflower
+state_native:
+  MN:
+    value: false
+    sources:
+    - mn-dnr-checklist
+    note: Not in the Minnesota checklist, under this name or as Bidens aristosa.
+    disagreements:
+    - value: true
+      sources:
+      - mn-dnr-pollination-guide
+native_states:
+  value:
+  - AL
+  - AR
+  - CO
+  - IA
+  - IL
+  - IN
+  - KS
+  - LA
+  - MD
+  - MI
+  - MO
+  - NC
+  - NE
+  - NJ
+  - NM
+  - OK
+  - PA
+  - SC
+  - TN
+  - TX
+  - VA
+  sources:
+  - kew-wcvp
+introduced_states:
+  value:
+  - NY
+  sources:
+  - kew-wcvp
+type:
+  value: forb
+  sources:
+  - ncsu-plant-toolbox
+lifespan:
+  value:
+  - annual
+  - biennial
+  sources:
+  - ncsu-plant-toolbox
+  - mn-dnr-pollination-guide
+height_in:
+  value:
+    min: 24
+    max: 48
+  sources:
+  - ncsu-plant-toolbox
+spread_in:
+  value:
+    min: 12
+    max: 24
+  sources:
+  - ncsu-plant-toolbox
+  note: For Bidens aristosa.
+spacing_in: null
+bloom_months:
+  value:
+  - 8
+  - 9
+  - 10
+  sources:
+  - ncsu-plant-toolbox
+bloom_colors:
+  value:
+  - yellow
+  sources:
+  - ncsu-plant-toolbox
+  note: The center is yellow too.
+sun:
+  value:
+  - full
+  - part
+  sources:
+  - ncsu-plant-toolbox
+soil: null
+moisture:
+  value:
+  - wet
+  - medium
+  sources:
+  - ncsu-plant-toolbox
+  note: Moist places, ditches, marshes and wet meadows.
+season:
+  emergence_months: null
+  fruit_months:
+    value:
+    - 9
+    - 10
+    - 11
+    sources:
+    - ncsu-plant-toolbox
+    note: Inference. NC State gives only fall and winter; the months are our mapping.
+  fall_color: null
+  winter_form: null
+  years_to_first_bloom: null
+wildlife:
+  pollinators: null
+  specialists:
+    value:
+    - Nathalis iole
+    - Dieunomia heteropoda
+    sources:
+    - ncsu-plant-toolbox
+    note: For the genus Bidens. Nathalis iole (dainty sulphur) eats the leaves as a caterpillar; Dieunomia heteropoda is a specialist bee (NC State).
+  notes: null
+simulation:
+  clonal:
+    value: false
+    sources:
+    - mn-dnr-pollination-guide
+    note: Listed as Bidens aristosa.
+  spread_methods: null
+  aggressiveness: null
+  seed_production: null
+  self_seeding: null
+  ease_from_seed: null
+references:
+  kew-wcvp: https://www.gbif.org/species/206718322
+  mn-dnr-checklist: https://files.dnr.state.mn.us/natural_resources/plants/2026-mn-vascular-plant-checklist.xlsx
+  mn-dnr-pollination-guide: https://files.dnr.state.mn.us/eco/mcbs/pollinators/pollination-guide.xlsx
+  ncsu-plant-toolbox: https://plants.ces.ncsu.edu/plants/bidens-aristosa/
+art_references:
+- url: https://www.inaturalist.org/observations/28257089
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/44036075/large.jpg
+  author: rford1213
+  license: CC BY-NC
+  notes: 'Young plants, identified as Bidens aristosa: a closed mass of bright green leaves, each cut into about 5 narrow, toothed, pointed leaflets. July 5, Vermilion, Ohio'
+  stage:
+  - summer
+- url: https://www.inaturalist.org/observations/232570111
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/413202121/large.jpeg
+  author: Deanna Deterding-Douglas
+  license: CC BY-NC
+  notes: 'Tall leafy plant before the buds: long, narrow, hanging leaflets. July 29, Ladue, Missouri'
+  stage:
+  - summer
+- url: https://www.inaturalist.org/observations/179909685
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/313297065/large.jpg
+  author: Christopher David Benda
+  license: CC BY-NC
+  notes: 'One leaf close up: 5 toothed, pointed leaflets on one stalk, the end one the longest. August 23, Illinois'
+  stage:
+  - summer
+- url: https://www.inaturalist.org/observations/241750040
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/430895391/large.jpeg
+  author: Vlad Nevirkovets
+  license: CC BY-NC
+  notes: 'Whole plant in full bloom: a wide, rounded bush with flowers over its top and sides. September 6, Reed Township, Illinois'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/7883475
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/10393292/large.jpg
+  author: Jeff Skrentny
+  license: CC BY-NC
+  notes: 'Flower close up: 8 broad, pointed, clear yellow rays around a small brown-dotted yellow center. September 11, Chicago, Illinois'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/94438152
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/156657158/large.jpg
+  author: Anne McCormack
+  license: CC BY-NC
+  notes: Flowers and spiky green buds above fine, gray-green leaves. September 11, St. Louis, Missouri
+  stage:
+  - bud
+  - bloom
+- url: https://www.inaturalist.org/observations/188155929
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/329228294/large.jpeg
+  author: feetontheground
+  license: CC BY-NC
+  notes: Late flower with drying heads on dark red stems; the leaves are purple-red. October 12, Tinley Park, Illinois
+  stage:
+  - bloom
+  - fruit
+  - fall
+- url: https://www.inaturalist.org/observations/321160262
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/580782355/large.jpg
+  author: Hal2428
+  license: CC BY-NC
+  notes: 'Ripe heads close up: packed black seeds in a ragged green star of bracts. October 15, Oakville, Missouri'
+  stage:
+  - fruit
+- url: https://www.inaturalist.org/observations/328308441
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/594890876/large.jpg
+  author: mikeyus_mickeyensis
+  license: CC BY-NC
+  notes: Dead plant with small black heads on thin, dark, forked stalks. November 25, Readington Township, New Jersey
+  stage:
+  - winter

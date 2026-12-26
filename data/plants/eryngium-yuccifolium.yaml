@@ -1,0 +1,249 @@
+id: eryngium-yuccifolium
+scientific_name: Eryngium yuccifolium
+dnr_taxon: Eryngium yuccifolium var. yuccifolium
+family: Apiaceae
+common_names:
+- rattlesnake master
+- button eryngo
+state_native:
+  MN:
+    value: true
+    sources:
+    - mn-dnr-checklist
+    note: A state Special Concern species. Minnesota is the northern edge of its range (Minnesota Wildflowers).
+native_states:
+  value:
+  - AL
+  - AR
+  - FL
+  - GA
+  - IA
+  - IL
+  - IN
+  - KS
+  - KY
+  - LA
+  - MD
+  - MI
+  - MN
+  - MO
+  - MS
+  - NC
+  - NE
+  - NJ
+  - OH
+  - OK
+  - SC
+  - TN
+  - TX
+  - VA
+  - WI
+  sources:
+  - kew-wcvp
+introduced_states:
+  value:
+  - CT
+  sources:
+  - kew-wcvp
+type:
+  value: forb
+  sources:
+  - mn-dnr-checklist
+lifespan:
+  value:
+  - perennial
+  sources:
+  - mn-dnr-pollination-guide
+height_in:
+  value:
+    min: 24
+    max: 60
+  sources:
+  - minnesota-wildflowers
+  disagreements:
+  - value:
+      min: 12
+      max: 42
+    sources:
+    - usda-plants
+spread_in:
+  value:
+    min: 24
+    max: 36
+  sources:
+  - ncsu-plant-toolbox
+spacing_in: null
+bloom_months:
+  value:
+  - 7
+  - 8
+  sources:
+  - minnesota-wildflowers
+  disagreements:
+  - value:
+    - 6
+    - 7
+    - 8
+    sources:
+    - ncsu-plant-toolbox
+bloom_colors:
+  value:
+  - white
+  - green
+  sources:
+  - minnesota-wildflowers
+  note: Whitish green balls. They can turn a little blue or purple with age.
+sun:
+  value:
+  - full
+  sources:
+  - minnesota-wildflowers
+  note: Minnesota Wildflowers says sun. Spindly in shade, and it can fall over there.
+  disagreements:
+  - value:
+    - full
+    - part
+    sources:
+    - usda-plants
+soil: null
+moisture:
+  value:
+  - dry
+  - medium
+  sources:
+  - minnesota-wildflowers
+  note: Minnesota Wildflowers says moist to dry soil. It does not take standing water.
+season:
+  emergence_months: null
+  fruit_months:
+    value:
+    - 9
+    - 10
+    - 11
+    sources:
+    - minnesota-wildflowers
+    note: Inference.
+  fall_color: null
+  winter_form:
+    value: standing
+    sources:
+    - ncsu-plant-toolbox
+    note: NC State says that uncut plants add interest through the winter.
+  years_to_first_bloom: null
+wildlife:
+  pollinators:
+    value:
+    - bees
+    - wasps
+    - flies
+    - butterflies
+    - moths
+    - beetles
+    sources:
+    - usda-plants
+  specialists:
+    value:
+    - Papaipema eryngii
+    - Coleotechnites eryngiella
+    sources:
+    - mn-dnr-pollination-guide
+  notes:
+    value: The caterpillar of the rare rattlesnake master borer moth lives in its stems. The USDA plant guide also names it as a host of the black swallowtail. Deer and rabbits leave the tough, spiny leaves alone, but voles eat the crowns in winter.
+    sources:
+    - usda-plants
+    - ncsu-plant-toolbox
+simulation:
+  clonal:
+    value: false
+    sources:
+    - mn-dnr-pollination-guide
+  spread_methods: null
+  aggressiveness:
+    value: 2
+    estimate: true
+    sources:
+    - minnesota-wildflowers
+    note: In Minnesota it is rare in the wild.
+  seed_production: null
+  self_seeding: null
+  ease_from_seed: null
+references:
+  kew-wcvp: https://www.gbif.org/species/206531268
+  mn-dnr-checklist: https://files.dnr.state.mn.us/natural_resources/plants/2026-mn-vascular-plant-checklist.xlsx
+  mn-dnr-pollination-guide: https://files.dnr.state.mn.us/eco/mcbs/pollinators/pollination-guide.xlsx
+  minnesota-wildflowers: https://www.minnesotawildflowers.info/flower/rattlesnake-master
+  ncsu-plant-toolbox: https://plants.ces.ncsu.edu/plants/eryngium-yuccifolium/
+  usda-plants: https://plants.usda.gov/DocumentLibrary/plantguide/pdf/pg_eryu.pdf
+art_references:
+- url: https://www.inaturalist.org/observations/356714886
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/650536649/large.jpg
+  author: seth_msp
+  license: CC BY-NC
+  notes: 'Young rosette: short, wide, pointed, pale blue-green leaves. April 29, Northbrook, Illinois'
+  stage:
+  - spring
+- url: https://www.inaturalist.org/observations/117730300
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/198857879/large.jpg
+  author: jewels3235
+  license: CC BY-NC
+  notes: 'Full rosette: stiff, straight, silver-blue leaves that stand up and out like a yucca. May 19, Chagrin Falls, Ohio (not near Minnesota)'
+  stage:
+  - spring
+- url: https://www.inaturalist.org/observations/119674092
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/202332901/large.jpeg
+  author: abelkinser
+  license: CC BY-NC
+  notes: 'Rosette from the side: long, narrow leaves that arch from one base. May 30, Illinois'
+  stage:
+  - spring
+- url: https://www.inaturalist.org/observations/28739241
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/44819457/large.jpeg
+  author: Kari Cook
+  license: CC BY-NC
+  notes: 'Whole plant: two upright stems with groups of white balls at several heights, over a low rosette. July 13, Charlotte, North Carolina (not near Minnesota)'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/178924988
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/311431476/large.jpg
+  author: askalotl
+  license: CC0
+  notes: 'One ball close up: pale green cups in a spiral, with many thin white threads. August 17, Lake Station, Indiana'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/131833461
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/224410790/large.jpeg
+  author: tony_told_me
+  license: CC0
+  notes: 'Open top: about 15 pale, blue-green balls on stiff, pale stalks that fork. August 21, Brillion, Wisconsin'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/8316191
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/11043035/large.jpeg
+  author: cassi saari
+  license: CC BY-NC
+  notes: 'Whole old clump: dark brown balls on pale tan stems, over leaves that are still blue-green. October 6, Montgomery, Illinois'
+  stage:
+  - fruit
+  - fall
+- url: https://www.inaturalist.org/observations/408308512
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/750523303/large.jpg
+  author: longfec
+  license: CC BY-NC
+  notes: Tan-brown balls from above, over blue-green leaves. October 14, Saint Paul, Minnesota
+  stage:
+  - fruit
+  - fall
+- url: https://www.inaturalist.org/observations/197235327
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/347332401/large.jpg
+  author: smartinbiologist
+  license: CC BY-NC
+  notes: 'Old clump in snow: many bare, straight stems with dark balls, all standing. January 21, Volant, Pennsylvania (not near Minnesota)'
+  stage:
+  - winter
+- url: https://www.inaturalist.org/observations/39453487
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/62597377/large.jpeg
+  author: Paul Marcum
+  license: CC BY-NC
+  notes: 'One weathered head: gray-brown, pointed scales, still whole. March 1, Champaign County, Illinois'
+  stage:
+  - winter

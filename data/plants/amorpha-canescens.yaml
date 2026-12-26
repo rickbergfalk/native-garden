@@ -1,0 +1,260 @@
+id: amorpha-canescens
+scientific_name: Amorpha canescens
+dnr_taxon: Amorpha canescens
+family: Fabaceae
+common_names:
+- leadplant
+state_native:
+  MN:
+    value: true
+    sources:
+    - mn-dnr-checklist
+native_states:
+  value:
+  - AR
+  - AZ
+  - CO
+  - IA
+  - IL
+  - IN
+  - KS
+  - MI
+  - MN
+  - MO
+  - MS
+  - MT
+  - ND
+  - NE
+  - NM
+  - OK
+  - SD
+  - TX
+  - WI
+  - WY
+  sources:
+  - kew-wcvp
+introduced_states:
+  value: []
+  sources:
+  - kew-wcvp
+type:
+  value: shrub
+  sources:
+  - minnesota-wildflowers
+  note: Minnesota Wildflowers says it is technically a shrub whose woody stems may die back and resprout in spring.
+lifespan:
+  value:
+  - perennial
+  sources:
+  - mn-dnr-checklist
+height_in:
+  value:
+    min: 12
+    max: 36
+  sources:
+  - minnesota-wildflowers
+spread_in:
+  value:
+    min: 24
+    max: 30
+  sources:
+  - ncsu-plant-toolbox
+spacing_in: null
+bloom_months:
+  value:
+  - 6
+  - 7
+  - 8
+  sources:
+  - minnesota-wildflowers
+bloom_colors:
+  value:
+  - purple
+  - blue
+  sources:
+  - minnesota-wildflowers
+  note: Light purple to deep blue-violet spikes with bright orange-tipped stamens (Minnesota Wildflowers).
+sun:
+  value:
+  - full
+  - part
+  sources:
+  - ncsu-plant-toolbox
+  note: NC State says that full sun is best.
+  disagreements:
+  - value:
+    - full
+    sources:
+    - minnesota-wildflowers
+soil: null
+moisture:
+  value:
+  - dry
+  sources:
+  - minnesota-wildflowers
+  note: Minnesota Wildflowers says dry ground.
+season:
+  emergence_months:
+    value:
+    - 5
+    sources:
+    - usda-plants
+    note: Leaf-out, on old stems or on new shoots from the base. The USDA plant guide says growth starts around May 1; it does not say where.
+  fruit_months:
+    value:
+    - 8
+    - 9
+    - 10
+    sources:
+    - usda-plants
+    note: Combined. The USDA plant guide says seed matures in August-September.
+    disagreements:
+    - value:
+      - 8
+      - 9
+      sources:
+      - usda-plants
+      note: when seed matures
+  fall_color:
+    value:
+    - green
+    sources:
+    - usda-plants
+    note: The USDA plant guide says it stays green until frost. No source describes a fall color after that.
+  winter_form:
+    value: standing
+    sources:
+    - minnesota-wildflowers
+    note: The woody stems usually last through the winter, but may die back and sprout again in spring.
+  years_to_first_bloom:
+    value:
+      min: 3
+      max: 5
+    sources:
+    - sdsu-extension
+    note: BWSR says a few years.
+wildlife:
+  pollinators: null
+  specialists:
+    value:
+    - Andrena quintilis
+    - Colletes albescens
+    - Colletes robertsonii
+    - Catocala abbreviatella
+    - Catocala whitneyi
+    - Schinia lucens
+    - Walshia amorphella
+    - Cabera quadrifasciaria
+    sources:
+    - mn-dnr-pollination-guide
+  notes: null
+simulation:
+  clonal:
+    value: true
+    sources:
+    - mn-dnr-pollination-guide
+  spread_methods: null
+  aggressiveness: null
+  seed_production:
+    value: medium
+    estimate: true
+    sources:
+    - minnesota-wildflowers
+    note: No source gives seed counts per plant.
+  self_seeding: null
+  ease_from_seed:
+    value: 3
+    estimate: true
+    sources:
+    - mn-bwsr
+references:
+  kew-wcvp: https://www.gbif.org/species/207052326
+  mn-dnr-checklist: https://files.dnr.state.mn.us/natural_resources/plants/2026-mn-vascular-plant-checklist.xlsx
+  mn-dnr-pollination-guide: https://files.dnr.state.mn.us/eco/mcbs/pollinators/pollination-guide.xlsx
+  minnesota-wildflowers: https://www.minnesotawildflowers.info/shrub/lead-plant
+  usda-plants: https://plants.usda.gov/DocumentLibrary/plantguide/pdf/pg_amca6.pdf
+  mn-bwsr: https://bwsr.state.mn.us/sites/default/files/2018-12/Leadplant%20Plant%20of%20the%20Month_cs.pdf
+  sdsu-extension: https://extension.sdstate.edu/native-plants-know-leadplant-amorpha-canescens
+  ncsu-plant-toolbox: https://plants.ces.ncsu.edu/plants/amorpha-canescens/
+art_references:
+- url: https://www.inaturalist.org/observations/118612499
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/200840735/large.jpeg
+  author: christinej
+  license: CC BY-NC
+  notes: 'Two bare shrubs before leaf-out: tall, forked, thin gray-brown stems with last year''s dry spikes at the tips. May 20, Lost Valley Prairie SNA, Minnesota. The main photo for the woody frame'
+  stage:
+  - spring
+  - winter
+- url: https://www.inaturalist.org/observations/355844974
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/648928820/large.jpg
+  author: Tyler Balsters
+  license: CC BY-NC
+  notes: Young shoots with white, woolly tips. April 27, Kansas
+  stage:
+  - spring
+- url: https://www.inaturalist.org/observations/165770281
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/286986649/large.jpg
+  author: Cynthia McSherry
+  license: CC BY-NC
+  notes: 'A bush from above: many feather-like leaves and pale, woolly tips. June 5, Sherburne National Wildlife Refuge, Minnesota'
+  stage:
+  - spring
+- url: https://www.inaturalist.org/observations/169167236
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/293260893/large.jpg
+  author: actillett
+  license: CC BY-NC
+  notes: 'Whole bush: gray-green feather leaves, and groups of slim gray-pink spikes with violet zones that open from the base. June 24, Afton State Park, Minnesota'
+  stage:
+  - bud
+  - bloom
+- url: https://www.inaturalist.org/observations/226337882
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/401398801/large.jpg
+  author: Rose Zappa
+  license: CC BY
+  notes: 'Whole bush in full bloom: silver mass with many violet spikes at all levels. June 29, Minnetonka, Minnesota. It can be planted. Used for habit and color'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/169857685
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/294520489/large.jpg
+  author: LeAnn Plinske
+  license: CC BY-NC
+  notes: 'Spikes close up: violet petals, dark calyxes and orange anthers. June 27, Crow Wing State Park, Minnesota'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/393308901
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/720894371/large.jpg
+  author: curieosity
+  license: CC BY-NC
+  notes: Spent spikes, gray-mauve, over silver leaves. August 21, Inver Grove, Minnesota
+  stage:
+  - fruit
+- url: https://www.inaturalist.org/observations/320427470
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/579342642/large.jpg
+  author: Herpihiko Komatsu
+  license: CC BY-NC
+  notes: Dark brown spikes over dull green leaves. October 10, Spring Green, Wisconsin
+  stage:
+  - fruit
+  - fall
+- url: https://www.inaturalist.org/observations/8503159
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/11345647/large.jpg
+  author: cwarneke
+  license: CC0
+  notes: The last leaflets, dull yellow, on a bare gray stem. October 21, Wisconsin
+  stage:
+  - fall
+- url: https://www.inaturalist.org/observations/414934923
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/763951611/large.jpg
+  author: Antonio Del Vallé
+  license: CC BY-NC
+  notes: A group of dry gray-brown spikes in the hand. November 15, Winona, Minnesota. It can be planted
+  stage:
+  - fruit
+  - winter
+- url: https://www.inaturalist.org/observations/259125034
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/465073738/large.jpeg
+  author: Angus Mossman
+  license: CC BY-NC
+  notes: Bare, forked, thin stems among dead grass. January 20, Wisconsin
+  stage:
+  - winter

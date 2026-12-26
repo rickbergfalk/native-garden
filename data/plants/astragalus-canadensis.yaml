@@ -1,0 +1,272 @@
+id: astragalus-canadensis
+scientific_name: Astragalus canadensis
+dnr_taxon: Astragalus canadensis var. canadensis
+family: Fabaceae
+common_names:
+- Canada milk-vetch
+- Canadian milkvetch
+state_native:
+  MN:
+    value: true
+    sources:
+    - mn-dnr-checklist
+native_states:
+  value:
+  - AL
+  - AR
+  - CA
+  - CO
+  - CT
+  - GA
+  - IA
+  - ID
+  - IL
+  - IN
+  - KS
+  - KY
+  - LA
+  - MD
+  - MI
+  - MN
+  - MO
+  - MS
+  - MT
+  - NC
+  - ND
+  - NE
+  - NJ
+  - NM
+  - NV
+  - NY
+  - OH
+  - OK
+  - OR
+  - PA
+  - SC
+  - SD
+  - TN
+  - TX
+  - UT
+  - VA
+  - VT
+  - WA
+  - WI
+  - WV
+  - WY
+  sources:
+  - kew-wcvp
+introduced_states:
+  value: []
+  sources:
+  - kew-wcvp
+type:
+  value: forb
+  sources:
+  - mn-dnr-checklist
+lifespan:
+  value:
+  - perennial
+  sources:
+  - mn-dnr-pollination-guide
+  note: 'Short-lived: the USDA fact sheet gives 3 to 4 years.'
+height_in:
+  value:
+    min: 12
+    max: 40
+  sources:
+  - minnesota-wildflowers
+  - usda-plants
+  - mn-bwsr
+spread_in:
+  value:
+    min: 18
+    max: 24
+  sources:
+  - ncsu-plant-toolbox
+  note: The page's text says 1.5 to 2 ft wide; its table says 6 in to 2 ft.
+spacing_in: null
+bloom_months:
+  value:
+  - 6
+  - 7
+  - 8
+  sources:
+  - minnesota-wildflowers
+  - ncsu-plant-toolbox
+  disagreements:
+  - value:
+    - 5
+    - 6
+    - 7
+    - 8
+    sources:
+    - usda-plants
+bloom_colors:
+  value:
+  - cream
+  sources:
+  - minnesota-wildflowers
+  - usda-plants
+  note: From pale yellow through greenish to creamy white.
+sun:
+  value:
+  - full
+  - part
+  sources:
+  - minnesota-wildflowers
+soil: null
+moisture:
+  value:
+  - medium
+  - wet
+  sources:
+  - minnesota-wildflowers
+  note: Average to moist soil. The USDA fact sheet says that it is not for dry uplands.
+season:
+  emergence_months: null
+  fruit_months:
+    value:
+    - 8
+    - 9
+    - 10
+    sources:
+    - uw-propagation-protocols
+    note: The University of Washington protocol says that seed ripens from mid-August to early September, and to collect the pods from August to October.
+  fall_color: null
+  winter_form: null
+  years_to_first_bloom:
+    value:
+      min: 2
+      max: 2
+    sources:
+    - uw-propagation-protocols
+    note: Inference. The protocol says to allow one year to establish, and that bloom and seed set are more prolific at the end of the second year.
+wildlife:
+  pollinators:
+    value:
+    - bees
+    - butterflies
+    - hummingbirds
+    sources:
+    - mn-bwsr
+    note: Mostly bumblebees, with other long-tongued bees. Short-tongued insects cannot easily reach the nectar.
+  specialists:
+    value:
+    - Eucera lepida
+    sources:
+    - mn-dnr-pollination-guide
+    note: 'The guide also lists: Plebejus melissa melissa.'
+  notes:
+    value: A legume that adds nitrogen to soil. Larval host of the western tailed blue. Deer, rabbits and livestock eat the leaves, and upland game birds and rodents eat the seeds.
+    sources:
+    - mn-bwsr
+simulation:
+  clonal:
+    value: true
+    sources:
+    - mn-dnr-pollination-guide
+    - usda-plants
+    note: Rhizomes.
+  spread_methods:
+    value:
+    - rhizome
+    - seed_gravity
+    sources:
+    - usda-plants
+    - uw-propagation-protocols
+    note: It self-seeds. The pods split partly open, and seed falls out when an animal or a strong wind shakes them.
+  aggressiveness:
+    value: 3
+    estimate: true
+    sources:
+    - usda-plants
+    note: It tends to colonize an area, but each plant is short-lived, and animals eat it.
+  seed_production:
+    value: high
+    estimate: true
+    sources:
+    - usda-plants
+    note: Estimated from about 75 flowers in a spike, with several seeds in each pod.
+  self_seeding: null
+  ease_from_seed: null
+references:
+  kew-wcvp: https://www.gbif.org/species/207084444
+  mn-dnr-checklist: https://files.dnr.state.mn.us/natural_resources/plants/2026-mn-vascular-plant-checklist.xlsx
+  mn-dnr-pollination-guide: https://files.dnr.state.mn.us/eco/mcbs/pollinators/pollination-guide.xlsx
+  minnesota-wildflowers: https://www.minnesotawildflowers.info/flower/canada-milkvetch
+  usda-plants: https://plants.usda.gov/DocumentLibrary/factsheet/pdf/fs_asca11.pdf
+  mn-bwsr: https://www-dev.bwsr.state.mn.us/sites/default/files/2018-12/November%202015%20Featured%20Plant%20Canada%20Milk%20Vetch.pdf
+  ncsu-plant-toolbox: https://plants.ces.ncsu.edu/plants/astragalus-canadensis/
+  uw-propagation-protocols: https://courses.washington.edu/esrm412/protocols/2016/ASCA11.pdf
+art_references:
+- url: https://www.inaturalist.org/observations/149684156
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/257965726/large.jpg
+  author: Pat Deacon
+  license: CC BY-NC
+  notes: 'Young shoots in dead leaves: small, folded, feather-like leaves on short stems. March 27, Ontario (not Minnesota)'
+  stage:
+  - spring
+- url: https://www.inaturalist.org/observations/215838919
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/381652650/large.jpg
+  author: Michelle Orcutt
+  license: CC BY
+  notes: 'Leafy shoots close up: smooth, oval, fresh green leaflets with a pale edge, in two rows. May 13, Cottage Grove, Minnesota'
+  stage:
+  - spring
+- url: https://www.inaturalist.org/observations/297156226
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/535138860/large.jpg
+  author: jigamaree
+  license: CC BY-NC
+  notes: 'One spike close up: cream-green flowers in rings that point up and out, with green buds at the tip, on a bare stalk above the leaves. July 11, Brice Prairie, Wisconsin'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/348743606
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/636080312/large.jpg
+  author: natespieks2424
+  license: CC BY-NC
+  notes: 'Whole plant: a low, wide leafy clump with about 12 pale yellow-green spikes that stand above it. July 16, Bartlett, Illinois'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/87997627
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/145140164/large.jpg
+  author: Erik Attaway
+  license: CC BY-NC
+  notes: An open spike and a green one in bud, above gray-green leaves of many oval leaflets. July 21, Glen Ellyn, Illinois
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/14009035
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/20722351/large.jpg
+  author: Kate McConnell
+  license: CC BY-NC
+  notes: 'Whole tall clump: cream spikes at many heights over a mass of blue-green, feather-like leaves. July 3, Cleves, Ohio (not near Minnesota)'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/182362147
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/317942805/large.jpg
+  author: waitingforthewormstocome
+  license: CC BY-NC
+  notes: Dark brown pods packed on a spike, next to a last late flower spike. September 8, Madison, Wisconsin
+  stage:
+  - fruit
+- url: https://www.inaturalist.org/observations/136723003
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/233387989/large.jpeg
+  author: sjsc
+  license: CC BY-NC
+  notes: 'Whole plant: brown pod spikes over leaves that are still dark green. September 27, Andover, Minnesota'
+  stage:
+  - fruit
+  - fall
+- url: https://www.inaturalist.org/observations/192102400
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/337156477/large.jpeg
+  author: sls42
+  license: CC BY-NC
+  notes: Two dark pod spikes on bare stems. November 25, Lake Elmo, Minnesota
+  stage:
+  - winter
+- url: https://www.inaturalist.org/observations/418600199
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/771268750/large.jpg
+  author: sls42
+  license: CC BY-NC
+  notes: A colony of bare, branched stems with near-black pod spikes, all standing. December 2, Saint Paul, Minnesota
+  stage:
+  - winter

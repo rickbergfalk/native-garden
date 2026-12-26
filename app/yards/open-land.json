@@ -1,0 +1,13 @@
+{
+  "title": "Open land",
+  "note": "Open land with no house: a flat, sunny place for made-up gardens.",
+  "location": { "lat": 45.0, "lon": -93.3, "std_offset_h": -6, "dst": true, "note": "No state is chosen, so the sun is that of a place at 45 degrees north." },
+  "beds": [],
+  "planting": { "plant": "echinacea-angustifolia", "fallback_spacing_in": 18, "margin_in": 6, "seed": 1, "age_years": 5 },
+  "view_ft": 24,
+  "sun_classes": {
+    "full_h": 6,
+    "part_h": 3,
+    "note": "Full sun = 6 or more hours of direct sun, part = 3 to 6, shade = under 3. A common garden convention; not yet from a source in data/sources.yaml."
+  }
+}

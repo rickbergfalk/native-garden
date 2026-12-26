@@ -1,0 +1,279 @@
+id: symphyotrichum-novae-angliae
+scientific_name: Symphyotrichum novae-angliae
+dnr_taxon: Symphyotrichum novae-angliae
+family: Asteraceae
+common_names:
+- New England aster
+synonyms:
+- Aster novae-angliae
+state_native:
+  MN:
+    value: true
+    sources:
+    - mn-dnr-checklist
+native_states:
+  value:
+  - AL
+  - AR
+  - CO
+  - CT
+  - DC
+  - DE
+  - GA
+  - IA
+  - IL
+  - IN
+  - KS
+  - KY
+  - MA
+  - MD
+  - ME
+  - MI
+  - MN
+  - MO
+  - MS
+  - MT
+  - NC
+  - ND
+  - NE
+  - NH
+  - NJ
+  - NM
+  - NY
+  - OH
+  - OK
+  - OR
+  - PA
+  - RI
+  - SC
+  - SD
+  - TN
+  - UT
+  - VA
+  - WA
+  - WI
+  - WV
+  - WY
+  sources:
+  - kew-wcvp
+introduced_states:
+  value: []
+  sources:
+  - kew-wcvp
+type:
+  value: forb
+  sources:
+  - mn-dnr-checklist
+lifespan:
+  value:
+  - perennial
+  sources:
+  - mn-dnr-checklist
+height_in:
+  value:
+    min: 36
+    max: 84
+  sources:
+  - minnesota-wildflowers
+spread_in:
+  value:
+    min: 12
+    max: 36
+  sources:
+  - ncsu-plant-toolbox
+spacing_in: null
+bloom_months:
+  value:
+  - 8
+  - 9
+  - 10
+  sources:
+  - minnesota-wildflowers
+  - usda-plants
+  note: The USDA fact sheet says it stands out on roadsides from August through late October.
+  disagreements:
+  - value:
+    - 8
+    - 9
+    - 10
+    - 11
+    sources:
+    - minnesota-wildflowers
+    note: bloom can run into November
+  - value:
+    - 9
+    - 10
+    sources:
+    - mn-bwsr
+    note: blooms from September until frost; 'early to late fall' (Minnesota)
+bloom_colors:
+  value:
+  - purple
+  - pink
+  sources:
+  - minnesota-wildflowers
+  note: The yellow disk turns reddish purple with age (Minnesota Wildflowers).
+sun:
+  value:
+  - full
+  - part
+  sources:
+  - minnesota-wildflowers
+soil: null
+moisture:
+  value:
+  - medium
+  sources:
+  - ncsu-plant-toolbox
+  - minnesota-wildflowers
+  note: Moist soil that drains well. USDA also gives wet meadows.
+season:
+  emergence_months: null
+  fruit_months:
+    value:
+    - 9
+    - 10
+    - 11
+    sources:
+    - minnesota-wildflowers
+    note: 'Inference: no source gives fruit months. Unverified: Minnesota art reference photos show seed heads among the last flowers from October 19 and fluffy seed heads on December 11.'
+  fall_color: null
+  winter_form:
+    value: standing
+    sources:
+    - usda-plants
+    note: 'Inference: no source says it outright. The USDA fact sheet says to remove dead plant material in spring for faster green-up.'
+  years_to_first_bloom: null
+wildlife:
+  pollinators: null
+  specialists:
+    value:
+    - Phyciodes tharos
+    - Acrocercops astericola
+    - Sonia canadana
+    sources:
+    - mn-dnr-pollination-guide
+    note: 'The guide also lists: Numerous bee species.'
+  notes: null
+simulation:
+  clonal:
+    value: true
+    sources:
+    - mn-dnr-pollination-guide
+  spread_methods:
+    value:
+    - rhizome
+    - seed_wind
+    sources:
+    - minnesota-wildflowers
+  aggressiveness: null
+  seed_production: null
+  self_seeding:
+    value: 4
+    estimate: true
+    sources:
+    - mn-bwsr
+  ease_from_seed:
+    value: 4
+    estimate: true
+    sources:
+    - usda-plants
+references:
+  kew-wcvp: https://www.gbif.org/species/206655561
+  mn-dnr-checklist: https://files.dnr.state.mn.us/natural_resources/plants/2026-mn-vascular-plant-checklist.xlsx
+  mn-dnr-pollination-guide: https://files.dnr.state.mn.us/eco/mcbs/pollinators/pollination-guide.xlsx
+  minnesota-wildflowers: https://www.minnesotawildflowers.info/flower/new-england-aster
+  mn-bwsr: https://bwsr.state.mn.us/sites/default/files/2018-12/September%202015%20Featured%20Plant%20New%20England%20Aster.pdf
+  usda-plants: https://plants.usda.gov/DocumentLibrary/factsheet/pdf/fs_syno2.pdf
+  ncsu-plant-toolbox: https://plants.ces.ncsu.edu/plants/symphyotrichum-novae-angliae/
+art_references:
+- url: https://www.inaturalist.org/observations/285353892
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/512904974/large.jpg
+  author: gmenomin
+  license: CC BY-NC
+  notes: 'Spring: several short leafy shoots in grass, lance-shaped leaves with fine hairs, no buds. May 30, St. Paul, Minnesota. Research grade; medium confidence, because young asters of several species look alike.'
+  stage:
+  - spring
+- url: https://www.inaturalist.org/observations/223160126
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/395375942/large.jpg
+  author: Jonathan Sellman
+  license: CC BY-NC
+  notes: 'Early summer: tall leafy stems with many lance-shaped leaves, no buds. June 16, Roseville, Minnesota. Research grade; medium confidence, because the photo does not clearly show the hairy, clasping leaf bases that tell it from other asters.'
+  stage:
+  - summer
+- url: https://www.inaturalist.org/observations/298139448
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/536995212/large.jpg
+  author: Ann Rinkenberger
+  license: CC BY-NC
+  notes: 'Flower buds: a branched leafy plant with round buds, the tips showing purple. July 15, Scandia, Minnesota'
+  stage:
+  - bud
+- url: https://www.inaturalist.org/observations/58443201
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/93312715/large.jpg
+  author: z_tarble
+  license: CC BY-NC
+  notes: 'Upper plant in bloom: purple heads with yellow-orange disks, and many green buds on the branches below. September 3, Maplewood, Minnesota'
+  stage:
+  - bloom
+  - bud
+- url: https://www.inaturalist.org/observations/214124997
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/394466115/large.jpg
+  author: erinaugustin
+  license: CC BY-NC
+  notes: 'Whole plant in bloom in a grassy roadside: a clump of purple heads on a leafy stem. September 11, Red Wing, Minnesota'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/318856671
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/576324325/large.jpg
+  author: csledge
+  license: CC BY-NC
+  notes: 'Flower head close up: many narrow purple rays around yellow disk florets, the center florets turning orange-red with age. September 29, Independence, Minnesota'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/34851716
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/54890529/large.jpeg
+  author: Ann McKenzie
+  license: CC0
+  notes: 'Late bloom: pale purple heads mixed with brown seed heads on the same branches. October 19, Wabasha, Minnesota'
+  stage:
+  - bloom
+  - fruit
+- url: https://www.inaturalist.org/observations/202576887
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/357792157/large.jpeg
+  author: sls42
+  license: CC BY-NC
+  notes: 'Fall: faded, curled purple heads and opening seed heads on reddish stems, golden prairie behind. October 22, Frontenac State Park, Minnesota'
+  stage:
+  - fruit
+  - fall
+- url: https://www.inaturalist.org/observations/10116783
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/13948125/large.jpg
+  author: Tony Ernst
+  license: CC BY-NC
+  notes: 'Fall: whole stem with brown seed heads, leaves turning yellow and dark brown, reddish stem. October 27, West St. Paul, Minnesota'
+  stage:
+  - fruit
+  - fall
+- url: https://www.inaturalist.org/observations/66571102
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/107346399/large.jpg
+  author: jenniferf4
+  license: CC BY-NC
+  notes: 'Early winter: fluffy tan seed heads and dried purple rays on a branch held in a hand. December 11, St. Paul campus, Falcon Heights, Minnesota'
+  stage:
+  - fruit
+  - winter
+- url: https://www.inaturalist.org/observations/259473149
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/465787473/large.jpeg
+  author: Heather Pickard
+  license: CC BY-NC
+  notes: 'Winter: dead stems standing above snow, topped with pale fluffy seed heads. January 24, Ottawa, Ontario (no research-grade Minnesota photo from January-March was found). Research grade; medium confidence, because asters are harder to tell apart in winter.'
+  stage:
+  - winter
+  - fruit
+- url: https://www.inaturalist.org/observations/67575642
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/109213058/large.jpeg
+  author: Brian Popelier
+  license: CC BY-NC
+  notes: 'Winter: dark brown dead stem with curled dead leaves and empty heads, against snow. January 4, Ohsweken, Ontario. Research grade; medium confidence, as above.'
+  stage:
+  - winter

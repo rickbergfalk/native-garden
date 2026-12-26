@@ -1,0 +1,314 @@
+id: sporobolus-heterolepis
+scientific_name: Sporobolus heterolepis
+dnr_taxon: Sporobolus heterolepis
+family: Poaceae
+common_names:
+- prairie dropseed
+state_native:
+  MN:
+    value: true
+    sources:
+    - mn-dnr-checklist
+native_states:
+  value:
+  - AR
+  - CO
+  - CT
+  - GA
+  - IA
+  - IL
+  - IN
+  - KS
+  - KY
+  - MA
+  - MD
+  - MI
+  - MN
+  - MO
+  - MT
+  - NC
+  - ND
+  - NE
+  - NM
+  - NY
+  - OH
+  - OK
+  - PA
+  - SD
+  - TN
+  - VA
+  - WI
+  - WY
+  sources:
+  - kew-wcvp
+introduced_states:
+  value: []
+  sources:
+  - kew-wcvp
+type:
+  value: grass
+  sources:
+  - mn-dnr-checklist
+lifespan:
+  value:
+  - perennial
+  sources:
+  - mn-dnr-checklist
+height_in:
+  value:
+    min: 12
+    max: 36
+  sources:
+  - minnesota-wildflowers
+  disagreements:
+  - value:
+      min: 36
+      max: 48
+    sources:
+    - umn-native-grasses
+    note: 3-4 ft (Minnesota)
+spread_in:
+  value:
+    min: 24
+    max: 36
+  sources:
+  - uw-extension-hort
+spacing_in: null
+bloom_months:
+  value:
+  - 8
+  - 9
+  sources:
+  - tallgrass-prairie-center
+  note: 'mid-August to early September in northern Iowa, the nearest regional source (chosen for this project, 2026-12-24). No Minnesota source gives a bloom time. Minnesota Wildflowers gives only a fruiting season (August-October). UW Extension says mid to late summer, with no months. Unverified: Minnesota art reference photos show young panicles on August 6, open panicles on August 16 and round grains on September 8, so October is probably seed, not bloom.'
+  disagreements:
+  - value:
+    - 8
+    - 9
+    - 10
+    - 11
+    sources:
+    - usfs-feis
+    note: flowers and fruits together, August through November, over the whole range
+bloom_colors:
+  value:
+  - green
+  - purple
+  sources:
+  - minnesota-wildflowers
+  note: Wind-pollinated grass; the color is the spikelets, light green to purplish.
+sun:
+  value:
+  - full
+  sources:
+  - minnesota-wildflowers
+soil:
+  value:
+  - sand
+  - loam
+  - rocky
+  - clay
+  sources:
+  - minnesota-wildflowers
+  disagreements:
+  - value:
+    - sand
+    - rocky
+    sources:
+    - minnesota-wildflowers
+    note: sandy or gravelly soil and rock outcrops
+moisture:
+  value:
+  - dry
+  - medium
+  sources:
+  - minnesota-wildflowers
+  note: Minnesota Wildflowers says it ranges from dry sand to wet-mesic sites.
+season:
+  emergence_months: null
+  fruit_months:
+    value:
+    - 8
+    - 9
+    - 10
+    sources:
+    - minnesota-wildflowers
+    note: Fruiting season (Minnesota).
+    disagreements:
+    - value:
+      - 9
+      - 10
+      sources:
+      - tallgrass-prairie-center
+      note: seed is mature in late September to early October in northern Iowa; harvests ran from September 22 to October 18
+    - value:
+      - 8
+      - 9
+      - 10
+      - 11
+      sources:
+      - usfs-feis
+      note: flowers and fruits together, over the whole range
+  fall_color:
+    value:
+    - yellow
+    - orange
+    - bronze
+    sources:
+    - uw-extension-hort
+    - mn-bwsr
+    - minnesota-wildflowers
+    note: Combined. UW Extension says golden bronze, often with orange or copper highlights. BWSR and Minnesota Wildflowers say golden. Golden is mapped to yellow, and copper to bronze.
+    disagreements:
+    - value:
+      - yellow
+      sources:
+      - mn-bwsr
+      - minnesota-wildflowers
+  winter_form:
+    value: standing
+    sources:
+    - mn-bwsr
+    - uw-extension-hort
+    note: All three say snow does not flatten the clump. This is the leaf mound; no source says how long the thin flower stems stand.
+  years_to_first_bloom:
+    value:
+      min: 4
+      max: 4
+    sources:
+    - uw-extension-hort
+    note: From seed, about four years to blooming size.
+    disagreements:
+    - value:
+        min: 2
+        max: 2
+      sources:
+      - tallgrass-prairie-center
+      note: from greenhouse-grown transplants, end of the second growing season
+wildlife:
+  pollinators: null
+  specialists:
+    value:
+    - Oarisma poweshiek
+    - Hesperia dacotae
+    - Anicla tenuescens
+    - Dichagyris reliqua
+    sources:
+    - mn-dnr-pollination-guide
+  notes: null
+simulation:
+  clonal:
+    value: false
+    sources:
+    - mn-dnr-pollination-guide
+  spread_methods: null
+  aggressiveness: null
+  seed_production: null
+  self_seeding:
+    value: 1
+    estimate: true
+    sources:
+    - uw-extension-hort
+    note: Both say it does not self-seed freely in gardens.
+  ease_from_seed:
+    value: 2
+    estimate: true
+    sources:
+    - uw-extension-hort
+    note: But it calls the plant finicky from seed and suggests 4 to 5 times more seed. Their words outweigh the lack of treatment here.
+references:
+  kew-wcvp: https://www.gbif.org/species/207536637
+  mn-dnr-checklist: https://files.dnr.state.mn.us/natural_resources/plants/2026-mn-vascular-plant-checklist.xlsx
+  mn-dnr-pollination-guide: https://files.dnr.state.mn.us/eco/mcbs/pollinators/pollination-guide.xlsx
+  minnesota-wildflowers: https://www.minnesotawildflowers.info/grass-sedge-rush/prairie-dropseed
+  mn-bwsr: https://bwsr.state.mn.us/sites/default/files/2024-01/featured_plant_february_2024_prairie_dropseed.pdf
+  umn-native-grasses: https://open.lib.umn.edu/nativegrasses/chapter/prairie-dropseed-sporobolus-heterolepis/
+  uw-extension-hort: https://hort.extension.wisc.edu/articles/prairie-dropseed-sporobolus-heterolepis/
+  tallgrass-prairie-center: https://tallgrassprairiecenter.org/native-seed-production-manual/species-production-guides/warm-season-grasses/prairie-dropseed
+  usfs-feis: https://research.fs.usda.gov/feis/species-reviews/spohet
+art_references:
+- url: https://www.inaturalist.org/observations/278108302
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/499359233/large.jpg
+  author: Laura Baxley
+  license: CC BY-NC
+  notes: 'First green-up: fine green blades push through a mound of last year''s tan, curled leaves. May 2, Cannon Falls, Minnesota'
+  stage:
+  - spring
+- url: https://www.inaturalist.org/observations/156493111
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/270610499/large.jpg
+  author: Cindy Crosby
+  license: CC BY-NC
+  notes: 'Spring growth on bare ground: short, upright, bright green blades in separate round clumps. April 24, Morton Arboretum, Lisle, Illinois (not Minnesota)'
+  stage:
+  - spring
+- url: https://www.inaturalist.org/observations/127029652
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/215608249/large.jpg
+  author: Ben Stubbs
+  license: CC BY-NC
+  notes: 'Summer clump before bloom: a fountain of very fine, arching green leaves. July 19, Karlstad, Minnesota'
+  stage:
+  - summer
+- url: https://www.inaturalist.org/observations/304354579
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/548661677/large.jpg
+  author: Derek S. Anderson
+  license: CC BY-NC
+  notes: Young panicles that start to open, against a dark tablet case. The branches are still short. August 6, Polk County, Minnesota
+  stage:
+  - bud
+- url: https://www.inaturalist.org/observations/178717383
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/311030675/large.jpeg
+  author: Tucker Lutter
+  license: CC BY-NC
+  notes: 'Signature look: a cloud of open, airy panicles, pale with a pink tint, above arching leaves. No anthers are visible, so it can be just before or after bloom. August 16, Riverton Township, Minnesota'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/182935671
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/319061700/large.jpg
+  author: titus9
+  license: CC BY-NC
+  notes: Panicle close up with round grains on thin branches. September 8, Bellingham, Minnesota
+  stage:
+  - fruit
+- url: https://www.inaturalist.org/observations/902836
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/1150288/large.jpg
+  author: Amy Rager
+  license: CC BY-NC
+  notes: Bright gold clumps in brown prairie. September 27, Swift County, Minnesota
+  stage:
+  - fall
+- url: https://www.inaturalist.org/observations/80607631
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/132124889/large.jpg
+  author: Davis Harder
+  license: CC BY-NC
+  notes: 'Clump from above: leaves in gold, orange and copper-brown. October 7, Murray County, Minnesota'
+  stage:
+  - fall
+- url: https://www.inaturalist.org/observations/408379077
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/750670166/large.jpg
+  author: tucker-s
+  license: CC BY-NC
+  notes: 'Whole clump as the color starts to change: green base, gold and orange leaf tips, tall airy seed heads. October 14, Middleton, Wisconsin (not Minnesota)'
+  stage:
+  - fruit
+  - fall
+- url: https://www.inaturalist.org/observations/250346389
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/447713874/large.jpeg
+  author: infiniteuniverse
+  license: CC0
+  notes: 'Late fall: pink-copper leaves. November 3, Royalton, Minnesota'
+  stage:
+  - fall
+- url: https://www.inaturalist.org/observations/35563941
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/56090657/large.jpeg
+  author: Jaxon Lane
+  license: CC BY-NC
+  notes: 'Early winter look: tan mounds on thin snow, still in a fountain shape. November 10, White Bear Township, Minnesota'
+  stage:
+  - winter
+- url: https://www.inaturalist.org/observations/199089549
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/351034366/large.jpeg
+  author: Ed Mallam
+  license: CC BY-NC
+  notes: 'Winter mounds, no snow: pale tan leaves that hang over in a dome. February 11, Champlin, Minnesota'
+  stage:
+  - winter

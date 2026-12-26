@@ -1,0 +1,145 @@
+/* The plant guide (yard/picker.js). */
+.guide-dialog { width: min(1500px, 96vw); height: 94vh; max-width: none; max-height: none; padding: 0; border: 0; border-radius: 10px; overflow: hidden; box-shadow: 0 8px 40px #0006; }
+.guide-dialog:focus, .guide-dialog:focus-visible { outline: none; }
+.guide-dialog::backdrop { background: #1c2620a0; }
+.guide { height: 100%; display: flex; flex-direction: column; background: #fbfaf5; color: #26302a; font: 13px system-ui, sans-serif; }
+.guide .wait { padding: 30px; font-size: 15px; }
+.guide h2 { font-size: 17px; margin: 0 8px 0 0; }
+.guide h3 { font-size: 17px; margin: 0; }
+.guide em, .guide .muted { color: #5f695f; font-size: 12px; }
+.guide button { font: inherit; color: inherit; background: #fff; border: 1px solid #c8cbbd; border-radius: 6px; padding: 4px 9px; cursor: pointer; }
+.guide button:hover:not(:disabled) { border-color: #2f5d3a; }
+.guide button:disabled { opacity: 0.45; cursor: default; }
+.guide button:focus-visible, .guide input:focus-visible, .guide summary:focus-visible, .guide select:focus-visible { outline: 2px solid #2f5d3a; outline-offset: 1px; }
+.guide button.go { background: #2f5d3a; border-color: #2f5d3a; color: #fff; font-weight: 600; }
+.guide header { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 10px 14px; border-bottom: 1px solid #dfe0d4; }
+.guide header input, .guide header select { font: inherit; padding: 4px 7px; border: 1px solid #c8cbbd; border-radius: 6px; background: #fff; }
+.guide header .close { margin-left: auto; }
+.guide .count { font-weight: 600; min-width: 100px; }
+.guide .cols { flex: 1; min-height: 0; display: grid; grid-template-columns: 232px minmax(0, 1fr) clamp(360px, 34vw, 500px); }
+.guide .filters { overflow-y: auto; padding: 4px 12px 20px; border-right: 1px solid #dfe0d4; }
+.guide fieldset { border: 0; padding: 0; margin: 10px 0 0; min-width: 0; }
+.guide legend { font-weight: 600; padding: 0; margin-bottom: 4px; }
+.guide .chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.guide .chip { padding: 2px 7px; border-radius: 12px; font-size: 12px; }
+.guide .chip small { color: #6b746b; margin-left: 5px; }
+.guide .chip i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; border: 1px solid #0003; margin-right: 4px; vertical-align: -1px; }
+.guide .chip.none { opacity: 0.45; }
+.guide [aria-pressed=true] { background: #2f5d3a; border-color: #2f5d3a; color: #fff; }
+.guide [aria-pressed=true] small { color: #d5e6d5; }
+.guide .middle { display: flex; flex-direction: column; min-height: 0; }
+.guide .cards { flex: 1; overflow-y: auto; padding: 12px; display: grid; grid-template-columns: repeat(auto-fill, minmax(142px, 1fr)); gap: 10px; align-content: start; grid-auto-rows: max-content; }
+.guide .cards .wide { grid-column: 1 / -1; margin: 6px 0 0; }
+.guide .card { width: 100%; padding: 0 0 7px; text-align: left; overflow: hidden; display: flex; flex-direction: column; border-radius: 8px; }
+.guide .card > :not(canvas) { margin: 0 8px; }
+.guide .card canvas { width: 100%; aspect-ratio: 1; background: #b9c4b4; margin-bottom: 5px; }
+.guide .card.active { border-color: #2f5d3a; box-shadow: 0 0 0 2px #2f5d3a; }
+.guide .months { display: flex; gap: 1px; margin: 5px 8px 3px !important; }
+.guide .months i { flex: 1; height: 6px; background: #e6e6da; box-shadow: inset 0 0 0 0.5px #0002; }
+.guide .cardbox { position: relative; }
+.guide .cardbox input { position: absolute; top: 6px; right: 6px; width: 20px; height: 20px; margin: 0; accent-color: #2f5d3a; cursor: pointer; }
+.guide .foot { display: flex; gap: 8px; align-items: center; padding: 9px 12px; border-top: 1px solid #dfe0d4; }
+.guide .foot .go { margin-left: auto; }
+.guide .detail { display: flex; flex-direction: column; min-height: 0; border-left: 1px solid #dfe0d4; padding: 10px 14px 0; }
+.guide .head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 7px; }
+.guide .stage { position: relative; flex: 0 0 40%; min-height: 200px; border-radius: 8px; overflow: hidden; background: #b9c4b4; }
+.guide .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; }
+.guide .stage span { position: absolute; left: 8px; background: #fffd; border-radius: 4px; padding: 2px 7px; pointer-events: none; }
+.guide .stage .now { top: 7px; font-weight: 600; }
+.guide .stage .scale { bottom: 7px; font-size: 11px; }
+.guide .time { display: flex; justify-content: space-between; margin: 7px 0 5px; }
+.guide .years { display: flex; gap: 3px; align-items: center; }
+.guide .years::before { content: 'Year'; margin-right: 3px; }
+.guide .years button { padding: 3px 9px; }
+.guide .band { display: block; width: 100%; height: 11px; border-radius: 3px; image-rendering: pixelated; }
+.guide .line input { width: calc(100% + 16px); margin: 1px -8px 0; accent-color: #2f5d3a; display: block; }
+.guide .letters { display: flex; font-size: 11px; color: #5f695f; }
+.guide .letters span { flex: 1; text-align: center; }
+.guide .key { display: flex; gap: 10px; font-size: 11px; color: #5f695f; margin-top: 2px; }
+.guide .key i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 4px; border: 1px solid #0002; }
+.guide .below { flex: 1; min-height: 0; overflow-y: auto; padding: 8px 0 20px; }
+.guide .below .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.guide .grid { display: grid; gap: 3px; align-items: center; margin: 10px 0; font-size: 11px; }
+.guide .grid .top { text-align: center; line-height: 1.25; }
+.guide .grid button { padding: 0; overflow: hidden; line-height: 0; border-radius: 4px; }
+.guide .grid canvas { width: 100%; aspect-ratio: 1; background: #b9c4b4; }
+.guide .fact { border-top: 1px solid #e6e6da; }
+.guide .fact > summary, .guide .fact.none { display: grid; grid-template-columns: 140px 1fr; gap: 8px; padding: 5px 0; }
+.guide .fact > summary { cursor: pointer; }
+.guide .fact > summary span:last-child::after { content: ' ›'; color: #87907f; }
+.guide .fact > summary span:first-child, .guide .fact.none span:first-child { color: #5f695f; }
+.guide .fact.none span:last-child { color: #87907f; font-style: italic; }
+.guide .fact p { margin: 3px 0 7px 12px; font-size: 12px; line-height: 1.4; }
+.guide .fact ul { margin: 2px 0 8px; font-size: 12px; }
+.guide a { color: #23598a; }
+@media (max-width: 1050px) { .guide .cols { grid-template-columns: 180px minmax(0, 1fr) 350px; } }
+.guide .more, .guide .back { display: none; }
+/* The state of the garden. */
+.guide .home { display: flex; align-items: center; gap: 6px 14px; flex-wrap: wrap; padding: 9px 12px; border-bottom: 1px solid #dfe0d4; }
+.guide .home select { font: inherit; padding: 4px 7px; border: 1px solid #c8cbbd; border-radius: 6px; background: #fff; }
+.guide .home label { display: flex; align-items: center; gap: 7px; cursor: pointer; }
+.guide .strip { margin: 0; padding: 8px 12px; background: #eef0e0; font-size: 13px; }
+.guide .home input { width: 18px; height: 18px; margin: 0; accent-color: #2f5d3a; }
+.guide .card .away { font-size: 12px; color: #96452a; }
+/* Suggestions for a bed. */
+.guide .advice { padding: 9px 12px; border-bottom: 1px solid #dfe0d4; background: #f1f3e6; line-height: 1.45; }
+.guide .advice p { margin: 0 0 7px; }
+.guide .advice p span[title] { text-decoration: underline dotted; cursor: help; }
+.guide .advice .row { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
+.guide .advice .month { padding: 2px 7px; border-radius: 5px; background: #cfe0c4; }
+.guide .advice .month.empty { background: #fff; box-shadow: inset 0 0 0 1px #c96f4a; color: #96452a; }
+.guide .advice .go { margin-left: auto; }
+.guide .card .why { font-size: 12px; font-weight: 600; color: #2f5d3a; }
+.guide [hidden] { display: none !important; }
+
+/* A phone (the same condition is in phone.js): the list, the filters and one plant are separate screens. */
+@media (max-width: 900px), (max-height: 500px) and (pointer: coarse) {
+  .guide-dialog { width: 100vw; height: 100dvh; max-width: 100vw; border-radius: 0; }
+  .guide { font-size: 15px; touch-action: manipulation; }
+  .guide button { min-height: 40px; padding: 6px 13px; border-radius: 10px; }
+  .guide input[type=search], .guide select { font-size: 16px; min-height: 40px; border: 1px solid #c8cbbd; border-radius: 10px; background: #fff; color: inherit; }
+  .guide em, .guide .muted, .guide .key, .guide .letters { font-size: 13px; }
+  .guide header { display: grid; grid-template-columns: 1fr auto auto; gap: 8px; padding: calc(10px + env(safe-area-inset-top)) 14px 10px; }
+  .guide header h2 { grid-column: 1 / 3; align-self: center; margin: 0; font-size: 20px; }
+  .guide header .close { grid-column: 3; grid-row: 1; }
+  .guide header input { grid-column: 1; min-width: 0; }
+  .guide header select { grid-column: 2; width: 104px; }
+  .guide header .more { display: block; grid-column: 3; background: #e3ecd9; border-color: #9db58d; }
+  .guide header .count { display: none; }
+  .guide.filtering header input, .guide.filtering header select { display: none; }
+  .guide.filtering header .more { grid-column: 1 / 4; }
+  .guide header .clear { display: none; }
+  .guide.filtering header .clear { display: block; grid-column: 1 / 4; }
+  .guide .cols { display: block; position: relative; overflow: hidden; }
+  .guide .middle { height: 100%; overflow-y: auto; overscroll-behavior: contain; }
+  .guide .cards { flex: none; overflow: visible; padding: 12px 14px; }
+  .guide .filters { display: none; position: absolute; inset: 0; z-index: 1; border: 0; background: #fbfaf5; padding: 4px 16px calc(24px + env(safe-area-inset-bottom)); }
+  .guide.filtering .filters { display: block; }
+  .guide .chip { min-height: 38px; padding: 5px 12px; border-radius: 19px; font-size: 14px; }
+  .guide .chips { gap: 7px; }
+  .guide fieldset { margin-top: 16px; }
+  .guide .foot { position: sticky; bottom: 0; z-index: 1; flex-wrap: wrap; background: #fbfaf5; padding: 9px 12px calc(9px + env(safe-area-inset-bottom)); }
+  .guide .foot .go { flex: 1; }
+  .guide .cardbox input { width: 30px; height: 30px; min-height: 0; }
+  .guide .advice .month { padding: 4px 8px; }
+  .guide .home { padding: 9px 14px; }
+  .guide .home select { flex: 1 1 150px; min-width: 0; }
+  .guide .home label { min-height: 40px; }
+  .guide .home input { width: 24px; height: 24px; }
+  .guide .advice .go { margin: 4px 0 0; width: 100%; }
+  .guide .detail { display: none; border: 0; padding: 10px 16px 0; height: 100%; box-sizing: border-box; overflow-y: auto; overscroll-behavior: contain; }
+  .guide.one .detail { display: block; }
+  .guide.one .middle, .guide.one .filters, .guide.one header > :not(h2):not(.close) { display: none; }
+  .guide .back { display: block; margin-bottom: 8px; border: 0; background: none; padding: 6px 8px 6px 0; min-height: 36px; color: #2f5d3a; font-weight: 600; }
+  .guide .stage { height: min(44dvh, 420px); min-height: 0; }
+  .guide .stage canvas { touch-action: none; }
+  .guide .time { gap: 6px; align-items: center; margin: 10px 0; }
+  .guide .years { overflow-x: auto; }
+  .guide .years::before { font-size: 13px; }
+  .guide .years button { min-width: 36px; padding: 4px 0; }
+  .guide .line input { height: 40px; }
+  .guide .band { height: 16px; }
+  .guide .below { overflow: visible; padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+  .guide .fact > summary, .guide .fact.none { grid-template-columns: 120px 1fr; padding: 11px 0; }
+  .guide .fact p, .guide .fact ul { font-size: 14px; }
+}

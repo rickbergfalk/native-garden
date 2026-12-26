@@ -1,0 +1,232 @@
+id: rudbeckia-hirta
+scientific_name: Rudbeckia hirta
+dnr_taxon: Rudbeckia hirta var. pulcherrima
+family: Asteraceae
+common_names:
+- black-eyed susan
+- blackeyed Susan
+state_native:
+  MN:
+    value: true
+    sources:
+    - mn-dnr-checklist
+native_states:
+  value:
+  - AL
+  - AR
+  - CA
+  - CO
+  - CT
+  - DC
+  - DE
+  - FL
+  - GA
+  - IA
+  - ID
+  - IL
+  - IN
+  - KS
+  - KY
+  - LA
+  - MA
+  - MD
+  - ME
+  - MI
+  - MN
+  - MO
+  - MS
+  - NC
+  - ND
+  - NE
+  - NH
+  - NJ
+  - NM
+  - NY
+  - OH
+  - OK
+  - OR
+  - PA
+  - SC
+  - SD
+  - TN
+  - TX
+  - UT
+  - VA
+  - VT
+  - WA
+  - WI
+  - WV
+  - WY
+  sources:
+  - kew-wcvp
+introduced_states:
+  value:
+  - RI
+  sources:
+  - kew-wcvp
+type:
+  value: forb
+  sources:
+  - mn-dnr-checklist
+lifespan:
+  value:
+  - biennial
+  - perennial
+  sources:
+  - mn-dnr-pollination-guide
+  disagreements:
+  - value:
+    - annual
+    - biennial
+    - perennial
+    sources:
+    - minnesota-wildflowers
+height_in:
+  value:
+    min: 12
+    max: 36
+  sources:
+  - minnesota-wildflowers
+spread_in:
+  value:
+    min: 12
+    max: 24
+  sources:
+  - ncsu-plant-toolbox
+spacing_in: null
+bloom_months:
+  value:
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  sources:
+  - minnesota-wildflowers
+bloom_colors:
+  value:
+  - yellow
+  - brown
+  sources:
+  - minnesota-wildflowers
+  note: Rays are yellow to orange-yellow; brown is the center disk.
+sun:
+  value:
+  - full
+  sources:
+  - minnesota-wildflowers
+soil: null
+moisture:
+  value:
+  - dry
+  - medium
+  sources:
+  - ncsu-plant-toolbox
+  note: NC State says moist, well drained soil, and that the plant resists drought.
+wildlife:
+  pollinators: null
+  specialists:
+    value:
+    - Synchlora aerata
+    - Synchlora frondaria
+    - Chlosyne nycteis
+    sources:
+    - mn-dnr-pollination-guide
+    note: 'The guide also lists: Numerous bee species.'
+  notes: null
+simulation:
+  clonal:
+    value: false
+    sources:
+    - mn-dnr-pollination-guide
+  spread_methods:
+    value:
+    - seed_gravity
+    estimate: true
+    sources:
+    - minnesota-wildflowers
+  aggressiveness: null
+  seed_production: null
+  self_seeding: null
+  ease_from_seed: null
+references:
+  kew-wcvp: https://www.gbif.org/species/206723491
+  mn-dnr-checklist: https://files.dnr.state.mn.us/natural_resources/plants/2026-mn-vascular-plant-checklist.xlsx
+  mn-dnr-pollination-guide: https://files.dnr.state.mn.us/eco/mcbs/pollinators/pollination-guide.xlsx
+  minnesota-wildflowers: https://www.minnesotawildflowers.info/flower/black-eyed-susan
+  ncsu-plant-toolbox: https://plants.ces.ncsu.edu/plants/rudbeckia-hirta/
+art_references:
+- url: https://www.inaturalist.org/observations/118191059
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/199663520/large.jpeg
+  author: juststarting
+  license: CC BY-NC
+  notes: 'Leaf rosette in spring: many bright green, blunt lance-shaped leaves close to the ground. May 22, Aurdal Township, Minnesota. No flowers show.'
+  stage:
+  - spring
+- url: https://www.inaturalist.org/observations/75274198
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/123124506/large.jpg
+  author: karenkill
+  license: CC BY-NC
+  notes: Small green rosette, flat on the ground among dead stems, in early spring. April 25, Le Sueur County, Minnesota. No flowers show.
+  stage:
+  - spring
+- url: https://www.inaturalist.org/observations/93114
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/135566/large.jpg
+  author: Scott Loarie
+  license: CC0
+  notes: 'Close view of an open flower: long orange-yellow rays that arch down around a dark red-brown dome. June 15, Northfield, Minnesota'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/84202367
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/138367187/large.jpg
+  author: Marilynn Miller
+  license: CC BY
+  notes: Hairy stems with gray-green leaves, green star-shaped buds and the first flowers. June 23, Minneapolis, Minnesota
+  stage:
+  - bud
+  - bloom
+- url: https://www.inaturalist.org/observations/123757280
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/209688146/large.jpg
+  author: christinemcolby
+  license: CC BY-NC
+  notes: 'Side view: long green hairy bracts behind the rays, and a bud that is a star of green bracts. June 27, Lino Lakes, Minnesota'
+  stage:
+  - bud
+  - bloom
+- url: https://www.inaturalist.org/observations/29723620
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/46402882/large.jpg
+  author: mary_g
+  license: CC BY-NC
+  notes: Group of open flowers with near-black domes, on long bare stalks. July 28, Duluth, Minnesota
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/184588834
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/322233100/large.jpeg
+  author: dleaon1
+  license: CC BY-NC
+  notes: 'One clump in late bloom: about 8 flowers with slightly drooping rays at different heights, and leaves low on the stems. September 23, Waite Park, Minnesota'
+  stage:
+  - bloom
+  - fall
+- url: https://www.inaturalist.org/observations/136685669
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/233321754/large.jpeg
+  author: Tieran Rosefield (she/her)
+  license: CC BY-NC
+  notes: Dark seed dome in a star of silver-gray, hairy dry bracts. September 24, Denmark Township, Minnesota
+  stage:
+  - fruit
+  - fall
+- url: https://www.inaturalist.org/observations/101716121
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/169895022/large.jpg
+  author: Matthew Thompson
+  license: CC BY-NC
+  notes: 'Last flowers after frost: rays hang down, and the domes are tall and black. November 22, Apple Valley, Minnesota'
+  stage:
+  - fall
+- url: https://www.inaturalist.org/observations/328343409
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/594959034/large.jpg
+  author: sls42
+  license: CC BY-NC
+  notes: 'Winter seed head: brown dome, pale dry bracts that hang down, bare brown stem. November 25, Brooklyn Park, Minnesota'
+  stage:
+  - winter

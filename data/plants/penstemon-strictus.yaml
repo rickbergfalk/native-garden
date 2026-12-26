@@ -1,0 +1,237 @@
+id: penstemon-strictus
+scientific_name: Penstemon strictus
+synonyms:
+- Penstemon strictus ssp. angustus
+family: Plantaginaceae
+common_names:
+- Rocky Mountain penstemon
+- Rocky Mountain beardtongue
+- strict beardtongue
+native_states:
+  value:
+  - AZ
+  - CO
+  - NM
+  - UT
+  - WY
+  sources:
+  - kew-wcvp
+introduced_states:
+  value:
+  - CA
+  - MT
+  sources:
+  - kew-wcvp
+type:
+  value: forb
+  sources:
+  - usda-plants
+lifespan:
+  value:
+  - perennial
+  sources:
+  - usda-plants
+height_in:
+  value:
+    min: 12
+    max: 36
+  sources:
+  - usda-plants
+  disagreements:
+  - value:
+      min: 24
+      max: 24
+    sources:
+    - conservation-garden-park
+spread_in:
+  value:
+    min: 36
+    max: 36
+  sources:
+  - conservation-garden-park
+  note: The only source that gives a spread. It is the size of an old mat; the plants in most photos are half as wide.
+spacing_in: null
+bloom_months:
+  value:
+  - 5
+  - 6
+  sources:
+  - conservation-garden-park
+  - usda-plants
+  note: USDA says from the middle of May to the end of June. Photos show it later at high elevations.
+  disagreements:
+  - value:
+    - 5
+    - 6
+    - 7
+    sources:
+    - usu-extension
+bloom_colors:
+  value:
+  - blue
+  - purple
+  sources:
+  - conservation-garden-park
+  - usda-plants
+sun:
+  value:
+  - full
+  - part
+  sources:
+  - usda-plants
+  disagreements:
+  - value:
+    - full
+    sources:
+    - conservation-garden-park
+soil:
+  value:
+  - sand
+  - rocky
+  - loam
+  sources:
+  - usda-plants
+  note: Well-drained soil.
+moisture:
+  value:
+  - dry
+  sources:
+  - conservation-garden-park
+wildlife:
+  pollinators: null
+  specialists: null
+  notes:
+    value: Deer and antelope eat the leaves of penstemons, and birds eat the seeds. The leaves stay green and moist, so the plant does not burn easily.
+    sources:
+    - usda-plants
+season:
+  emergence_months:
+    value:
+    - 3
+    - 4
+    sources:
+    - usda-plants
+    note: It says that penstemons begin to grow in early spring, which is read here as March and April. The low leaves are there all winter.
+  fruit_months: null
+  fall_color: null
+  winter_form: null
+  years_to_first_bloom:
+    value:
+      min: 2
+      max: 2
+    sources:
+    - usda-plants
+    note: Not before the second year.
+simulation:
+  clonal:
+    value: false
+    sources:
+    - usda-plants
+    note: It says that penstemons spread slowly by seed.
+  spread_methods:
+    value:
+    - seed_gravity
+    estimate: true
+    sources:
+    - usda-plants
+    note: Seed falls from the open capsules, but the upright capsules hold it well.
+  aggressiveness:
+    value: 2
+    estimate: true
+    sources:
+    - usda-plants
+    note: Not weedy or invasive, but it can spread by seed into nearby plantings in good conditions.
+  seed_production:
+    value: high
+    estimate: true
+    sources:
+    - usda-plants
+    note: Each capsule has many seeds.
+  self_seeding:
+    value: 3
+    estimate: true
+    sources:
+    - usda-plants
+    note: It says that penstemons spread slowly by seed. No source that we may use says how freely this one seeds itself in a garden.
+  ease_from_seed:
+    value: 3
+    estimate: true
+    sources:
+    - usda-plants
+    note: Two to three months of moist cold, or a fall planting. Some seed waits for the second year.
+references:
+  kew-wcvp: https://www.gbif.org/species/207502534
+  usda-plants: https://plants.usda.gov/DocumentLibrary/plantguide/pdf/pg_pest2.pdf
+  usu-extension: https://extension.usu.edu/ecorestore/assessment-tool?plant=53
+  conservation-garden-park: https://conservationgardenpark.jvwcd.gov/plants/63/rocky-mountain-penstemon/
+art_references:
+- url: https://www.inaturalist.org/observations/109040326
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/183704753/large.jpg
+  author: szs6
+  license: CC BY-NC
+  notes: 'The mat after the winter: narrow leaves, dark purple above and green below. March 19, 2022, Manitou Cliff Dwellings, Manitou Springs, CO'
+  stage:
+  - winter
+- url: https://www.inaturalist.org/observations/355849871
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/648937090/large.jpg
+  author: Kimberlee Allyn Douglass
+  license: CC BY-NC
+  notes: 'New leaves in spring: a rosette of narrow, glossy green leaves with a purple tinge. April 27, 2026, Gunnison, CO USA'
+  stage:
+  - spring
+- url: https://www.inaturalist.org/observations/216971779
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/383772631/large.jpeg
+  author: Reid Hardin
+  license: CC BY
+  notes: Several plants with stems in bud that nod at the top, over narrow leaves. May 16, 2024, Santa Fe County, NM
+  stage:
+  - bud
+- url: https://www.inaturalist.org/observations/366419193
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/669070803/large.jpg
+  author: tlebeck
+  license: CC BY-NC
+  notes: 'A group in full bloom: narrow, deep violet-blue spikes, with all flowers on one side. May 29, 2026, Cedar Crest, NM'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/27904519
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/43462052/large.jpeg
+  author: Matt
+  license: CC BY-NC
+  notes: Spikes against the sky, some in bloom and some past it. June 16, 2004, North Clear Creek Falls, Colorado USA
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/56055636
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/89327390/large.jpg
+  author: fw_tom
+  license: CC BY-NC
+  notes: A whole plant in bloom, wider than its few leaning spikes. August 10, 2020, Breckenridge Ski Resort, Breckenridge, CO
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/57954678
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/92486309/large.jpeg
+  author: ryanmac895
+  license: CC BY-NC
+  notes: A clump in full bloom with crowded, one-sided spikes, more purple than blue. July 27, 2019, Morgan (the place that the observation gives)
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/387758724
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/710084310/large.jpg
+  author: entropic_allegory
+  license: CC BY-NC
+  notes: 'Flowers close up: wide tubes with a short upper lip and a longer lower lip. They face one way. August 2, 2026, Pike and San Isabel National Forests, Grant, CO'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/403726977
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/741311684/large.jpg
+  author: davidj979
+  license: CC BY-NC
+  notes: 'The mat in September: a dome of dark green, spoon-shaped leaves. September 26, 2026, County Road 69.1, Trinidad, CO'
+  stage:
+  - fall
+- url: https://www.inaturalist.org/observations/325983287
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/590249472/large.jpg
+  author: Joe Balestreri
+  license: CC BY-NC
+  notes: The mat in November, still green, with one dry stem. November 5, 2025, Bernalillo County, NM
+  stage:
+  - fall

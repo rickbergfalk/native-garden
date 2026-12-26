@@ -1,0 +1,264 @@
+id: ratibida-pinnata
+scientific_name: Ratibida pinnata
+dnr_taxon: Ratibida pinnata
+family: Asteraceae
+common_names:
+- gray-headed coneflower
+- pinnate prairie coneflower
+state_native:
+  MN:
+    value: true
+    sources:
+    - mn-dnr-checklist
+native_states:
+  value:
+  - AL
+  - AR
+  - FL
+  - GA
+  - IA
+  - IL
+  - IN
+  - KS
+  - KY
+  - LA
+  - MA
+  - MI
+  - MN
+  - MO
+  - MS
+  - NE
+  - NY
+  - OH
+  - OK
+  - SD
+  - TN
+  - VT
+  - WI
+  sources:
+  - kew-wcvp
+introduced_states:
+  value: []
+  sources:
+  - kew-wcvp
+type:
+  value: forb
+  sources:
+  - mn-dnr-checklist
+lifespan:
+  value:
+  - perennial
+  sources:
+  - mn-dnr-checklist
+height_in:
+  value:
+    min: 36
+    max: 84
+  sources:
+  - minnesota-wildflowers
+spread_in: null
+spacing_in: null
+bloom_months:
+  value:
+  - 6
+  - 7
+  - 8
+  sources:
+  - minnesota-wildflowers
+bloom_colors:
+  value:
+  - yellow
+  sources:
+  - minnesota-wildflowers
+  note: Color is the rays. The cone starts gray or greenish and turns brown.
+sun:
+  value:
+  - full
+  - part
+  sources:
+  - ncsu-plant-toolbox
+  disagreements:
+  - value:
+    - full
+    sources:
+    - minnesota-wildflowers
+soil: null
+moisture:
+  value:
+  - dry
+  - medium
+  sources:
+  - ncsu-plant-toolbox
+season:
+  emergence_months: null
+  fruit_months:
+    value:
+    - 8
+    - 9
+    - 10
+    - 11
+    sources:
+    - tallgrass-prairie-center
+    - usda-plants
+    note: 'Combined, with an inference. In Iowa seed is mature in late September and shatters in mid to late October (Tallgrass Prairie Center); the USDA plant guide says to harvest seed in October-November. August is an inference: the first cones go to seed while later heads bloom. Some seed stays in the cones into winter.'
+    disagreements:
+    - value:
+      - 10
+      - 11
+      sources:
+      - usda-plants
+      note: months to harvest seed
+  fall_color: null
+  winter_form:
+    value: standing
+    sources:
+    - sdsu-extension
+    - tallgrass-prairie-center
+    note: 'Inference: both say that the seed heads last into winter, so the stems stand. SDSU Extension lists it as a plant for winter interest in South Dakota.'
+  years_to_first_bloom:
+    value:
+      min: 2
+      max: 2
+    sources:
+    - tallgrass-prairie-center
+    note: Tallgrass Prairie Center says it makes only leaves in year 1 and flowers well in year 2.
+wildlife:
+  pollinators: null
+  specialists:
+    value:
+    - Synchlora aerata
+    sources:
+    - mn-dnr-pollination-guide
+    note: 'The guide also lists: Numerous bee species.'
+  notes: null
+simulation:
+  clonal:
+    value: true
+    sources:
+    - mn-dnr-pollination-guide
+  spread_methods:
+    value:
+    - rhizome
+    - seed_gravity
+    estimate: true
+    sources:
+    - minnesota-wildflowers
+    note: 'Rhizomes are cited: both pages say rhizomes build clumps or colonies.'
+  aggressiveness:
+    value: 2
+    estimate: true
+    sources:
+    - minnesota-wildflowers
+  seed_production:
+    value: medium
+    estimate: true
+    sources:
+    - minnesota-wildflowers
+    note: No source gives a yield.
+  self_seeding:
+    value: 3
+    estimate: true
+    sources:
+    - minnesota-wildflowers
+    note: 'Weak hint: two comments on Minnesota Wildflowers call it invasive in plantings, one after a little seed was thrown out. They do not separate seed from roots.'
+  ease_from_seed:
+    value: 4
+    estimate: true
+    sources:
+    - usda-plants
+    note: USDA says the same.
+references:
+  kew-wcvp: https://www.gbif.org/species/206642473
+  mn-dnr-checklist: https://files.dnr.state.mn.us/natural_resources/plants/2026-mn-vascular-plant-checklist.xlsx
+  mn-dnr-pollination-guide: https://files.dnr.state.mn.us/eco/mcbs/pollinators/pollination-guide.xlsx
+  minnesota-wildflowers: https://www.minnesotawildflowers.info/flower/gray-headed-coneflower
+  tallgrass-prairie-center: https://tallgrassprairiecenter.org/native-seed-production-manual/species-production-guides/forbs/pinnate-prairie-coneflower
+  usda-plants: https://plants.usda.gov/DocumentLibrary/plantguide/pdf/pg_rapi.pdf
+  sdsu-extension: https://extension.sdstate.edu/south-dakota-native-plants-winter-interest
+  ncsu-plant-toolbox: https://plants.ces.ncsu.edu/plants/ratibida-pinnata/
+art_references:
+- url: https://www.inaturalist.org/observations/80794082
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/132450814/large.jpeg
+  author: Eug 302
+  license: CC0
+  notes: Bright green leaves cut into narrow lobes, in a loose low clump. May 28, Minnesota
+  stage:
+  - spring
+- url: https://www.inaturalist.org/observations/295979500
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/532894273/large.jpg
+  author: WalkBean
+  license: CC BY-NC
+  notes: 'New heads: short green-yellow rays spread out, then a full yellow skirt under a gray cone. July 7, Iowa'
+  stage:
+  - bud
+  - bloom
+- url: https://www.inaturalist.org/observations/125519472
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/212865807/large.jpeg
+  author: John Waidner
+  license: CC BY-NC
+  notes: Leafy bases and slim, bare upper stems with gray-green cones and yellow skirts. July 9, Indiana
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/124584617
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/211179348/large.jpeg
+  author: florawhite
+  license: CC BY
+  notes: Long yellow rays that hang straight down under tall gray cones that turn brown from the bottom up. July 3, Missouri
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/234227124
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/416360677/large.jpeg
+  author: Braden Wojahn
+  license: CC BY-NC
+  notes: 'Whole plants by a path: tall, thin, open stems with many hanging yellow heads at the top. August 6, Minnesota'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/109595920
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/184741787/large.jpg
+  author: Sami Dolan
+  license: CC BY-NC
+  notes: 'Old flowers: brown cones over drooping rays. August 7, Iowa'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/98445234
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/163893623/large.jpg
+  author: earnoodles
+  license: CC BY-NC
+  notes: Dry gray-brown cones on slim red-brown stems. September 18, Minnesota
+  stage:
+  - fruit
+- url: https://www.inaturalist.org/observations/184475311
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/322020543/large.jpg
+  author: Jay Wright
+  license: CC BY-NC
+  notes: Low leaves, cut into broad lobes, still green. September 21, Ohio
+  stage:
+  - fall
+- url: https://www.inaturalist.org/observations/246987582
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/441030418/large.jpeg
+  author: BJ
+  license: CC BY-NC
+  notes: Stem leaves turn dull purple-brown and hang. October 12, Virginia
+  stage:
+  - fall
+- url: https://www.inaturalist.org/observations/251232281
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/449488538/large.jpeg
+  author: cadenklamut
+  license: CC BY-NC
+  notes: A gray, pitted cone close up, and more on thin stems. November 10, Wisconsin
+  stage:
+  - winter
+- url: https://www.inaturalist.org/observations/256216562
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/459329233/large.jpg
+  author: suzurisu
+  license: CC BY-NC
+  notes: Dry, curled leaves on a dark stem in snow. December 25, Michigan
+  stage:
+  - winter
+- url: https://www.inaturalist.org/observations/24130182
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/37314112/large.jpg
+  author: eknuth
+  license: CC BY-NC
+  notes: Whole, half-worn and bare cones on the old stems. April 29, Minnesota
+  stage:
+  - winter

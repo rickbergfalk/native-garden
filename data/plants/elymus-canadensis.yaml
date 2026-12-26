@@ -1,0 +1,270 @@
+id: elymus-canadensis
+scientific_name: Elymus canadensis
+dnr_taxon: Elymus canadensis var. canadensis
+family: Poaceae
+common_names:
+- Canada wildrye
+- nodding wild rye
+state_native:
+  MN:
+    value: true
+    sources:
+    - mn-dnr-checklist
+native_states:
+  value:
+  - AK
+  - AL
+  - AR
+  - AZ
+  - CA
+  - CO
+  - CT
+  - DC
+  - DE
+  - GA
+  - IA
+  - ID
+  - IL
+  - IN
+  - KS
+  - KY
+  - MA
+  - MD
+  - ME
+  - MI
+  - MN
+  - MO
+  - MT
+  - NC
+  - ND
+  - NE
+  - NH
+  - NJ
+  - NM
+  - NV
+  - NY
+  - OH
+  - OK
+  - OR
+  - PA
+  - RI
+  - SC
+  - SD
+  - TN
+  - TX
+  - UT
+  - VA
+  - VT
+  - WA
+  - WI
+  - WV
+  - WY
+  sources:
+  - kew-wcvp
+introduced_states:
+  value: []
+  sources:
+  - kew-wcvp
+type:
+  value: grass
+  sources:
+  - mn-dnr-checklist
+lifespan:
+  value:
+  - perennial
+  sources:
+  - mn-dnr-pollination-guide
+height_in:
+  value:
+    min: 12
+    max: 60
+  sources:
+  - minnesota-wildflowers
+  - tallgrass-prairie-center
+  disagreements:
+  - value:
+      min: 24
+      max: 60
+    sources:
+    - ncsu-plant-toolbox
+spread_in:
+  value:
+    min: 24
+    max: 36
+  sources:
+  - ncsu-plant-toolbox
+spacing_in: null
+bloom_months:
+  value:
+  - 7
+  - 8
+  sources:
+  - minnesota-wildflowers
+  - tallgrass-prairie-center
+  note: Minnesota Wildflowers gives July to August as its fruiting season, which it uses for the time of the spikes. Tallgrass Prairie Center gives mid-July to mid-August for northern Iowa.
+bloom_colors:
+  value:
+  - green
+  sources:
+  - minnesota-wildflowers
+  note: Blue-green spikes (Minnesota Wildflowers).
+sun:
+  value:
+  - full
+  - part
+  sources:
+  - minnesota-wildflowers
+  - tallgrass-prairie-center
+  - ncsu-plant-toolbox
+soil: null
+moisture:
+  value:
+  - dry
+  - medium
+  sources:
+  - minnesota-wildflowers
+  - ncsu-plant-toolbox
+wildlife:
+  pollinators:
+    value: []
+    estimate: true
+    note: 'Wind-pollinated: a grass. Inferred, because no page that we read says it.'
+  specialists:
+    value:
+    - Peoria tetradella
+    sources:
+    - mn-dnr-pollination-guide
+  notes:
+    value: It gives cover for nests and for winter (USDA). The sharp awns can hurt grazing animals and pets.
+    sources:
+    - usda-plants
+season:
+  emergence_months: null
+  fruit_months:
+    value:
+    - 8
+    - 9
+    - 10
+    - 11
+    sources:
+    - tallgrass-prairie-center
+    note: 'Combined, with an inference. In northern Iowa seed is mature in September and shatters in early to mid October (Tallgrass Prairie Center); harvests there ran from September 7 to November 4. August is an inference: seed forms after the July flowers.'
+    disagreements:
+    - value:
+      - 9
+      - 10
+      sources:
+      - uw-propagation-protocols
+      note: months to harvest seed
+  fall_color: null
+  winter_form: null
+  years_to_first_bloom:
+    value:
+      min: 1
+      max: 1
+    sources:
+    - tallgrass-prairie-center
+    note: Tallgrass Prairie Center says it flowers and sets seed at the end of its first season after a fall or early spring sowing. The USDA plant guide says stands peak in year 2 or 3.
+simulation:
+  clonal:
+    value: false
+    sources:
+    - mn-dnr-pollination-guide
+    disagreements:
+    - value: true
+      sources:
+      - ncsu-plant-toolbox
+      - uw-propagation-protocols
+      note: both describe short rhizomes, about 1 in long
+  spread_methods: null
+  aggressiveness: null
+  seed_production:
+    value: high
+    sources:
+    - usda-plants
+    estimate: true
+    note: Estimated from its ready self-seeding and its use as a cover crop.
+  self_seeding: null
+  ease_from_seed: null
+references:
+  kew-wcvp: https://www.gbif.org/species/207647770
+  mn-dnr-checklist: https://files.dnr.state.mn.us/natural_resources/plants/2026-mn-vascular-plant-checklist.xlsx
+  mn-dnr-pollination-guide: https://files.dnr.state.mn.us/eco/mcbs/pollinators/pollination-guide.xlsx
+  minnesota-wildflowers: https://www.minnesotawildflowers.info/grass-sedge-rush/canada-wild-rye
+  tallgrass-prairie-center: https://tallgrassprairiecenter.org/native-seed-production-manual/species-production-guides/cool-season-grasses/canada-wildrye
+  usda-plants: https://plants.usda.gov/DocumentLibrary/plantguide/pdf/pg_elca4.pdf
+  ncsu-plant-toolbox: https://plants.ces.ncsu.edu/plants/elymus-canadensis/
+  uw-propagation-protocols: https://courses.washington.edu/esrm412/protocols/2023/ELCA4.pdf
+art_references:
+- url: https://www.inaturalist.org/observations/357238675
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/651540767/large.jpg
+  author: fsadjadi
+  license: CC BY-NC
+  notes: 'Last year''s heads still stand: pale gray, fluffy with curled awns, on thin pale stems. April 24, Bloomington, Minnesota'
+  stage:
+  - spring
+- url: https://www.inaturalist.org/observations/315073
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/391352/large.jpg
+  author: cassi saari
+  license: CC BY-NC
+  notes: 'Leaves before the heads: broad, blue-green, floppy blades. June 27, Baker Woods Forest Preserve (Illinois, not Minnesota)'
+  stage:
+  - summer
+- url: https://www.inaturalist.org/observations/379827099
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/694818562/large.jpg
+  author: Collin Nienhaus
+  license: CC BY-NC
+  notes: 'Short plant: arching stems with pale green, bristly heads that all nod one way. July 9, Mapleton Township, Minnesota'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/126760488
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/215115750/large.jpg
+  author: Bruce Galer
+  license: CC BY-NC
+  notes: 'Tall group: many nodding heads at different heights above green leaves. July 17, Watson, Minnesota'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/128347756
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/218003121/large.jpeg
+  author: frankcc
+  license: CC BY-NC
+  notes: 'One head close up: heavy, blue-green, bent over at its base, with straight pale awns. July 28, Louisville Township, Minnesota'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/393070359
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/720428932/large.jpg
+  author: bugdoc69
+  license: CC BY-NC
+  notes: 'One hanging head close up: blue-white spikelets with tan awns that start to spread. August 20, Duluth, Minnesota'
+  stage:
+  - bloom
+  - fruit
+- url: https://www.inaturalist.org/observations/405980755
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/745809070/large.jpg
+  author: tgossman
+  license: CC BY-NC
+  notes: 'Ripe heads close up: pink-tan, with long awns that curl out. October 4, Fillmore County, Minnesota'
+  stage:
+  - fruit
+  - fall
+- url: https://www.inaturalist.org/observations/68641749
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/111201079/large.jpg
+  author: Great River Greening
+  license: CC BY-NC
+  notes: A group of golden straw heads in the sun. October 8, Lake Elmo, Minnesota
+  stage:
+  - fall
+- url: https://www.inaturalist.org/observations/101792515
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/170038108/large.jpg
+  author: Marilynn Miller
+  license: CC BY
+  notes: 'One whole dead stem: a tall arch with a hanging head, and curled tan leaves low down. November 23, Washington County, Minnesota'
+  stage:
+  - fall
+- url: https://www.inaturalist.org/observations/67807326
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/109650707/large.jpg
+  author: ganderson58
+  license: CC BY-NC
+  notes: One hanging tan head with ice on its awns, above snow. January 9, Rosemount, Minnesota
+  stage:
+  - winter

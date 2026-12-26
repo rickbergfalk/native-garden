@@ -1,0 +1,205 @@
+id: ruellia-humilis
+scientific_name: Ruellia humilis
+dnr_taxon: Ruellia humilis
+family: Acanthaceae
+common_names:
+- wild petunia
+- fringeleaf wild petunia
+state_native:
+  MN:
+    value: true
+    sources:
+    - mn-dnr-checklist
+native_states:
+  value:
+  - AL
+  - AR
+  - FL
+  - GA
+  - IA
+  - IL
+  - IN
+  - KS
+  - KY
+  - LA
+  - MD
+  - MI
+  - MN
+  - MO
+  - MS
+  - NC
+  - NE
+  - OH
+  - OK
+  - PA
+  - TN
+  - TX
+  - VA
+  - WI
+  - WV
+  sources:
+  - kew-wcvp
+introduced_states:
+  value:
+  - NY
+  sources:
+  - kew-wcvp
+type:
+  value: forb
+  sources:
+  - mn-dnr-checklist
+lifespan:
+  value:
+  - perennial
+  sources:
+  - mn-dnr-checklist
+height_in:
+  value:
+    min: 8
+    max: 24
+  sources:
+  - minnesota-wildflowers
+spread_in: null
+spacing_in: null
+bloom_months:
+  value:
+  - 6
+  - 7
+  - 8
+  sources:
+  - minnesota-wildflowers
+bloom_colors:
+  value:
+  - purple
+  sources:
+  - usda-plants
+  note: Lavender, with darker lines in the throat (Minnesota Wildflowers).
+  disagreements:
+  - value:
+    - purple
+    - pink
+    - blue
+    sources:
+    - minnesota-wildflowers
+    note: lavender to pinkish or pale blue
+sun:
+  value:
+  - full
+  sources:
+  - minnesota-wildflowers
+soil: null
+moisture:
+  value:
+  - dry
+  sources:
+  - minnesota-wildflowers
+  note: Minnesota Wildflowers says dry ground.
+wildlife:
+  pollinators: null
+  specialists:
+    value:
+    - Junonia coenia
+    sources:
+    - mn-dnr-pollination-guide
+  notes: null
+season:
+  emergence_months: null
+  fruit_months: null
+  fall_color: null
+  winter_form: null
+  years_to_first_bloom: null
+simulation:
+  clonal:
+    value: true
+    sources:
+    - mn-dnr-pollination-guide
+  spread_methods:
+    value:
+    - seed_explosive
+    sources:
+    - minnesota-wildflowers
+    note: It says that the plant has no rhizomes, although the DNR guide marks it clonal.
+  aggressiveness: null
+  seed_production: null
+  self_seeding: null
+  ease_from_seed: null
+references:
+  kew-wcvp: https://www.gbif.org/species/206487854
+  mn-dnr-checklist: https://files.dnr.state.mn.us/natural_resources/plants/2026-mn-vascular-plant-checklist.xlsx
+  mn-dnr-pollination-guide: https://files.dnr.state.mn.us/eco/mcbs/pollinators/pollination-guide.xlsx
+  minnesota-wildflowers: https://www.minnesotawildflowers.info/flower/wild-petunia
+  usda-plants: https://plants.usda.gov/plant-profile/RUHU
+art_references:
+- url: https://www.inaturalist.org/observations/75477103
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/123487237/large.jpeg
+  author: Cindy Owsley
+  license: CC BY-NC
+  notes: A low mound of hairy, yellow-green, opposite leaves in spring. April 27, Chalmers Township, Illinois
+  stage:
+  - spring
+- url: https://www.inaturalist.org/observations/379276517
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/693759717/large.jpg
+  author: Senna Bryce Robeson
+  license: CC BY
+  notes: 'Whole bushy plant: gray-green, blunt leaves in crossed pairs, with pale lavender flowers, folded old ones and closed buds. July 7, Lisle, Illinois'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/381011226
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/697117685/large.jpg
+  author: Stephanie Treat
+  license: CC BY-NC
+  notes: Upright stems with bright green leaves, and lavender flowers that sit close to the stems. July 13, Minnesota
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/383935948
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/702753630/large.jpg
+  author: sb_hager
+  license: CC BY-NC
+  notes: 'One flower from the front: five rounded lobes and a pale throat with dark lines. July 22, Milan, Illinois'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/171060349
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/296786881/large.jpeg
+  author: abelkinser
+  license: CC BY-NC
+  notes: Low, spreading plants on rock, with many small lavender flowers. July 4, Illinois
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/377881501
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/691067072/large.jpg
+  author: troywarfield
+  license: CC BY-NC
+  notes: Hairy leaf pairs close up, with brown, shriveled old flowers. July 3, Fayetteville, Arkansas
+  stage:
+  - bloom
+  - fruit
+- url: https://www.inaturalist.org/observations/410378208
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/754732209/large.jpg
+  author: C. A. Ivy
+  license: CC BY-NC
+  notes: 'Late in bloom: flowers beside dry, brown calyx tufts on red-brown stems. September 24, Barling, Arkansas'
+  stage:
+  - bloom
+  - fruit
+- url: https://www.inaturalist.org/observations/34381452
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/54104378/large.jpg
+  author: kommissar
+  license: CC BY-NC
+  notes: 'Stem in fall: gray-green leaves and dark, hairy tufts with capsules at the nodes. October 14, Huntsville, Alabama'
+  stage:
+  - fruit
+  - fall
+- url: https://www.inaturalist.org/observations/140970316
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/241394518/large.jpeg
+  author: jim_keesling
+  license: CC BY-NC
+  notes: Low shoots in fall, yellow-green with red edges. November 2, Arkansas
+  stage:
+  - fall
+- url: https://www.inaturalist.org/observations/199958254
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/352699764/large.jpg
+  author: Matt Tomlinson
+  license: CC BY-NC
+  notes: Thin, dark, dead stems with small, orange-brown, open capsules. February 20, Illinois
+  stage:
+  - winter

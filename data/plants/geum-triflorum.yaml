@@ -1,0 +1,292 @@
+id: geum-triflorum
+scientific_name: Geum triflorum
+dnr_taxon: Geum triflorum var. triflorum
+family: Rosaceae
+common_names:
+- prairie smoke
+- old man's whiskers
+state_native:
+  MN:
+    value: true
+    sources:
+    - mn-dnr-checklist
+native_states:
+  value:
+  - AZ
+  - CA
+  - CO
+  - IA
+  - ID
+  - IL
+  - MI
+  - MN
+  - MT
+  - ND
+  - NM
+  - NV
+  - NY
+  - OR
+  - SD
+  - UT
+  - WA
+  - WI
+  - WY
+  sources:
+  - kew-wcvp
+introduced_states:
+  value: []
+  sources:
+  - kew-wcvp
+type:
+  value: forb
+  sources:
+  - mn-dnr-checklist
+lifespan:
+  value:
+  - perennial
+  sources:
+  - mn-dnr-pollination-guide
+height_in:
+  value:
+    min: 6
+    max: 16
+  sources:
+  - minnesota-wildflowers
+spread_in:
+  value:
+    min: 8
+    max: 16
+  sources:
+  - usfs-feis
+  note: Clumps often reach this width, or more.
+spacing_in: null
+bloom_months:
+  value:
+  - 4
+  - 5
+  - 6
+  sources:
+  - minnesota-wildflowers
+  - season-watch
+  note: Season Watch gives April to June. Its Hennepin County records give first flowers from April 17 to May 25 (average May 6) and last flowers from May 14 to June 20 (average June 6).
+  disagreements:
+  - value:
+    - 5
+    - 6
+    sources:
+    - mn-bwsr
+    note: blooms in May and early June
+  - value:
+    - 5
+    - 6
+    sources:
+    - usfs-feis
+    note: May-June from western New York to Minnesota and Iowa (Geum triflorum var. triflorum)
+bloom_colors:
+  value:
+  - red
+  - pink
+  - purple
+  sources:
+  - minnesota-wildflowers
+  note: The color comes mostly from red sepals.
+  disagreements:
+  - value:
+    - red
+    - pink
+    - purple
+    - brown
+    sources:
+    - minnesota-wildflowers
+    note: sepals can also be brownish
+sun:
+  value:
+  - full
+  sources:
+  - minnesota-wildflowers
+soil: null
+moisture:
+  value:
+  - dry
+  - medium
+  sources:
+  - minnesota-wildflowers
+  note: Mesic to dry.
+season:
+  emergence_months:
+    value:
+    - 3
+    - 4
+    sources:
+    - season-watch
+    note: 'March comes from one dated Season Watch photo: this year''s green leaves unfolding in the center of the rosette on March 21, 2022, Goodhue County, Minnesota. April is an inference: Season Watch shows flower buds among new leaves on April 30 (Sherburne County), and its Hennepin County first-flower dates start April 17. The old leaves stay through winter (see winter_form), so the plant is never fully bare.'
+  fruit_months:
+    value:
+    - 5
+    - 6
+    - 7
+    sources:
+    - season-watch
+    - uw-extension-hort
+    note: Season Watch photos (Minnesota) show upright pink plumes on May 27 and June 9, and golden, bristly seed heads on June 21.
+  fall_color:
+    value:
+    - red
+    - purple
+    - orange
+    sources:
+    - uw-extension-hort
+    note: Combined.
+    disagreements:
+    - value:
+      - red
+      - yellow
+      sources:
+      - season-watch
+      note: 'one photo, September 13, Rice County: leaves changing from green to red and yellowish green'
+  winter_form:
+    value: evergreen
+    sources:
+    - uw-extension-hort
+    note: The schema has no semi-evergreen value. A Season Watch photo from March 21 shows last season's outer leaves brownish gray.
+  years_to_first_bloom: null
+wildlife:
+  pollinators: null
+  specialists:
+    value:
+    - Andrena melanochroa
+    sources:
+    - mn-dnr-pollination-guide
+  notes: null
+simulation:
+  clonal:
+    value: true
+    sources:
+    - mn-dnr-pollination-guide
+    disagreements:
+    - value: false
+      sources:
+      - minnesota-wildflowers
+      note: 'from a reply in the page''s reader comments (posted by K. Chayka), not the site''s plant description: prairie smoke does not send up shoots from rhizomes or stolons'
+  spread_methods: null
+  aggressiveness:
+    value: 2
+    sources:
+    - minnesota-wildflowers
+    estimate: true
+  seed_production: null
+  self_seeding:
+    value: 2
+    estimate: true
+    sources:
+    - uw-extension-hort
+    - mn-bwsr
+    note: UW Extension says it may self-seed, but competes poorly; BWSR says it can generally self-seed.
+  ease_from_seed:
+    value: 2
+    estimate: true
+    sources:
+    - mn-bwsr
+    note: 'Lowered one step: it says the seed may be difficult or slow, and BWSR says results vary and take time.'
+    disagreements:
+    - value: 5
+      sources:
+      - usfs-feis
+      note: No treatment is necessary; FEIS cites tests with 50% germination without cold and 64% with it
+references:
+  kew-wcvp: https://www.gbif.org/species/207767717
+  mn-dnr-checklist: https://files.dnr.state.mn.us/natural_resources/plants/2026-mn-vascular-plant-checklist.xlsx
+  mn-dnr-pollination-guide: https://files.dnr.state.mn.us/eco/mcbs/pollinators/pollination-guide.xlsx
+  minnesota-wildflowers: https://www.minnesotawildflowers.info/flower/prairie-smoke
+  season-watch: https://seasonwatch.umn.edu/prairie-smoke
+  mn-bwsr: https://bwsr.state.mn.us/sites/default/files/2019-02/July%20Featured%20Plant%20Prairie%20Smoke.pdf
+  usfs-feis: https://research.fs.usda.gov/feis/species-reviews/geutri
+  uw-extension-hort: https://hort.extension.wisc.edu/articles/prairie-smoke-geum-triflorum/
+art_references:
+- url: https://www.inaturalist.org/observations/109196804
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/183998100/large.jpeg
+  author: Anna
+  license: CC BY-NC
+  notes: 'Early spring rosette on bare ground: last year''s outer leaves brownish gray, new green leaves unfolding in the center. March 21, McKnight Prairie, Goodhue County, Minnesota (the photo Season Watch uses)'
+  stage:
+  - spring
+- url: https://www.inaturalist.org/observations/346209081
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/631048965/large.jpg
+  author: carycoop
+  license: CC BY-NC
+  notes: A red-pink flower bud on a short stem rising from new fern-like leaves, in dead grass. March 30, Scott County, Minnesota
+  stage:
+  - spring
+  - bud
+- url: https://www.inaturalist.org/observations/26454876
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/41081115/large.jpeg
+  author: Peg Furshong
+  license: CC BY-NC
+  notes: 'A clump in bloom: many stems, each with nodding pink flowers bent over at the top, above low leaves in green grass. April 29, Sacred Heart, Minnesota'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/198063290
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/349003873/large.jpg
+  author: sage_b
+  license: CC BY-NC
+  notes: 'Whole plant from above: gray-green divided basal leaves with nodding flowers on curved stems. May 16, Minneapolis'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/1533348
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/1899563/large.jpg
+  author: dphyillaier
+  license: CC BY-NC
+  notes: 'Transition: flowers turning upright, sepals spreading, and the first pink plume opening. May 23, Minnesota Valley National Wildlife Refuge'
+  stage:
+  - bloom
+  - fruit
+- url: https://www.inaturalist.org/observations/2685850
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/3019704/large.jpg
+  author: Andy Jones
+  license: CC BY-NC
+  notes: 'Seed plumes close up: long feathery pink styles streaming sideways from upright heads. May 29, Grey Cloud Dunes, Minnesota'
+  stage:
+  - fruit
+- url: https://www.inaturalist.org/observations/122266769
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/206995472/large.jpg
+  author: plntzplz000
+  license: CC BY-NC
+  notes: A patch of plants with many pink-gray smoky plumes above the leaves. June 17, Crow Wing State Park, Brainerd, Minnesota
+  stage:
+  - fruit
+- url: https://www.inaturalist.org/observations/29404405
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/45889181/large.jpg
+  author: tcacek
+  license: CC BY-NC
+  notes: Late plumes faded to tan and drooping, over a full clump of green leaves. July 23, Saint Joseph, Minnesota
+  stage:
+  - fruit
+  - summer
+- url: https://www.inaturalist.org/observations/237727101
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/423119312/large.jpeg
+  author: Brian Charles
+  license: CC BY-NC
+  notes: 'Late summer: green leaves only, no stems or plumes left, on dry rocky soil. August 24, Stanton Township, Minnesota'
+  stage:
+  - summer
+- url: https://www.inaturalist.org/observations/135038165
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/230264866/large.jpeg
+  author: Megan Hanson
+  license: CC BY-NC
+  notes: 'Fall color starting: some leaves turning red and yellow-green, others still green. September 13, Rice County, Minnesota (the photo Season Watch uses; Season Watch lists it as CC BY-NC-ND, but the iNaturalist API now reports CC BY-NC)'
+  stage:
+  - fall
+- url: https://www.inaturalist.org/observations/410610851
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/755208728/large.jpg
+  author: Laura Baxley
+  license: CC BY-NC
+  notes: 'Late fall rosette: green leaves mixed with dark purple ones, in tan grass. October 24, Hastings, Minnesota'
+  stage:
+  - fall
+- url: https://www.inaturalist.org/observations/338462065
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/615526044/large.jpg
+  author: carycoop
+  license: CC BY-NC
+  notes: 'Winter rosette: dull gray-green, purple-tinged leaves lying flat under dead grass. February 13, Scott County, Minnesota'
+  stage:
+  - winter

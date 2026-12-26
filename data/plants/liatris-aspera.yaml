@@ -1,0 +1,266 @@
+id: liatris-aspera
+scientific_name: Liatris aspera
+dnr_taxon: Liatris aspera
+family: Asteraceae
+common_names:
+- rough blazing star
+- tall blazing star
+- button blazing star
+state_native:
+  MN:
+    value: true
+    sources:
+    - mn-dnr-checklist
+native_states:
+  value:
+  - AL
+  - AR
+  - FL
+  - GA
+  - IA
+  - IL
+  - IN
+  - KS
+  - KY
+  - LA
+  - MI
+  - MN
+  - MO
+  - MS
+  - NC
+  - ND
+  - NE
+  - OH
+  - OK
+  - SC
+  - SD
+  - TN
+  - TX
+  - VA
+  - WI
+  - WV
+  sources:
+  - kew-wcvp
+introduced_states:
+  value:
+  - NY
+  sources:
+  - kew-wcvp
+type:
+  value: forb
+  sources:
+  - mn-dnr-checklist
+lifespan:
+  value:
+  - perennial
+  sources:
+  - mn-dnr-checklist
+height_in:
+  value:
+    min: 12
+    max: 48
+  sources:
+  - minnesota-wildflowers
+  disagreements:
+  - value:
+      min: 36
+      max: 36
+    sources:
+    - mn-bwsr
+    note: BWSR says up to 3 ft
+spread_in:
+  value:
+    min: 12
+    max: 18
+  sources:
+  - ncsu-plant-toolbox
+spacing_in: null
+bloom_months:
+  value:
+  - 7
+  - 8
+  - 9
+  sources:
+  - minnesota-wildflowers
+  disagreements:
+  - value:
+    - 7
+    - 8
+    - 9
+    - 10
+    sources:
+    - mn-bwsr
+    note: BWSR is a Minnesota source
+  - value:
+    - 8
+    - 9
+    - 10
+    sources:
+    - usda-plants
+bloom_colors:
+  value:
+  - purple
+  - pink
+  sources:
+  - minnesota-wildflowers
+sun:
+  value:
+  - full
+  - part
+  sources:
+  - minnesota-wildflowers
+soil: null
+moisture:
+  value:
+  - dry
+  - medium
+  sources:
+  - ncsu-plant-toolbox
+season:
+  emergence_months:
+    value:
+    - 4
+    sources:
+    - uw-extension-hort
+    note: 'Inference, and weak. The UW Extension page is about the genus Liatris. It says the grass-like foliage emerges in early spring, which we read as April. Unverified: art reference 278414404 shows basal leaves on May 4 in southern Wisconsin, and 218991418 shows leafy stems on May 28 in Cottage Grove.'
+  fruit_months:
+    value:
+    - 9
+    - 10
+    sources:
+    - usda-plants
+    note: 'The USDA plant guide says seed is mature from late September to October. It does not say where. Unverified: Minnesota art reference photos show seed heads from September 25 and open fluff on October 11-19.'
+  fall_color:
+    value:
+    - bronze
+    sources:
+    - uw-extension-hort
+    note: 'From a page about the genus Liatris, which says the foliage turns a rich bronze. No cited source gives a fall color for this species. Unverified: art reference 62356942 (October 11, Sherburne County) shows leaves that are red to red-bronze.'
+  winter_form: null
+  years_to_first_bloom: null
+wildlife:
+  pollinators: null
+  specialists:
+    value: []
+    sources:
+    - mn-dnr-pollination-guide
+  notes: null
+simulation:
+  clonal:
+    value: true
+    sources:
+    - mn-dnr-pollination-guide
+  spread_methods:
+    value:
+    - seed_wind
+    sources:
+    - minnesota-wildflowers
+    note: Seeds have a hairy plume and drift a few feet on the wind.
+  aggressiveness: null
+  seed_production: null
+  self_seeding: null
+  ease_from_seed:
+    value: 3
+    estimate: true
+    sources:
+    - mn-bwsr
+    - uw-extension-hort
+    - usda-plants
+    note: BWSR says the same. UW Extension calls the genus easy from seed, but USDA asks for 8 to 12 weeks of cold, so the score stays.
+references:
+  kew-wcvp: https://www.gbif.org/species/206729528
+  mn-dnr-checklist: https://files.dnr.state.mn.us/natural_resources/plants/2026-mn-vascular-plant-checklist.xlsx
+  mn-dnr-pollination-guide: https://files.dnr.state.mn.us/eco/mcbs/pollinators/pollination-guide.xlsx
+  minnesota-wildflowers: https://www.minnesotawildflowers.info/flower/rough-blazing-star
+  mn-bwsr: https://bwsr.state.mn.us/sites/default/files/2022-07/featured_plant_august_2022_rough_blazing_star.pdf
+  uw-extension-hort: https://hort.extension.wisc.edu/articles/liatris/
+  usda-plants: https://plants.usda.gov/DocumentLibrary/plantguide/pdf/pg_lias.pdf
+  ncsu-plant-toolbox: https://plants.ces.ncsu.edu/plants/liatris-aspera/
+art_references:
+- url: https://www.inaturalist.org/observations/278414404
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/499913100/large.jpg
+  author: josietom
+  license: CC BY-NC
+  notes: 'New basal leaves in spring: upright, hairy, with a pale midrib and red bases. May 4, Monroe, Wisconsin (not Minnesota). Medium confidence in the identification, because there are no flowers.'
+  stage:
+  - spring
+- url: https://www.inaturalist.org/observations/218991418
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/387569206/large.jpg
+  author: Jonathan Sellman
+  license: CC BY-NC
+  notes: 'Leafy stems in late spring: many narrow leaves on dark red stems. May 28, Cottage Grove, Minnesota'
+  stage:
+  - spring
+- url: https://www.inaturalist.org/observations/372114848
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/679945191/large.jpg
+  author: Joe Ledvina
+  license: CC BY-NC
+  notes: Leafy stem before the buds show. June 15, Denmark Township, Minnesota
+  stage:
+  - summer
+- url: https://www.inaturalist.org/observations/231003780
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/410227482/large.jpg
+  author: Jasper Shide
+  license: CC0
+  notes: Flower spike in early bud. July 15, Polk County, Minnesota
+  stage:
+  - bud
+- url: https://www.inaturalist.org/observations/54658685
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/86983897/large.jpeg
+  author: mycologicalmillenial
+  license: CC BY-NC
+  notes: Round green buds along the spike. July 28, Red Wing, Minnesota
+  stage:
+  - bud
+- url: https://www.inaturalist.org/observations/307085015
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/553815749/large.jpg
+  author: jlpeterson
+  license: CC BY-NC
+  notes: The top head opens first, above closed buds. August 9, Cottonwood County, Minnesota
+  stage:
+  - bud
+  - bloom
+- url: https://www.inaturalist.org/observations/392640979
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/719592532/large.jpg
+  author: Carter Ertel
+  license: CC BY
+  notes: Spike of round purple heads. August 18, Blue Hill Township, Minnesota
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/312097561
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/563449669/large.jpg
+  author: williamwanders
+  license: CC BY-NC
+  notes: Whole clump in bloom, about 10 stems. The top heads are already brown. Big bluestem heads stand behind it. September 5, Mankato, Minnesota
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/96498726
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/160323011/large.jpg
+  author: Rogene Schnell
+  license: CC BY-NC
+  notes: 'Closed seed heads close up: puffed, round, pink-edged bracts on a dark purple stem. September 25, Lost Valley Prairie SNA, Minnesota'
+  stage:
+  - fruit
+- url: https://www.inaturalist.org/observations/62356942
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/99897014/large.jpeg
+  author: oner0002
+  license: CC BY-NC
+  notes: 'Whole plants in fall: tan, fluffy seed heads on dark red stems, with red to red-bronze leaves low on the stems. October 11, Sherburne County, Minnesota'
+  stage:
+  - fruit
+  - fall
+- url: https://www.inaturalist.org/observations/415835853
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/765755328/large.jpg
+  author: sls42
+  license: CC BY-NC
+  notes: One head open into a pale tan ball of fluff, with empty, star-shaped heads above it. October 19, Grey Cloud Dunes SNA, Minnesota
+  stage:
+  - fruit
+  - fall
+- url: https://www.inaturalist.org/observations/145542510
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/250012705/large.jpeg
+  author: mahpin
+  license: CC BY-NC
+  notes: Dead, dark stems with old heads and curled leaves in snow; one leans. The vines with tendrils are another plant. December 31, Coldwater Spring, Minneapolis
+  stage:
+  - winter

@@ -1,0 +1,334 @@
+id: asclepias-syriaca
+scientific_name: Asclepias syriaca
+dnr_taxon: Asclepias syriaca
+family: Apocynaceae
+common_names:
+- common milkweed
+state_native:
+  MN:
+    value: true
+    sources:
+    - mn-dnr-checklist
+native_states:
+  value:
+  - AR
+  - CT
+  - DC
+  - DE
+  - IA
+  - IL
+  - IN
+  - KS
+  - KY
+  - MA
+  - MD
+  - ME
+  - MI
+  - MN
+  - MO
+  - MT
+  - NC
+  - ND
+  - NE
+  - NH
+  - NJ
+  - NY
+  - OH
+  - OK
+  - PA
+  - RI
+  - SD
+  - TN
+  - VA
+  - VT
+  - WI
+  - WV
+  sources:
+  - kew-wcvp
+introduced_states:
+  value:
+  - AL
+  - GA
+  - LA
+  - MS
+  - OR
+  - SC
+  sources:
+  - kew-wcvp
+type:
+  value: forb
+  sources:
+  - mn-dnr-checklist
+lifespan:
+  value:
+  - perennial
+  sources:
+  - mn-dnr-checklist
+height_in:
+  value:
+    min: 24
+    max: 60
+  sources:
+  - minnesota-wildflowers
+  note: UMN Extension says up to 5 ft.
+  disagreements:
+  - value:
+      min: 24
+      max: 72
+    sources:
+    - mn-bwsr
+  - value:
+      min: 36
+      max: 60
+    sources:
+    - cornell-weed-science
+  - value:
+      min: 23
+      max: 78
+    sources:
+    - usda-plants
+    note: 1.9-6.5 ft
+spread_in:
+  value:
+    min: 8
+    max: 12
+  sources:
+  - ncsu-plant-toolbox
+  note: One stem with its leaves. The rhizomes make colonies that are much wider (UMN Extension).
+spacing_in: null
+bloom_months:
+  value:
+  - 6
+  - 7
+  - 8
+  sources:
+  - minnesota-wildflowers
+  - mn-bwsr
+  - season-watch
+  note: BWSR says June through early August. In the Season Watch records for Hennepin County, the first flower is on June 26 and the last flower on August 1, on average.
+  disagreements:
+  - value:
+    - 5
+    - 6
+    - 7
+    - 8
+    sources:
+    - usda-plants
+bloom_colors:
+  value:
+  - pink
+  - purple
+  sources:
+  - minnesota-wildflowers
+  - mn-bwsr
+  note: Dull pale pink to deep mauve; mauve is mapped to purple. The crown tips are often cream (Minnesota Wildflowers).
+sun:
+  value:
+  - full
+  - part
+  sources:
+  - minnesota-wildflowers
+  disagreements:
+  - value:
+    - full
+    sources:
+    - umn-extension
+soil: null
+moisture:
+  value:
+  - dry
+  - medium
+  sources:
+  - ncsu-plant-toolbox
+  note: NC State says average, well drained soil, and that it can stand dry soil. BWSR says it prefers well-drained sites. Cornell says it does not tolerate wet soil, but UMN Extension says it tolerates wet sites.
+  disagreements:
+  - value:
+    - dry
+    - wet
+    sources:
+    - minnesota-wildflowers
+    note: wet or dry fields
+season:
+  emergence_months:
+    value:
+    - 4
+    - 5
+    sources:
+    - season-watch
+    note: Season Watch shows new shoots on April 28 (Nicollet County) and leaves that unfold on May 23 (Ramsey County). Cornell says shoots emerge from mid-spring through summer, with a peak in late spring and early summer.
+  fruit_months:
+    value:
+    - 7
+    - 8
+    - 9
+    - 10
+    - 11
+    sources:
+    - season-watch
+    note: Season Watch shows small pods on July 12, green pods on August 19, ripening pods on October 2 and split pods with seeds on November 7. UMN Extension says the pods mature late in fall.
+    disagreements:
+    - value:
+      - 8
+      - 9
+      - 10
+      sources:
+      - mn-bwsr
+  fall_color: null
+  winter_form:
+    value: standing
+    sources:
+    - season-watch
+    note: Season Watch photos show an empty pod on January 6 (Wright County), and stems with pods above the snow on February 6 (Scott County).
+  years_to_first_bloom:
+    value:
+      min: 2
+      max: 2
+    sources:
+    - usda-plants
+    - cornell-weed-science
+    note: The USDA plant guide says seedlings usually bloom in their second year. Cornell says seedlings do not flower in the first year.
+wildlife:
+  pollinators: null
+  specialists:
+    value:
+    - Danaus plexippus
+    - Euchaetes egle
+    sources:
+    - mn-dnr-pollination-guide
+  notes:
+    value: Caterpillars of the milkweed tiger moth, unexpected cycnia and delicate cycnia eat it too, and milkweed bugs visit it.
+    sources:
+    - mn-bwsr
+    - season-watch
+simulation:
+  clonal:
+    value: true
+    sources:
+    - mn-dnr-pollination-guide
+  spread_methods:
+    value:
+    - rhizome
+    - seed_wind
+    sources:
+    - minnesota-wildflowers
+    - mn-bwsr
+    note: Long, creeping rhizomes, and seeds with silky floss that blow from the split pods.
+  aggressiveness:
+    value: 5
+    estimate: true
+    sources:
+    - minnesota-wildflowers
+    - umn-extension
+    - mn-bwsr
+    note: Minnesota Wildflowers says it can be weedy and crowd out other plants. UMN Extension calls it aggressive. BWSR says the rhizome spread can become too aggressive for a pocket planting.
+  seed_production:
+    value: high
+    estimate: true
+    sources:
+    - minnesota-wildflowers
+    - cornell-weed-science
+    note: Many offspring (Minnesota Wildflowers). Up to 200 seeds in each pod (Cornell).
+  self_seeding: null
+  ease_from_seed:
+    value: 4
+    estimate: true
+    sources:
+    - usda-plants
+references:
+  kew-wcvp: https://www.gbif.org/species/206553165
+  mn-dnr-checklist: https://files.dnr.state.mn.us/natural_resources/plants/2026-mn-vascular-plant-checklist.xlsx
+  mn-dnr-pollination-guide: https://files.dnr.state.mn.us/eco/mcbs/pollinators/pollination-guide.xlsx
+  minnesota-wildflowers: https://www.minnesotawildflowers.info/flower/common-milkweed
+  usda-plants: https://plants.usda.gov/DocumentLibrary/plantguide/pdf/pg_assy.pdf
+  mn-bwsr: https://bwsr.state.mn.us/sites/default/files/2020-09/Featured%20Plant%20October%202020%20common%20milkweed.pdf
+  season-watch: https://seasonwatch.umn.edu/common-milkweed
+  umn-extension: https://extension.umn.edu/gardening-minnesota/common-milkweed
+  cornell-weed-science: https://cals.cornell.edu/weed-science/weed-profiles/common-milkweed
+  ncsu-plant-toolbox: https://plants.ces.ncsu.edu/plants/asclepias-syriaca/
+art_references:
+- url: https://www.inaturalist.org/observations/281578920
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/505830055/large.jpg
+  author: Sara B
+  license: CC BY-NC
+  notes: One new shoot with the first leaves open. May 16, Little Falls, Minnesota
+  stage:
+  - spring
+- url: https://www.inaturalist.org/observations/257487596
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/461902682/large.jpeg
+  author: Angus Mossman
+  license: CC BY-NC
+  notes: Seedling on the left. The observer says it is a first-year prairie planting. July 4, Wisconsin (not Minnesota)
+  stage:
+  - young
+- url: https://www.inaturalist.org/observations/48498526
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/76958544/large.jpg
+  author: bunnywitch8
+  license: CC BY-NC
+  notes: 'Young leafy stem with no buds yet: broad, thick, opposite leaves with a pale midrib. June 4, Eagan, Minnesota'
+  stage:
+  - summer
+- url: https://www.inaturalist.org/observations/123919342
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/209983241/large.jpg
+  author: LeAnn Plinske
+  license: CC BY-NC
+  notes: Round cluster of closed, dusty pink buds. June 28, Fort Ripley, Minnesota
+  stage:
+  - bud
+- url: https://www.inaturalist.org/observations/13611071
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/20030241/large.jpg
+  author: Josh
+  license: CC0
+  notes: 'Three clusters on one stem: green buds at the top, pink buds in the middle, open flowers at the bottom. June 20, Winona County, Minnesota'
+  stage:
+  - bud
+  - bloom
+- url: https://www.inaturalist.org/observations/377725247
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/690771792/large.jpg
+  author: alanvannorman
+  license: CC BY-NC
+  notes: Round pink flower cluster close up. July 3, Iona, Minnesota
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/382694011
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/700360552/large.jpg
+  author: sdvn25
+  license: CC BY-NC
+  notes: Whole plant in late bloom, with clusters that hang down. July 18, Frazee, Minnesota
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/177408810
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/308548744/large.jpeg
+  author: Mark MacLennan
+  license: CC BY-NC
+  notes: Many green pods with small bumps, in pairs and groups on leafy stems. August 8, Faribault, Minnesota
+  stage:
+  - fruit
+- url: https://www.inaturalist.org/observations/311821277
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/562929808/large.jpg
+  author: Jenn
+  license: CC BY-NC
+  notes: Full-size warty green pods. September 5, International Falls, Minnesota
+  stage:
+  - fruit
+- url: https://www.inaturalist.org/observations/401707331
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/737332717/large.jpg
+  author: Shroom Enjoyer
+  license: CC BY-NC
+  notes: Whole stem with clear yellow leaves. September 19, Cottage Grove, Minnesota
+  stage:
+  - fall
+- url: https://www.inaturalist.org/observations/410196820
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/754364640/large.jpg
+  author: Payton Bleess
+  license: CC BY-NC
+  notes: Split pods with brown seeds and silky floss. October 22, Alexandria, Minnesota
+  stage:
+  - fruit
+  - fall
+- url: https://www.inaturalist.org/observations/337592813
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/613737101/large.jpg
+  author: Carter Ertel
+  license: CC0
+  notes: Dead stem with empty pods in snow. February 6, Maple Lake Township, Minnesota
+  stage:
+  - winter

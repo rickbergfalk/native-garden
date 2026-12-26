@@ -1,0 +1,260 @@
+id: verbena-hastata
+scientific_name: Verbena hastata
+dnr_taxon: Verbena hastata
+family: Verbenaceae
+common_names:
+- blue vervain
+- swamp verbena
+state_native:
+  MN:
+    value: true
+    sources:
+    - mn-dnr-checklist
+native_states:
+  value:
+  - AL
+  - AZ
+  - CA
+  - CO
+  - CT
+  - DC
+  - DE
+  - FL
+  - GA
+  - IA
+  - ID
+  - IL
+  - IN
+  - KS
+  - KY
+  - LA
+  - MA
+  - MD
+  - ME
+  - MI
+  - MN
+  - MO
+  - MS
+  - MT
+  - NC
+  - ND
+  - NE
+  - NH
+  - NJ
+  - NM
+  - NY
+  - OH
+  - OK
+  - OR
+  - PA
+  - RI
+  - SC
+  - TN
+  - TX
+  - UT
+  - VA
+  - VT
+  - WA
+  - WI
+  - WV
+  - WY
+  sources:
+  - kew-wcvp
+introduced_states:
+  value: []
+  sources:
+  - kew-wcvp
+type:
+  value: forb
+  sources:
+  - mn-dnr-checklist
+lifespan:
+  value:
+  - perennial
+  sources:
+  - mn-dnr-checklist
+  - minnesota-wildflowers
+height_in:
+  value:
+    min: 24
+    max: 60
+  sources:
+  - mn-bwsr
+  - ncsu-plant-toolbox
+  disagreements:
+  - value:
+      min: 12
+      max: 72
+    sources:
+    - minnesota-wildflowers
+spread_in:
+  value:
+    min: 12
+    max: 30
+  sources:
+  - ncsu-plant-toolbox
+spacing_in: null
+bloom_months:
+  value:
+  - 6
+  - 7
+  - 8
+  - 9
+  sources:
+  - minnesota-wildflowers
+  disagreements:
+  - value:
+    - 7
+    - 8
+    - 9
+    sources:
+    - mn-bwsr
+bloom_colors:
+  value:
+  - blue
+  - purple
+  sources:
+  - minnesota-wildflowers
+  - ncsu-plant-toolbox
+  note: Blue to violet, rarely rose pink (Minnesota Wildflowers).
+sun:
+  value:
+  - full
+  - part
+  sources:
+  - mn-bwsr
+  - ncsu-plant-toolbox
+  disagreements:
+  - value:
+    - full
+    sources:
+    - minnesota-wildflowers
+soil:
+  value:
+  - loam
+  - clay
+  - sand
+  sources:
+  - ncsu-plant-toolbox
+moisture:
+  value:
+  - wet
+  - medium
+  sources:
+  - mn-bwsr
+wildlife:
+  pollinators: null
+  specialists:
+    value:
+    - Calliopsis nebraskensis
+    - Crambodes talidiformis
+    sources:
+    - mn-dnr-pollination-guide
+  notes:
+    value: Caterpillars of the common buckeye and the verbena moth eat the leaves. Cardinals, juncos and several sparrows eat the seeds. The leaves are bitter, so most mammals leave the plant alone; cottontails sometimes eat young plants.
+    sources:
+    - mn-bwsr
+season:
+  emergence_months: null
+  fruit_months: null
+  fall_color: null
+  winter_form: null
+  years_to_first_bloom: null
+simulation:
+  clonal:
+    value: true
+    sources:
+    - mn-dnr-pollination-guide
+  spread_methods: null
+  aggressiveness:
+    value: 3
+    estimate: true
+    sources:
+    - mn-bwsr
+  seed_production: null
+  self_seeding:
+    value: 4
+    estimate: true
+    sources:
+    - mn-bwsr
+  ease_from_seed: null
+references:
+  kew-wcvp: https://www.gbif.org/species/207856410
+  mn-dnr-checklist: https://files.dnr.state.mn.us/natural_resources/plants/2026-mn-vascular-plant-checklist.xlsx
+  mn-dnr-pollination-guide: https://files.dnr.state.mn.us/eco/mcbs/pollinators/pollination-guide.xlsx
+  minnesota-wildflowers: https://www.minnesotawildflowers.info/flower/blue-vervain
+  ncsu-plant-toolbox: https://plants.ces.ncsu.edu/plants/verbena-hastata/
+  mn-bwsr: https://bwsr.state.mn.us/sites/default/files/2022-06/featured_plant_july_2022_blue_vervain.pdf
+art_references:
+- url: https://www.inaturalist.org/observations/161918756
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/279919081/large.jpg
+  author: Ryan Rothstein
+  license: CC BY-NC
+  notes: 'Seedling or new shoot: broad, crinkled, coarsely toothed leaves with a purple flush. April 19, Wabasha County, Minnesota'
+  stage:
+  - spring
+- url: https://www.inaturalist.org/observations/365489898
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/667300893/large.jpg
+  author: ncotter
+  license: CC BY-NC
+  notes: 'Leafy stems in late May: long, pointed, sharply toothed leaves in crossed pairs. May 26, Madison, Wisconsin'
+  stage:
+  - spring
+- url: https://www.inaturalist.org/observations/229765696
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/407885574/large.jpeg
+  author: mness
+  license: CC BY-NC
+  notes: 'Whole plant in full bloom: the many spikes make one flat, wide, violet layer over a tall stem. July 16, Avon, Minnesota'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/1795311
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/2175560/large.jpg
+  author: c_callison
+  license: CC BY-NC
+  notes: 'Top of a plant: a candelabra of thin spikes, each with a violet ring under a pointed bud tip. July 23, Appleton Township, Minnesota'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/399038135
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/732065588/large.jpg
+  author: Kevin
+  license: CC BY-NC
+  notes: 'Spikes close up: pink-gray bud tips, a violet ring, and a green seed part below that narrows to a bare stalk. July 26, Elkhorn, Wisconsin'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/234626278
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/417138536/large.jpeg
+  author: Tempnumen
+  license: CC BY-NC
+  notes: 'Late bloom: small lavender rings near the tips of long, dark green spikes. August 3, Marine on Saint Croix, Minnesota'
+  stage:
+  - bloom
+  - fruit
+- url: https://www.inaturalist.org/observations/392415185
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/719148132/large.jpg
+  author: Ashley Muench
+  license: CC BY-NC
+  notes: 'Whole clump late in bloom: leafy to the ground, with airy spikes above. August 15, Sheboygan, Wisconsin'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/249042018
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/445106374/large.jpeg
+  author: georgegerhardt
+  license: CC BY-NC
+  notes: Red-brown seed spikes. September 29, Hancock, Wisconsin
+  stage:
+  - fruit
+- url: https://www.inaturalist.org/observations/246771730
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/440608351/large.jpg
+  author: Kevin
+  license: CC BY-NC
+  notes: Orange-brown seed spikes and yellow leaves with brown edges. October 9, Fox River Park, Wisconsin
+  stage:
+  - fruit
+  - fall
+- url: https://www.inaturalist.org/observations/149345077
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/257328300/large.jpg
+  author: catbohn
+  license: CC BY-NC
+  notes: Tan-brown seed spikes on stiff, pale stems above snow. February 21, Finland, Minnesota
+  stage:
+  - winter

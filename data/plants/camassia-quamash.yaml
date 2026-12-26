@@ -1,0 +1,230 @@
+id: camassia-quamash
+scientific_name: Camassia quamash
+family: Asparagaceae
+common_names:
+- common camas
+- small camas
+- blue camas
+native_states:
+  value:
+  - CA
+  - ID
+  - MT
+  - NV
+  - OR
+  - UT
+  - WA
+  - WY
+  sources:
+  - kew-wcvp
+introduced_states:
+  value: []
+  sources:
+  - kew-wcvp
+type:
+  value: forb
+  sources:
+  - usda-plants
+  note: A perennial herb that grows from a bulb.
+lifespan:
+  value:
+  - perennial
+  sources:
+  - usda-plants
+  note: USDA says that one plant may live 15 to 20 years.
+height_in:
+  value:
+    min: 12
+    max: 28
+  sources:
+  - usda-plants
+  - uw-propagation-protocols
+  note: The USDA guide is about the subspecies breviflora.
+spread_in: null
+spacing_in:
+  value:
+    min: 3
+    max: 8
+  sources:
+  - usda-plants
+  - uw-propagation-protocols
+  note: Bulbs 4 to 6 in deep. A dense wild stand has 9 plants or more in a square foot.
+bloom_months:
+  value:
+  - 4
+  - 5
+  - 6
+  sources:
+  - usda-plants
+bloom_colors:
+  value:
+  - blue
+  - purple
+  sources:
+  - usda-plants
+  note: Light to deep blue, or blue-violet. White flowers are rare.
+sun:
+  value:
+  - full
+  - part
+  sources:
+  - usda-plants
+soil:
+  value:
+  - clay
+  sources:
+  - usda-plants
+  note: Heavy soil that is moist in winter and spring. USDA says that wild plants often grow in silt and clay.
+moisture:
+  value:
+  - medium
+  - wet
+  sources:
+  - usda-plants
+  note: Wet or moist in winter and spring. After the seed ripens, the soil may dry out.
+wildlife:
+  pollinators: null
+  specialists: null
+  notes:
+    value: 'Look-alike: death camas has very similar bulbs and is very poisonous. It often grows in the same places. Its flowers are cream, not blue, so mark the plants while they bloom, and never eat a bulb that you did not identify. Elk, deer and moose eat the leaves in early spring, and gophers eat and move the bulbs. Do not dig wild plants: their wet meadows have become rare. Buy bulbs or seed that a nursery grew. The bulb was, and is, one of the most important foods of the Indigenous peoples of the Northwest.'
+    sources:
+    - usda-plants
+    - uw-propagation-protocols
+season:
+  emergence_months:
+    value:
+    - 3
+    sources:
+    - ncsu-plant-toolbox
+    note: Its page about the genus says early spring, which is read here as March. USDA says that seedlings come up in February or March.
+  fruit_months:
+    value:
+    - 5
+    - 6
+    - 7
+    sources:
+    - usda-plants
+    note: The pods ripen from late May to July. They ripen later in cold places and at high elevations.
+  fall_color: null
+  winter_form:
+    value: collapsed
+    sources:
+    - usda-plants
+    note: 'The leaves dry up after the seed ripens, in early summer. The bulb then rests until spring. Unverified: photos show dry stems with open pods into September and October.'
+  years_to_first_bloom: null
+simulation:
+  clonal:
+    value: true
+    sources:
+    - usda-plants
+    - ncsu-plant-toolbox
+    note: The bulb makes offsets, but USDA says that fewer than 1 in 100 wild plants do so.
+  spread_methods:
+    value:
+    - seed_gravity
+    estimate: true
+    sources:
+    - usda-plants
+    note: No source says how the seeds travel. They are loose in pods that split open. The offsets stay beside the bulb, and the schema has no word for them.
+  aggressiveness:
+    value: 1
+    estimate: true
+    sources:
+    - ncsu-plant-toolbox
+    note: Its page about the genus says that it spreads slowly and is not weedy.
+  seed_production:
+    value: medium
+    estimate: true
+    sources:
+    - usda-plants
+    note: It says that each pod releases many seeds. It gives no number.
+  self_seeding:
+    value: 3
+    estimate: true
+    sources:
+    - usda-plants
+    note: No source says how freely it seeds itself in a garden. USDA says that loose soil beside the plants helps new seedlings.
+  ease_from_seed:
+    value: 2
+    estimate: true
+    sources:
+    - usda-plants
+    - uw-propagation-protocols
+    note: The seed needs 42 to 100 days of moist cold. USDA then calls it easy, with 90 to 100% germination. The first flowers take 3 to 4 years.
+references:
+  kew-wcvp: https://www.gbif.org/species/206598131
+  usda-plants: https://plants.usda.gov/DocumentLibrary/plantguide/pdf/pg_caqub2.pdf
+  uw-propagation-protocols: https://courses.washington.edu/esrm412/protocols/2020/CAQU2.pdf
+  ncsu-plant-toolbox: https://plants.ces.ncsu.edu/plants/camassia/common-name/camas
+art_references:
+- url: https://www.inaturalist.org/observations/209721435
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/371068296/large.jpg
+  author: tarynoakley
+  license: CC BY-NC
+  notes: 'A dense wild stand in bloom, with one spike in front: buds above, six-part violet-blue stars below. April 26, 2024, Camassia Natural Area, West Linn, OR'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/28376279
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/44231861/large.jpg
+  author: jerry1
+  license: CC BY-NC
+  notes: An old clump with several spikes full of flowers, over a thick fountain of strap leaves. June 16, 2019, Eagle Point, OR
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/121197002
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/205068106/large.jpg
+  author: Hayley Kolding
+  license: CC BY-NC
+  notes: 'One small plant: broad, gray-green leaves at the base and a short, full spike. June 8, 2022, Fields, OR'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/256853681
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/460622767/large.jpg
+  author: Walter Fertig
+  license: CC0
+  notes: 'A spike close up: dark blue buds at the top, open stars with yellow anthers, withered flowers below. June 1, 2024, Garfield County, WA'
+  stage:
+  - bud
+  - bloom
+- url: https://www.inaturalist.org/observations/30816106
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/48167621/large.jpg
+  author: Alejandro Santillana
+  license: CC0
+  notes: A wet meadow that looks like a blue lake. June 8, 2019, Hill City, ID USA
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/343185743
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/625088389/large.jpg
+  author: nwisland
+  license: CC BY-NC
+  notes: 'An early flower: six narrow parts, one of them points down. March 15, 2026, Deception Pass State Park, Mount Vernon, WA'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/272126280
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/489562176/large.jpg
+  author: Elliot Robison
+  license: CC BY-NC
+  notes: Spikes in bud in spring grass, the lowest flower open. April 21, 2025, E 19th Ave, Spokane, WA
+  stage:
+  - bud
+- url: https://www.inaturalist.org/observations/53199446
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/84600624/large.jpg
+  author: mikaaono
+  license: CC BY-NC
+  notes: Dry, pale tan pods, split in three, on straw stems. July 15, 2020, Western Dr, Eugene, OR
+  stage:
+  - fruit
+- url: https://www.inaturalist.org/observations/183758304
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/320644323/large.jpg
+  author: Cindy Bell
+  license: CC BY
+  notes: Brown pods that split open, on a dark dry stem. September 17, 2023, S Smith Rd, Cheney, WA
+  stage:
+  - fall
+- url: https://www.inaturalist.org/observations/378673353
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/692594100/large.jpg
+  author: tannum
+  license: CC BY-NC
+  notes: A dry stem with pods. The leaves are gone. June 30, 2026, Pierce County, WA
+  stage:
+  - fruit

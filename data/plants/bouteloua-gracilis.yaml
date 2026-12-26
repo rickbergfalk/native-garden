@@ -1,0 +1,309 @@
+id: bouteloua-gracilis
+scientific_name: Bouteloua gracilis
+dnr_taxon: Bouteloua gracilis
+family: Poaceae
+common_names:
+- blue grama
+state_native:
+  MN:
+    value: true
+    sources:
+    - mn-dnr-checklist
+native_states:
+  value:
+  - AZ
+  - CA
+  - CO
+  - IA
+  - ID
+  - IL
+  - KS
+  - MI
+  - MN
+  - MO
+  - MT
+  - ND
+  - NE
+  - NM
+  - NV
+  - OH
+  - OK
+  - SD
+  - TX
+  - UT
+  - WI
+  - WY
+  sources:
+  - kew-wcvp
+introduced_states:
+  value:
+  - CT
+  - FL
+  - MA
+  - ME
+  - NY
+  - SC
+  sources:
+  - kew-wcvp
+type:
+  value: grass
+  sources:
+  - mn-dnr-checklist
+lifespan:
+  value:
+  - perennial
+  sources:
+  - mn-dnr-checklist
+height_in:
+  value:
+    min: 8
+    max: 28
+  sources:
+  - minnesota-wildflowers
+  note: To the top of the flower stems. The leaves stay much lower.
+  disagreements:
+  - value:
+      min: 6
+      max: 24
+    sources:
+    - ncsu-plant-toolbox
+    - usda-plants
+  - value:
+      min: 12
+      max: 12
+    sources:
+    - mn-bwsr
+    note: BWSR says that it is rarely taller than 1 ft
+spread_in:
+  value:
+    min: 18
+    max: 24
+  sources:
+  - ncsu-plant-toolbox
+  disagreements:
+  - value:
+      min: 12
+      max: 12
+    sources:
+    - uw-propagation-protocols
+spacing_in: null
+bloom_months:
+  value:
+  - 6
+  - 7
+  - 8
+  sources:
+  - ncsu-plant-toolbox
+  disagreements:
+  - value:
+    - 6
+    - 7
+    sources:
+    - mn-bwsr
+    note: late June to early July
+bloom_colors:
+  value:
+  - purple
+  sources:
+  - ncsu-plant-toolbox
+  note: Reddish purple. Minnesota Wildflowers says that the spikelets are green to purple.
+sun:
+  value:
+  - full
+  sources:
+  - minnesota-wildflowers
+  - ncsu-plant-toolbox
+  - mn-bwsr
+soil:
+  value:
+  - sand
+  - loam
+  - clay
+  - rocky
+  sources:
+  - usda-plants
+  - minnesota-wildflowers
+  note: Combined. It needs good drainage. The USDA guide says that it grows less well on pure sand and pure clay.
+  disagreements:
+  - value:
+    - sand
+    - clay
+    - rocky
+    sources:
+    - minnesota-wildflowers
+    note: wild habitat
+  - value:
+    - rocky
+    sources:
+    - ncsu-plant-toolbox
+moisture:
+  value:
+  - dry
+  sources:
+  - minnesota-wildflowers
+  - mn-bwsr
+wildlife:
+  pollinators: null
+  specialists:
+    value:
+    - Hesperia uncas
+    sources:
+    - mn-dnr-pollination-guide
+  notes:
+    value: Birds eat the seeds. It is an important food for grazing animals.
+    sources:
+    - usda-plants
+season:
+  emergence_months: null
+  fruit_months:
+    value:
+    - 7
+    - 8
+    - 9
+    sources:
+    - minnesota-wildflowers
+    note: Fruiting season. The dry, curled spikes stay into winter.
+  fall_color:
+    value:
+    - brown
+    - orange
+    - red
+    sources:
+    - ncsu-plant-toolbox
+    note: Golden brown, and sometimes also orange and red.
+    disagreements:
+    - value:
+      - brown
+      sources:
+      - mn-bwsr
+      note: golden brown
+  winter_form:
+    value: standing
+    sources:
+    - minnesota-wildflowers
+    - mn-bwsr
+    note: The curled spikes and the curled old leaves stay into winter (Minnesota Wildflowers), or through it (BWSR).
+  years_to_first_bloom:
+    value:
+      min: 1
+      max: 1
+    sources:
+    - uw-propagation-protocols
+    note: The protocol says that a seedling starts to flower after about 2 months.
+simulation:
+  clonal:
+    value: true
+    sources:
+    - mn-dnr-pollination-guide
+  spread_methods:
+    value:
+    - rhizome
+    - seed_gravity
+    sources:
+    - minnesota-wildflowers
+    note: It forms clumps, and can form mats from short rhizomes.
+  aggressiveness:
+    value: 2
+    estimate: true
+    sources:
+    - mn-bwsr
+  seed_production:
+    value: low
+    sources:
+    - uw-propagation-protocols
+    note: The protocol says that its seed production is typically low.
+  self_seeding:
+    value: 4
+    estimate: true
+    sources:
+    - ncsu-plant-toolbox
+  ease_from_seed: null
+references:
+  kew-wcvp: https://www.gbif.org/species/207620958
+  mn-dnr-checklist: https://files.dnr.state.mn.us/natural_resources/plants/2026-mn-vascular-plant-checklist.xlsx
+  mn-dnr-pollination-guide: https://files.dnr.state.mn.us/eco/mcbs/pollinators/pollination-guide.xlsx
+  minnesota-wildflowers: https://www.minnesotawildflowers.info/grass-sedge-rush/blue-grama
+  mn-bwsr: https://bwsr.state.mn.us/sites/default/files/2023-08/featured_plant_september_2023_blue_grama.pdf
+  ncsu-plant-toolbox: https://plants.ces.ncsu.edu/plants/bouteloua-gracilis/
+  usda-plants: https://plants.usda.gov/DocumentLibrary/plantguide/pdf/pg_bogr2.pdf
+  uw-propagation-protocols: https://courses.washington.edu/esrm412/protocols/2024/BOGR2.pdf
+art_references:
+- url: https://www.inaturalist.org/observations/12093289
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/17344574/large.jpeg
+  author: Colin Chapman-Lam
+  license: CC BY-NC
+  notes: New green blades among old, curled, tan ones, and last year's dry spike. April 25, Fort Collins, Colorado
+  stage:
+  - spring
+- url: https://www.inaturalist.org/observations/119119895
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/201332451/large.jpg
+  author: Cecelia Alexander
+  license: CC0
+  notes: Small, thin, gray-green tufts on rock. May 28, Sanford, Colorado
+  stage:
+  - spring
+- url: https://www.inaturalist.org/observations/126410987
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/214481063/large.jpg
+  author: curiositykatie
+  license: CC BY-NC
+  notes: 'Whole tuft in bloom: fine, upright, blue-green blades with dark, narrow spikes above. July 15, Jefferson County, Colorado'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/127311537
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/216125916/large.jpeg
+  author: dleaon1
+  license: CC BY-NC
+  notes: 'Spikes close up: purple-red combs with hanging, cream anthers. July 21, Stearns County, Minnesota'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/89256262
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/151027810/large.jpg
+  author: karenlordi
+  license: CC BY-NC
+  notes: A dense clump that leans over a curb, with tan-pink spikes held sideways. July 30, Minneapolis, Minnesota. It can be planted
+  stage:
+  - bloom
+  - fruit
+- url: https://www.inaturalist.org/observations/175455351
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/304927473/large.jpg
+  author: A.Yantzie
+  license: CC BY
+  notes: 'A stand in summer: hundreds of small, level flags over the grass. July 22, Taylor, Nebraska'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/136289369
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/232576069/large.jpeg
+  author: Phyllis Holst
+  license: CC BY-NC
+  notes: Pale, silvery, ripe spikes, almost straight. September 23, Boulder County, Colorado
+  stage:
+  - fruit
+- url: https://www.inaturalist.org/observations/61571797
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/98540051/large.jpeg
+  author: Christine Mack
+  license: CC BY-NC
+  notes: Whole clump in golden straw, with spikes that curl into hooks. October 3, Colorado Springs, Colorado
+  stage:
+  - fall
+- url: https://www.inaturalist.org/observations/35199939
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/55502505/large.jpg
+  author: surla84
+  license: CC BY-NC
+  notes: 'A tuft in late fall: green and tan blades mixed, and pale spikes. November 2, Council Bluffs, Iowa'
+  stage:
+  - fall
+- url: https://www.inaturalist.org/observations/263317284
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/473023950/large.jpeg
+  author: ctelloso
+  license: CC BY-NC
+  notes: 'The winter clump: straw stems, and rings of curled spikes. February 27, Golden, Colorado'
+  stage:
+  - winter
+- url: https://www.inaturalist.org/observations/116780367
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/197154295/large.jpeg
+  author: Suzanne Dingwell
+  license: CC BY-NC
+  notes: Last year's stems in spring, with spikes curled into rings. May 7, Boulder, Colorado
+  stage:
+  - winter
+  - spring

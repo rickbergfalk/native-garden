@@ -1,0 +1,320 @@
+id: echinacea-angustifolia
+scientific_name: Echinacea angustifolia
+dnr_taxon: Echinacea angustifolia
+family: Asteraceae
+common_names:
+- narrow-leaved purple coneflower
+- blacksamson echinacea
+state_native:
+  MN:
+    value: true
+    sources:
+    - mn-dnr-checklist
+native_states:
+  value:
+  - CO
+  - IA
+  - KS
+  - LA
+  - MN
+  - MO
+  - MT
+  - ND
+  - NE
+  - NM
+  - OK
+  - SD
+  - TX
+  - WY
+  sources:
+  - kew-wcvp
+introduced_states:
+  value: []
+  sources:
+  - kew-wcvp
+type:
+  value: forb
+  sources:
+  - mn-dnr-checklist
+lifespan:
+  value:
+  - perennial
+  sources:
+  - mn-dnr-checklist
+height_in:
+  value:
+    min: 12
+    max: 24
+  sources:
+  - minnesota-wildflowers
+spread_in:
+  value:
+    min: 10
+    max: 18
+  sources:
+  - ncsu-plant-toolbox
+spacing_in: null
+bloom_months:
+  value:
+  - 6
+  - 7
+  sources:
+  - mn-bwsr
+  note: Minnesota BWSR gives late June to late July in Minnesota dry prairies.
+  disagreements:
+  - value:
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    sources:
+    - minnesota-wildflowers
+    note: 'Minnesota Wildflowers gives ''Bloom season: June - October'' and no peak period.'
+bloom_colors:
+  value:
+  - pink
+  - purple
+  sources:
+  - minnesota-wildflowers
+  note: Pink to light purple rays around an orange-brown disk.
+sun:
+  value:
+  - full
+  - part
+  sources:
+  - minnesota-wildflowers
+  disagreements:
+  - value:
+    - full
+    sources:
+    - minnesota-wildflowers
+soil:
+  value:
+  - sand
+  - loam
+  - clay
+  sources:
+  - minnesota-wildflowers
+  note: Well drained; tolerates alkaline clay loam (WFC).
+moisture:
+  value:
+  - dry
+  sources:
+  - minnesota-wildflowers
+  note: More drought tolerant than other coneflowers (WFC).
+season:
+  emergence_months: null
+  fruit_months:
+    value:
+    - 8
+    - 9
+    - 10
+    sources:
+    - usda-plants
+    - usfs-feis
+    - mn-bwsr
+    note: 'Inference: no source gives fruit months. Flowering ends in late July in Minnesota (BWSR), and FEIS gives a median end of flowering of August 2 in southeastern North Dakota. The USDA plant guide says to harvest ripe seed in autumn. FEIS says the heads release seed gradually from early fall to early summer, so old heads can hold seed into the next year.'
+  fall_color:
+    value:
+    - brown
+    sources:
+    - usda-plants
+    - usfs-feis
+    note: The USDA plant guide says the plants are dormant when the leaves begin to turn brown. FEIS gives senescence in September-October.
+  winter_form:
+    value: standing
+    sources:
+    - usfs-feis
+    note: 'Inference: FEIS says the heads release seed gradually from early fall to early summer, so the stems and heads stay up over winter.'
+  years_to_first_bloom:
+    value:
+      min: 2
+      max: 3
+    sources:
+    - usda-plants
+    - usfs-feis
+    note: Combined. The USDA plant guide (from Cech 1995, cultivated beds) says seed can be harvested in the fall of the second year, which implies flowers in year 2; that is an inference. FEIS says it rarely flowers before its 3rd year. In native prairie it can take 10 years (BWSR); that is not a garden, so it is not a disagreement.
+    disagreements:
+    - value:
+        min: 2
+        max: 2
+      sources:
+      - usda-plants
+      note: seed harvest in the fall of the second year (inference)
+    - value:
+        min: 3
+        max: 3
+      sources:
+      - usfs-feis
+      note: rarely flowers before its 3rd year; no upper bound given
+wildlife:
+  pollinators: null
+  specialists:
+    value:
+    - Andrena helianthiformis
+    sources:
+    - mn-dnr-pollination-guide
+  notes: null
+simulation:
+  clonal:
+    value: false
+    sources:
+    - mn-dnr-pollination-guide
+  spread_methods:
+    value:
+    - seed_gravity
+    sources:
+    - minnesota-wildflowers
+    estimate: true
+    note: No page describes seed dispersal.
+  aggressiveness:
+    value: 1
+    sources:
+    - minnesota-wildflowers
+    estimate: true
+    note: Taprooted plant with one to a few stems; the DNR guide marks it not clonal.
+  seed_production:
+    value: medium
+    sources:
+    - minnesota-wildflowers
+    estimate: true
+    note: One MNW comment reports self-seeding; no source quantifies seed set.
+  self_seeding:
+    value: 2
+    estimate: true
+    sources:
+    - minnesota-wildflowers
+    note: One gardener comment on Minnesota Wildflowers reports lots of it, in a mixed planting.
+  ease_from_seed:
+    value: 2
+    estimate: true
+    sources:
+    - usda-plants
+    - mn-bwsr
+    note: USDA asks for 12 weeks of cold and says seedlings are slow, but that germination is dependable when done properly. BWSR asks for two to three months.
+references:
+  kew-wcvp: https://www.gbif.org/species/206736045
+  mn-dnr-checklist: https://files.dnr.state.mn.us/natural_resources/plants/2026-mn-vascular-plant-checklist.xlsx
+  mn-dnr-pollination-guide: https://files.dnr.state.mn.us/eco/mcbs/pollinators/pollination-guide.xlsx
+  minnesota-wildflowers: https://www.minnesotawildflowers.info/flower/narrow-leaved-purple-coneflower
+  usda-plants: https://plants.usda.gov/DocumentLibrary/plantguide/pdf/pg_ecan2.pdf
+  usfs-feis: https://research.fs.usda.gov/feis/species-reviews/echang
+  mn-bwsr: https://bwsr.state.mn.us/sites/default/files/2025-11/featured_plant_december_2025_narrow-leaved_purple_coneflower.pdf
+  ncsu-plant-toolbox: https://plants.ces.ncsu.edu/plants/echinacea-angustifolia/
+art_references:
+- url: https://www.inaturalist.org/observations/125374063
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/212608904/large.jpg
+  author: Derek S. Anderson
+  license: CC BY-NC
+  notes: 'Whole plant from the side: stems and heads against the sky'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/127184535
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/215894297/large.jpeg
+  author: Owen Kathriner
+  license: CC BY-NC
+  notes: 'Clump habit: several stems from one base'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/44942122
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/71247235/large.jpeg
+  author: Davis Harder
+  license: CC BY-NC
+  notes: 'Leaves close up: narrow, hairy, with parallel veins. May 16, Minnesota, in last year''s dead grass; no flowers'
+  stage:
+  - spring
+- url: https://www.inaturalist.org/observations/300146960
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/540776654/large.jpg
+  author: cbujold
+  license: CC BY-NC
+  notes: One flower on its stem, from the side
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/85839153
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/141301252/large.jpg
+  author: dexternienhaus
+  license: CC BY-NC
+  notes: Basal leaves with flowers
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/165412081
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/286327138/large.jpg
+  author: z_tarble
+  license: CC BY-NC
+  notes: Whole plant with one green flower bud, before the rays open. June 3, western North Dakota
+  stage:
+  - bud
+- url: https://www.inaturalist.org/observations/61109799
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/97757155/large.jpeg
+  author: Dale
+  license: CC BY-NC
+  notes: 'Seed head close up after the rays fall: a brown spiny dome on its stem. September 28, Bismarck, North Dakota'
+  stage:
+  - fruit
+- url: https://www.inaturalist.org/observations/289176985
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/520097539/large.jpg
+  author: Nate Martineau
+  license: CC BY-NC
+  notes: Last year's seed head, gray and weathered, still on its stem in June. Minnesota
+  stage:
+  - fruit
+  - spring
+- url: https://www.inaturalist.org/observations/59537911
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/95137463/large.jpeg
+  author: mrabenberg
+  license: CC BY-NC
+  notes: Dead stems and seed heads standing in tan prairie before green-up. March 29, Burleigh County, North Dakota
+  stage:
+  - winter
+- url: https://www.inaturalist.org/observations/306526066
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/552789727/large.jpg
+  author: nataliekennedybellmuseum
+  license: CC BY-NC
+  notes: 'Basal leaves only, no flowering stem in view. August 15, Crookston, Minnesota. Research grade. Low confidence that it is young: a mature plant can skip flowering for a year (BWSR), and the photo does not show the base. Use it for the leaf rosette form.'
+  stage:
+  - young
+- url: https://www.inaturalist.org/observations/86218474
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/141998207/large.jpg
+  author: Susan Fawcett
+  license: CC BY-NC
+  notes: 'Two heads on hairy, purple-brown stems: one with hanging rays, one with spread rays. Dark cone with orange spine tips. July 8, western North Dakota'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/256943226
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/460807303/large.jpg
+  author: Kris Knapp
+  license: CC BY-NC
+  notes: 'Head just opening: a flat orange disc, green bracts, and short pale greenish rays. June 19, western South Dakota'
+  stage:
+  - bud
+  - bloom
+- url: https://www.inaturalist.org/observations/403348149
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/740558358/large.jpg
+  author: darlabarnes
+  license: CC BY-NC
+  notes: Clump of basal leaves, some turned yellow, with dark spiny seed heads. September 25, South Dakota
+  stage:
+  - fruit
+  - fall
+- url: https://www.inaturalist.org/observations/96323460
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/160005635/large.jpeg
+  author: Kenneth Bader
+  license: CC BY-NC
+  notes: Basal leaves that turn yellow-orange and brown, and one seed head. September 23, western North Dakota
+  stage:
+  - fall
+- url: https://www.inaturalist.org/observations/401996202
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/737909724/large.jpg
+  author: Anne C Lewis
+  license: CC BY
+  notes: 'Seed head close up: long, straight, brown spines all around the ball. September 19, western South Dakota'
+  stage:
+  - fruit
+- url: https://www.inaturalist.org/observations/144360340
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/247750610/large.jpg
+  author: cwerner22
+  license: CC BY-NC
+  notes: Dark spiny ball on a wavy stem in snow. December 11, western North Dakota
+  stage:
+  - winter

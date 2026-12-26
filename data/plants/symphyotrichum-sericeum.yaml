@@ -1,0 +1,179 @@
+id: symphyotrichum-sericeum
+scientific_name: Symphyotrichum sericeum
+dnr_taxon: Symphyotrichum sericeum
+synonyms:
+- Aster sericeus
+family: Asteraceae
+common_names:
+- silky aster
+- western silver aster
+state_native:
+  MN:
+    value: true
+    sources:
+    - mn-dnr-checklist
+native_states:
+  value:
+  - AR
+  - GA
+  - IA
+  - IN
+  - KS
+  - MI
+  - MN
+  - MO
+  - ND
+  - NE
+  - OH
+  - OK
+  - SD
+  - TN
+  - TX
+  - WI
+  sources:
+  - kew-wcvp
+introduced_states:
+  value: []
+  sources:
+  - kew-wcvp
+type:
+  value: forb
+  sources:
+  - mn-dnr-checklist
+lifespan:
+  value:
+  - perennial
+  sources:
+  - mn-dnr-checklist
+height_in:
+  value:
+    min: 12
+    max: 24
+  sources:
+  - minnesota-wildflowers
+spread_in: null
+spacing_in: null
+bloom_months:
+  value:
+  - 8
+  - 9
+  - 10
+  sources:
+  - minnesota-wildflowers
+bloom_colors:
+  value:
+  - purple
+  sources:
+  - minnesota-wildflowers
+  note: Lavender to violet-purple. The pale yellow center turns reddish brown or purple with age.
+sun:
+  value:
+  - full
+  - part
+  sources:
+  - minnesota-wildflowers
+soil: null
+moisture:
+  value:
+  - dry
+  sources:
+  - minnesota-wildflowers
+  note: Minnesota Wildflowers says dry ground.
+wildlife:
+  pollinators: null
+  specialists:
+    value: []
+    sources:
+    - mn-dnr-pollination-guide
+    note: 'The guide also lists: Numerous bee species.'
+  notes: null
+season:
+  emergence_months:
+    value:
+    - 5
+    sources:
+    - minnesota-wildflowers
+    note: It starts to come up around May.
+  fruit_months: null
+  fall_color: null
+  winter_form: null
+  years_to_first_bloom: null
+simulation:
+  clonal:
+    value: true
+    sources:
+    - mn-dnr-pollination-guide
+  spread_methods:
+    value:
+    - seed_wind
+    - rhizome
+    sources:
+    - minnesota-wildflowers
+    note: Mostly by seed, and only occasionally by rhizomes.
+  aggressiveness: null
+  seed_production: null
+  self_seeding: null
+  ease_from_seed: null
+references:
+  kew-wcvp: https://www.gbif.org/species/206654873
+  mn-dnr-checklist: https://files.dnr.state.mn.us/natural_resources/plants/2026-mn-vascular-plant-checklist.xlsx
+  mn-dnr-pollination-guide: https://files.dnr.state.mn.us/eco/mcbs/pollinators/pollination-guide.xlsx
+  minnesota-wildflowers: https://www.minnesotawildflowers.info/flower/silky-aster
+art_references:
+- url: https://www.inaturalist.org/observations/78173606
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/127900091/large.jpeg
+  author: Erin Haase
+  license: CC BY-NC
+  notes: New shoots with upright, hairy, gray-green leaves on dark red stems, after a fire. May 9, Illinois, US
+  stage:
+  - spring
+- url: https://www.inaturalist.org/observations/121448051
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/205510871/large.jpg
+  author: Theo Witsell
+  license: CC BY-NC
+  notes: 'A leafy, bushy plant: many thin, upright stems with small oval leaves. June 8, Arkansas, US'
+  stage:
+  - summer
+- url: https://www.inaturalist.org/observations/3845553
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/4503087/large.jpeg
+  author: Erin Haase
+  license: CC BY-NC
+  notes: Upright, open stems with silver leaves that stand out against green grass. August 8, Taylor Township, IL
+  stage:
+  - summer
+- url: https://www.inaturalist.org/observations/94837865
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/157365780/large.jpg
+  author: Bob
+  license: CC BY
+  notes: Violet heads scattered over open, silver-green stems. September 14, Rogers, MN, US
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/320070052
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/578645802/large.jpg
+  author: Ladyrailfan
+  license: CC BY-NC
+  notes: 'Whole plant: thin tan stems with bare bases, silver leaves, and violet heads at the ends. The main reference. October 2, Woodstock, Illinois'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/61506803
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/98435250/large.jpg
+  author: Jeff Skrentny
+  license: CC BY-NC
+  notes: 'Violet heads close up: long, narrow rays that are not even, and an orange center. October 2, Illinois, US'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/410611024
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/755209236/large.jpg
+  author: Laura Baxley
+  license: CC BY-NC
+  notes: Silver and tan leaves on wiry, dark branches, with bristly tan seed heads. October 24, Hastings, MN, US
+  stage:
+  - fruit
+  - fall
+- url: https://www.inaturalist.org/observations/194779098
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/342475389/large.jpg
+  author: Nate Martineau
+  license: CC BY-NC
+  notes: 'A dead plant: thin dark stems with curled, silver-gray leaves. December 24, Crawford County, US-WI, US'
+  stage:
+  - winter

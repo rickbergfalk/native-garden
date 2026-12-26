@@ -1,0 +1,225 @@
+id: asclepias-fascicularis
+scientific_name: Asclepias fascicularis
+synonyms:
+- Asclepias mexicana
+family: Apocynaceae
+common_names:
+- narrowleaf milkweed
+- narrow-leaved milkweed
+- Mexican whorled milkweed
+native_states:
+  value:
+  - CA
+  - ID
+  - NV
+  - OR
+  - WA
+  sources:
+  - kew-wcvp
+introduced_states:
+  value: []
+  sources:
+  - kew-wcvp
+type:
+  value: forb
+  sources:
+  - usda-plants
+lifespan:
+  value:
+  - perennial
+  sources:
+  - usda-plants
+height_in:
+  value:
+    min: 24
+    max: 36
+  sources:
+  - uw-propagation-protocols
+  disagreements:
+  - value:
+      min: 48
+      max: 60
+    sources:
+    - usda-plants
+spread_in: null
+spacing_in: null
+bloom_months:
+  value:
+  - 6
+  - 7
+  - 8
+  sources:
+  - uw-propagation-protocols
+  note: In a three-year study in Davis, California, most umbels were open between the end of June and the end of July (Yang and others).
+bloom_colors:
+  value:
+  - white
+  - green
+  - purple
+  sources:
+  - usda-plants
+  note: Greenish white with a tint of purple.
+sun:
+  value:
+  - full
+  sources:
+  - usda-plants
+soil: null
+moisture:
+  value:
+  - dry
+  sources:
+  - usda-plants
+wildlife:
+  pollinators:
+    value:
+    - bees
+    - butterflies
+    sources:
+    - usda-plants
+    note: Native bees, bumble bees and honey bees. USDA says this of milkweeds in general.
+  specialists:
+    value:
+    - Danaus plexippus
+    - Danaus gilippus
+    sources:
+    - usda-plants
+    note: The caterpillars of the monarch and the queen eat the leaves.
+  notes:
+    value: An important food plant for monarch caterpillars in the West. In a study of 318 plants in Davis, California, monarchs laid eggs on it from spring to fall. Poisonous for people, cows and sheep, and the sap can irritate the skin.
+    sources:
+    - yang-monarch-windows-2022
+    - usda-plants
+season:
+  emergence_months:
+    value:
+    - 4
+    - 5
+    sources:
+    - yang-monarch-windows-2022
+    note: In Davis, California, the mean day was April 20 in 2016, and May 17 in the wet spring of 2017. Art reference 107576520 shows shoots on February 27.
+  fruit_months:
+    value:
+    - 7
+    - 8
+    - 9
+    sources:
+    - uw-propagation-protocols
+    note: From July to the middle of September.
+  fall_color: null
+  winter_form:
+    value: standing
+    sources:
+    - usda-plants
+    note: The dry stalks stand through the winter.
+  years_to_first_bloom:
+    value:
+      min: 2
+      max: 2
+    sources:
+    - usda-plants
+    note: Usually. Some plants from cuttings bloom in the first year.
+simulation:
+  clonal: null
+  spread_methods:
+    value:
+    - seed_wind
+    sources:
+    - usda-plants
+  aggressiveness:
+    value: 2
+    estimate: true
+    sources:
+    - uw-propagation-protocols
+    note: It grows in patches or clumps. No source calls it aggressive.
+  seed_production: null
+  self_seeding: null
+  ease_from_seed:
+    value: 4
+    estimate: true
+    sources:
+    - usda-plants
+    - uw-propagation-protocols
+    note: Sow it outside in fall. One University of Washington protocol uses 45 days of cold, and another method uses none.
+references:
+  kew-wcvp: https://www.gbif.org/species/206554340
+  usda-plants: https://plants.usda.gov/DocumentLibrary/plantguide/pdf/pg_asfa.pdf
+  uw-propagation-protocols: https://courses.washington.edu/esrm412/protocols/2021/ASFA.pdf
+  yang-monarch-windows-2022: https://doi.org/10.1002/ece3.9039
+art_references:
+- url: https://www.inaturalist.org/observations/80288651
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/131581115/large.jpg
+  author: Sarah Reid
+  license: CC BY-NC
+  notes: Tall stems with long, folded leaves and the first buds. May 25, 2021, Crane Creek, Sonoma County, CA
+  stage:
+  - summer
+  - bud
+- url: https://www.inaturalist.org/observations/365162806
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/666672017/large.jpg
+  author: Katie McCoy
+  license: CC BY
+  notes: A wide patch in full bloom. May 25, 2026, Benicia, CA
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/365162806
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/666672012/large.jpg
+  author: Katie McCoy
+  license: CC BY
+  notes: 'Umbels close by: white hoods above pink petals. May 25, 2026, Benicia, CA'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/129209408
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/219545156/large.jpeg
+  author: otes
+  license: CC BY-NC
+  notes: Pink buds and thin leaves in the evening. July 31, 2022, Jackson County, OR
+  stage:
+  - bud
+  - bloom
+- url: https://www.inaturalist.org/observations/15027086
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/22425876/large.jpeg
+  author: jimena_gu
+  license: CC BY-NC
+  notes: Pink-white umbels at the top of a stem. July 30, 2018, Sonoma County, CA
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/43348770
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/68792505/large.jpg
+  author: evimeyer
+  license: CC BY-NC
+  notes: A bushy, leafy garden plant before the bloom. April 25, 2020, Palos Verdes Estates, CA
+  stage:
+  - spring
+- url: https://www.inaturalist.org/observations/185092140
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/323199823/large.jpg
+  author: Aaron Echols
+  license: CC BY-NC
+  notes: Slim pods that stand straight up, with dry leaves. September 26, 2023, Chino, CA
+  stage:
+  - fruit
+  - fall
+- url: https://www.inaturalist.org/observations/250991727
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/449007388/large.jpg
+  author: wildcatdogs
+  license: CC BY-NC
+  notes: Yellow stems with open pods and the last silk. November 8, 2024, Walnut Creek, CA
+  stage:
+  - fruit
+  - fall
+- url: https://www.inaturalist.org/observations/107576520
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/180964842/large.jpg
+  author: seaslugin
+  license: CC BY-NC
+  notes: New shoots at the foot of the dry stalks. February 27, 2022, California
+  stage:
+  - spring
+  - young
+- url: https://www.inaturalist.org/observations/67819607
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/109673319/large.jpg
+  author: Becky Escalante
+  license: CC BY-NC
+  notes: Dry, pale stems with open pods at night. January 8, 2021, Poway, CA
+  stage:
+  - winter
+  - fruit

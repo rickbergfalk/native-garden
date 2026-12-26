@@ -1,0 +1,233 @@
+id: gentianella-quinquefolia
+scientific_name: Gentianella quinquefolia
+dnr_taxon: Gentianella quinquefolia subsp. occidentalis
+family: Gentianaceae
+common_names:
+- stiff gentian
+- agueweed
+state_native:
+  MN:
+    value: true
+    sources:
+    - mn-dnr-checklist
+native_states:
+  value:
+  - AR
+  - CT
+  - GA
+  - IA
+  - IL
+  - IN
+  - KS
+  - KY
+  - MA
+  - MD
+  - ME
+  - MI
+  - MN
+  - MO
+  - MS
+  - NC
+  - NH
+  - NJ
+  - NY
+  - OH
+  - PA
+  - SC
+  - TN
+  - VA
+  - VT
+  - WI
+  - WV
+  sources:
+  - kew-wcvp
+introduced_states:
+  value: []
+  sources:
+  - kew-wcvp
+type:
+  value: forb
+  sources:
+  - mn-dnr-checklist
+lifespan:
+  value:
+  - annual
+  - biennial
+  sources:
+  - ncsu-plant-toolbox
+  note: Usually only leaves in the first year and flowers in the second. The DNR pollination guide does not list it.
+  disagreements:
+  - value:
+    - annual
+    - perennial
+    sources:
+    - minnesota-wildflowers
+    note: Annual or short-lived perennial.
+height_in:
+  value:
+    min: 9
+    max: 30
+  sources:
+  - minnesota-wildflowers
+  disagreements:
+  - value:
+      min: 6
+      max: 24
+    sources:
+    - ncsu-plant-toolbox
+spread_in: null
+spacing_in: null
+bloom_months:
+  value:
+  - 8
+  - 9
+  - 10
+  sources:
+  - minnesota-wildflowers
+  - ncsu-plant-toolbox
+bloom_colors:
+  value:
+  - purple
+  - blue
+  sources:
+  - minnesota-wildflowers
+  note: Light blue to violet. Some plants are nearly white or yellowish.
+  disagreements:
+  - value:
+    - purple
+    - white
+    sources:
+    - ncsu-plant-toolbox
+sun:
+  value:
+  - full
+  - part
+  sources:
+  - minnesota-wildflowers
+  - ncsu-plant-toolbox
+soil:
+  value:
+  - clay
+  - sand
+  - rocky
+  sources:
+  - ncsu-plant-toolbox
+moisture:
+  value:
+  - medium
+  sources:
+  - ncsu-plant-toolbox
+  note: NC State says moist conditions.
+  disagreements:
+  - value:
+    - wet
+    sources:
+    - minnesota-wildflowers
+wildlife:
+  pollinators: null
+  specialists: null
+  notes: null
+season:
+  emergence_months: null
+  fruit_months: null
+  fall_color: null
+  winter_form: null
+  years_to_first_bloom:
+    value:
+      min: 2
+      max: 2
+    sources:
+    - ncsu-plant-toolbox
+    note: Usually the second year; sometimes the first.
+simulation:
+  clonal: null
+  spread_methods:
+    value:
+    - seed_wind
+    - seed_gravity
+    estimate: true
+    sources:
+    - ncsu-plant-toolbox
+    note: 'The sources name wind and water. Gravity is an estimate: tiny seeds without a tuft fall from the split capsules.'
+  aggressiveness: null
+  seed_production: null
+  self_seeding: null
+  ease_from_seed: null
+references:
+  kew-wcvp: https://www.gbif.org/species/207135171
+  mn-dnr-checklist: https://files.dnr.state.mn.us/natural_resources/plants/2026-mn-vascular-plant-checklist.xlsx
+  minnesota-wildflowers: https://www.minnesotawildflowers.info/flower/stiff-gentian
+  ncsu-plant-toolbox: https://plants.ces.ncsu.edu/plants/gentianella-quinquefolia/
+art_references:
+- url: https://www.inaturalist.org/observations/291306990
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/524115011/large.jpg
+  author: kjsytsma
+  license: CC BY-NC
+  notes: 'Young stem: crossed pairs of broad, pointed leaves, with a purple tint. June 20, Black Earth, Wisconsin'
+  stage:
+  - summer
+- url: https://www.inaturalist.org/observations/308924010
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/557399904/large.jpg
+  author: williamwanders
+  license: CC BY-NC
+  notes: 'Small plant in bud: yellow-green, with buds in each leaf axil. August 24, Brownsville, Minnesota'
+  stage:
+  - bud
+- url: https://www.inaturalist.org/observations/395665034
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/725501812/large.jpg
+  author: Corey Brooke
+  license: CC BY-NC
+  notes: 'Whole plant from the side: a narrow cone of many small lilac clusters. August 29, Winona County, Minnesota'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/32975674
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/51753831/large.jpg
+  author: Tony Ernst
+  license: CC BY-NC
+  notes: Large, branched plant covered in upright, closed, lilac-blue tubes on red stems. September 18, Dakota County, Minnesota
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/62131184
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/99507312/large.jpg
+  author: Mason Gosney
+  license: CC BY-NC
+  notes: 'Very full plant: wide, dense clusters of blue-violet tubes. October 5, Dane County, Wisconsin'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/409080667
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/752088847/large.jpg
+  author: flwrs4evr
+  license: CC BY-NC
+  notes: Leaves in bronze and purple around the last dark flowers. October 5, Hastings, Minnesota
+  stage:
+  - bloom
+  - fall
+- url: https://www.inaturalist.org/observations/321406315
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/581267261/large.jpg
+  author: Kate Wynne
+  license: CC BY-NC
+  notes: One plant in bloom in front of a stand that is already black and dry. October 16, Minnesota
+  stage:
+  - bloom
+  - fall
+- url: https://www.inaturalist.org/observations/416139139
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/766356064/large.jpg
+  author: Josh Yank
+  license: CC BY-NC
+  notes: Whole dead plant, almost black, still upright. November 21, Denmark Township, Minnesota
+  stage:
+  - winter
+- url: https://www.inaturalist.org/observations/332377100
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/603183086/large.jpg
+  author: Jeff Nesta
+  license: CC BY-NC
+  notes: 'Large dead plant: dark brown, dense and upright. December 27, Lake Mills, Wisconsin'
+  stage:
+  - winter
+- url: https://www.inaturalist.org/observations/105125751
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/176313647/large.jpeg
+  author: Connor Johanson
+  license: CC BY-NC
+  notes: Dry flowers and split capsules, now pale brown, with snow behind. January 17, Money Creek Township, Minnesota
+  stage:
+  - winter

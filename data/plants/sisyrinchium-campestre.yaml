@@ -1,0 +1,217 @@
+id: sisyrinchium-campestre
+scientific_name: Sisyrinchium campestre
+dnr_taxon: Sisyrinchium campestre
+family: Iridaceae
+common_names:
+- field blue-eyed grass
+- prairie blue-eyed grass
+state_native:
+  MN:
+    value: true
+    sources:
+    - mn-dnr-checklist
+native_states:
+  value:
+  - AR
+  - IA
+  - IL
+  - IN
+  - KS
+  - LA
+  - MI
+  - MN
+  - MO
+  - ND
+  - NE
+  - OH
+  - OK
+  - SD
+  - TX
+  - WI
+  sources:
+  - kew-wcvp
+introduced_states:
+  value: []
+  sources:
+  - kew-wcvp
+type:
+  value: forb
+  sources:
+  - mn-dnr-checklist
+lifespan:
+  value:
+  - perennial
+  sources:
+  - mn-dnr-checklist
+height_in:
+  value:
+    min: 4
+    max: 16
+  sources:
+  - minnesota-wildflowers
+  disagreements:
+  - value:
+      min: 8
+      max: 8
+    sources:
+    - mn-bwsr
+    note: usually about 8 in
+spread_in: null
+spacing_in: null
+bloom_months:
+  value:
+  - 5
+  - 6
+  - 7
+  sources:
+  - minnesota-wildflowers
+  note: BWSR says that the flowers open in mid-May. They close in the afternoon and on dull days.
+bloom_colors:
+  value:
+  - blue
+  - white
+  sources:
+  - minnesota-wildflowers
+  - mn-bwsr
+  note: Pale blue to white, with a yellow center.
+sun:
+  value:
+  - full
+  sources:
+  - minnesota-wildflowers
+  note: Full sun is best. It tolerates light shade.
+soil: null
+moisture:
+  value:
+  - dry
+  - medium
+  sources:
+  - mn-bwsr
+wildlife:
+  pollinators: null
+  specialists:
+    value: []
+    sources:
+    - mn-dnr-pollination-guide
+  notes:
+    value: Wild turkeys and greater prairie chickens eat a few of the seed capsules and leaves. It is one of the first prairie flowers of spring. It is in the iris family, not a grass.
+    sources:
+    - mn-bwsr
+season:
+  emergence_months: null
+  fruit_months: null
+  fall_color: null
+  winter_form:
+    value: collapsed
+    sources:
+    - uw-extension-hort
+    note: UW Extension says that the leaves of the blue-eyed grasses die back in winter in cold climates.
+  years_to_first_bloom: null
+simulation:
+  clonal:
+    value: true
+    sources:
+    - uw-extension-hort
+    note: The clump slowly widens with offsets on short rhizomes. UW Extension says it of the whole genus.
+    disagreements:
+    - value: false
+      sources:
+      - mn-dnr-pollination-guide
+  spread_methods: null
+  aggressiveness:
+    value: 2
+    estimate: true
+    sources:
+    - mn-bwsr
+    note: BWSR says that it spreads easily where stronger plants do not crowd it out.
+  seed_production: null
+  self_seeding:
+    value: 4
+    estimate: true
+    sources:
+    - mn-bwsr
+    note: BWSR says that it reseeds easily.
+  ease_from_seed:
+    value: 2
+    estimate: true
+    sources:
+    - mn-bwsr
+    note: It says that the seed may be difficult or slow. BWSR says that it grows readily from seed after a cold period.
+references:
+  kew-wcvp: https://www.gbif.org/species/207181173
+  mn-dnr-checklist: https://files.dnr.state.mn.us/natural_resources/plants/2026-mn-vascular-plant-checklist.xlsx
+  mn-dnr-pollination-guide: https://files.dnr.state.mn.us/eco/mcbs/pollinators/pollination-guide.xlsx
+  minnesota-wildflowers: https://www.minnesotawildflowers.info/flower/prairie-blue-eyed-grass
+  mn-bwsr: https://bwsr.state.mn.us/sites/default/files/2020-07/Featured%20Plant%20%20August%202020%20Prairie%20Blue%20Eyed%20Grass_0.pdf
+  uw-extension-hort: https://hort.extension.wisc.edu/articles/blue-eyed-grass-sisyrinchium/
+art_references:
+- url: https://www.inaturalist.org/observations/44523917
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/70590550/large.jpg
+  author: gossetr
+  license: CC BY-NC
+  notes: A whole small tuft from above, with pale flower groups around its edge. May 1, Wichita, Kansas
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/281019193
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/504778127/large.jpg
+  author: randombotanist
+  license: CC BY-NC
+  notes: 'An old, large clump: stiff, narrow, pale green leaves that fan out from one point. May 14, Thornton, Illinois'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/281111398
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/504947631/large.jpg
+  author: beewilliams
+  license: CC BY-NC
+  notes: 'A dense clump from the side: many flat stems, each with a small flower group at its tip. May 14, Winnebago County, Illinois'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/162776850
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/281481432/large.jpeg
+  author: John Hiebert
+  license: CC BY-NC
+  notes: Two sky-blue flowers close up, with a yellow center. May 20, Washington County, Minnesota
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/3285790
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/3798402/large.JPG
+  author: aarongunnar
+  license: CC BY
+  notes: 'Flowers close up: six pale blue parts with darker lines and thin points, and purple bracts. May 21, Genesee, Wisconsin'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/118935101
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/201003548/large.jpg
+  author: saorr
+  license: CC BY-NC
+  notes: A tuft with many scattered pale blue flowers. May 27, West Okoboji, Iowa
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/286178015
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/514451381/large.jpg
+  author: Nate Martineau
+  license: CC BY-NC
+  notes: Groups of two or three flowers at the tips of the stems. June 1, Greenbush, Wisconsin
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/144635930
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/248280651/large.jpeg
+  author: Paul Marcum
+  license: CC BY-NC
+  notes: Round, purple-green capsules on thin stalks, beside the long bract. June 5, Loves Park, Illinois
+  stage:
+  - fruit
+- url: https://www.inaturalist.org/observations/26758576
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/41568430/large.jpg
+  author: Craig Ontl
+  license: CC BY-NC
+  notes: A whole narrow, upright tuft after bloom. June 8, Adams County, Wisconsin
+  stage:
+  - fruit
+- url: https://www.inaturalist.org/observations/223995125
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/396944237/large.jpeg
+  author: Deadwood
+  license: CC BY-NC
+  notes: Dry, open, tan capsules. June 19, Moorhead, Iowa
+  stage:
+  - fruit

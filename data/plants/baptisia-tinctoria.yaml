@@ -1,0 +1,299 @@
+id: baptisia-tinctoria
+scientific_name: Baptisia tinctoria
+dnr_taxon: Baptisia tinctoria
+family: Fabaceae
+common_names:
+- yellow wild indigo
+- small yellow wild indigo
+- horsefly weed
+- rattleweed
+state_native:
+  MN:
+    value: false
+    sources:
+    - mn-dnr-checklist
+    note: 'Not in the Minnesota checklist. The nearest native range is in Wisconsin, where it is rare: the Wisconsin DNR lists it as a Special Concern plant of oak barrens, with the state rank S1.'
+    disagreements:
+    - value: true
+      sources:
+      - mn-dnr-pollination-guide
+      - usda-plants
+      note: The DNR's older pollination guide lists it as native.
+native_states:
+  value:
+  - CT
+  - DE
+  - GA
+  - IL
+  - IN
+  - KY
+  - MA
+  - MD
+  - ME
+  - MI
+  - NC
+  - NH
+  - NJ
+  - NY
+  - OH
+  - PA
+  - RI
+  - SC
+  - TN
+  - VA
+  - VT
+  - WI
+  - WV
+  sources:
+  - kew-wcvp
+introduced_states:
+  value: []
+  sources:
+  - kew-wcvp
+type:
+  value: forb
+  sources:
+  - usda-plants
+  note: A herbaceous plant with the shape of a small shrub.
+lifespan:
+  value:
+  - perennial
+  sources:
+  - mn-dnr-pollination-guide
+  - usda-plants
+  note: Long-lived.
+height_in:
+  value:
+    min: 24
+    max: 36
+  sources:
+  - usda-plants
+  - ncsu-plant-toolbox
+  disagreements:
+  - value:
+      min: 39
+      max: 39
+    sources:
+    - wisconsin-dnr
+    note: Up to 1 m.
+spread_in:
+  value:
+    min: 24
+    max: 36
+  sources:
+  - ncsu-plant-toolbox
+spacing_in: null
+bloom_months:
+  value:
+  - 6
+  - 7
+  sources:
+  - wisconsin-dnr
+  note: Late June to late July in Wisconsin, the nearest place with a date.
+  disagreements:
+  - value:
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    sources:
+    - usda-plants
+    note: From May in the south to September in the north.
+bloom_colors:
+  value:
+  - yellow
+  sources:
+  - wisconsin-dnr
+sun:
+  value:
+  - full
+  - part
+  sources:
+  - ncsu-plant-toolbox
+soil:
+  value:
+  - sand
+  sources:
+  - wisconsin-dnr
+  - ncsu-plant-toolbox
+  note: Dry, poor, well-drained soil.
+  disagreements:
+  - value:
+    - sand
+    - loam
+    - rocky
+    sources:
+    - usda-plants
+moisture:
+  value:
+  - dry
+  - medium
+  sources:
+  - ncsu-plant-toolbox
+  disagreements:
+  - value:
+    - dry
+    sources:
+    - wisconsin-dnr
+season:
+  emergence_months:
+    value:
+    - 4
+    sources:
+    - usda-plants
+    note: The fact sheet comes from Maryland, which is warmer. A photo from Connecticut shows leafless shoots of about 10 in on May 8, so May is more likely in Minnesota.
+  fruit_months:
+    value:
+    - 8
+    - 9
+    - 10
+    - 11
+    sources:
+    - wisconsin-dnr
+    - ncsu-plant-toolbox
+    note: Fruit through August in Wisconsin. NC State says July to November, black when ripe.
+  fall_color: null
+  winter_form:
+    value: collapsed
+    sources:
+    - usda-plants
+    note: In autumn the dead plant turns silver-gray, breaks off at the ground, and the wind rolls it away.
+  years_to_first_bloom: null
+wildlife:
+  pollinators:
+    value:
+    - bees
+    - butterflies
+    sources:
+    - usda-plants
+    note: The USDA fact sheet says that bees are the best adapted to pollinate it.
+  specialists:
+    value:
+    - Megachile dakotensis
+    - Erynnis persius
+    sources:
+    - mn-dnr-pollination-guide
+  notes:
+    value: A legume that adds nitrogen to soil. Larval host of the wild indigo duskywing, the frosted elfin and the Io moth. Weevils eat many of its seeds. Its alkaloids make it bitter and poisonous, so deer and rabbits leave it alone.
+    sources:
+    - usda-plants
+simulation:
+  clonal:
+    value: true
+    sources:
+    - mn-dnr-pollination-guide
+    - usda-plants
+    note: It makes a clump that grows slowly.
+  spread_methods:
+    value:
+    - seed_gravity
+    - seed_wind
+    - rhizome
+    sources:
+    - usda-plants
+    note: The dead plant can break off and roll in the wind with its pods, like a tumbleweed.
+  aggressiveness:
+    value: 1
+    estimate: true
+    sources:
+    - usda-plants
+    note: The USDA fact sheet says that it is unlikely to become weedy, and seldom displaces other plants.
+  seed_production:
+    value: low
+    estimate: true
+    sources:
+    - usda-plants
+    note: Estimated from the loss of seed to weevils, and the very low germination of wild seed.
+  self_seeding:
+    value: 2
+    estimate: true
+    sources:
+    - usda-plants
+    note: An inference. USDA says it reproduces by seed or rhizomes, is unlikely to become weedy, and that wild seed germinates very poorly because of weevils.
+  ease_from_seed:
+    value: 2
+    estimate: true
+    sources:
+    - usda-plants
+    note: USDA asks for scarification and a full day of soaking, and says seedlings develop slowly.
+references:
+  kew-wcvp: https://www.gbif.org/species/207064035
+  mn-dnr-checklist: https://files.dnr.state.mn.us/natural_resources/plants/2026-mn-vascular-plant-checklist.xlsx
+  mn-dnr-pollination-guide: https://files.dnr.state.mn.us/eco/mcbs/pollinators/pollination-guide.xlsx
+  wisconsin-dnr: https://apps.dnr.wi.gov/biodiversity/home/detail/plants/8769
+  usda-plants: https://plants.usda.gov/DocumentLibrary/factsheet/pdf/fs_bati.pdf
+  ncsu-plant-toolbox: https://plants.ces.ncsu.edu/plants/baptisia-tinctoria/
+art_references:
+- url: https://www.inaturalist.org/observations/359514940
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/655948840/large.jpg
+  author: Charlotte Brennan
+  license: CC BY-NC
+  notes: 'Shoots before the leaves: thin, straight, dark purple-gray stalks with small tufts of folded leaves at the tips. May 8, Thompson, Connecticut (not near Minnesota)'
+  stage:
+  - spring
+- url: https://www.inaturalist.org/observations/119460561
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/201935563/large.jpeg
+  author: Luis Agosto
+  license: CC BY-NC
+  notes: 'One young plant: a pale, branched stem with fresh yellow-green leaves of three leaflets. May 24, Foxborough, Massachusetts (not near Minnesota)'
+  stage:
+  - spring
+- url: https://www.inaturalist.org/observations/220698034
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/390765618/large.jpeg
+  author: tracysfeldman
+  license: CC BY-NC
+  notes: 'Whole plant from the side: a low, dome-shaped bush covered with small yellow flowers. June 4, Wake Forest, North Carolina (not near Minnesota)'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/379052994
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/693327742/large.jpg
+  author: sstoneill
+  license: CC BY-NC
+  notes: 'Whole plant: a mound of small, round, blue-green leaflets with yellow clusters at the ends of the branches. July 5, Dover, Massachusetts (not near Minnesota)'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/85249074
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/140231239/large.jpg
+  author: John W Gruber
+  license: CC BY-NC
+  notes: 'Surface of a plant in bloom: small clusters of a few bright yellow flowers, scattered over dark gray-green leaves and pale yellow-green twigs. July 1, Delaware County, Pennsylvania (not near Minnesota)'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/5128879
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/6310638/large.jpg
+  author: Mark Nofsinger
+  license: CC BY-NC
+  notes: 'Flowers close up: pea flowers in loose clusters, with the first gray round pods. July 10, Dane County, Wisconsin'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/177254487
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/308619699/large.jpg
+  author: IrisMV
+  license: CC BY-NC
+  notes: Dense gray-green mound with young, pale pods. August 7, Edgartown, Massachusetts (not near Minnesota)
+  stage:
+  - summer
+  - fruit
+- url: https://www.inaturalist.org/observations/94483341
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/156735868/large.jpg
+  author: Patrick Sweeney
+  license: CC BY-NC
+  notes: 'Ripe pods close up: small, oval, blue-black, each with a long thin tip, on yellow-green twigs. September 11, Branford, Connecticut (not near Minnesota)'
+  stage:
+  - fruit
+- url: https://www.inaturalist.org/observations/323350542
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/585067214/large.jpg
+  author: marinalikethesea
+  license: CC BY-NC
+  notes: 'Whole top in fall: black pods above yellow-green twigs and thin leaves. October 15, Massachusetts (not near Minnesota)'
+  stage:
+  - fruit
+  - fall
+- url: https://www.inaturalist.org/observations/325226961
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/588801758/large.jpg
+  author: Rachel Mulroy
+  license: CC BY-NC
+  notes: 'Dead plant, standing: a black, leafless, branched frame with many black pods. November 6, Fairhaven, Massachusetts (not near Minnesota)'
+  stage:
+  - winter

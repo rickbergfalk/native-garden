@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Garden</title>
+<meta name="theme-color" content="#2f5d3a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Garden">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon-180.png">
+<!--
+  A house with planted beds, lit by the real sun for a place, date and time.
+  Needs the local server: experiments/serve.sh, then open http://127.0.0.1:8765/app/
+  URL options (all optional; the panel changes most of them too):
+    yard=NAME       yard file in yards/, with beds that fill at random (with no yard, garden or saved, the first example in site.json opens)
+    garden=NAME     garden file in gardens/
+    state=MN        the state of the garden (two letters)
+    saved=ID        garden saved in this browser; edit=1 opens it in the editor
+    date=YYYY-MM-DD the day (default: the day with the most flowers; in a render 2026-06-21)
+    time=H          the clock hour, decimal (default: 15 = 3 p.m.)
+    cam=NAME        garden (default) | sidewalk | orbit | street | top | plan | iso
+    az=DIR          for cam=iso: the compass side the camera looks from (N, NE, E, SE, S, SW, W, NW)
+    sunmap=1        show the hours of direct sun on the ground for the whole day
+    neighbors=1     add the guessed neighbor houses
+    age=N           the plants' year: 1 is the year they grow from seed (default: planting.age_years in the yard file)
+    sizes=MODE      exaggerated (default: some parts larger than life, so they show at yard distance) | realistic (life size)
+    lives=MODE      return (default: every plant comes back each year) | dieoff (annuals and short-lived plants die at the end of their life)
+                    | reseed (they die off, and seedlings and root shoots fill some of the empty spots)
+    render=1        draw one frame for a screenshot (fixed size w × h, default 1400 × 900), no panel
+-->
+<link rel="stylesheet" href="guide.css">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #e9eef0; font: 13px system-ui, sans-serif; color: #222; }
+  canvas { display: block; }
+  #label { position: fixed; left: 10px; top: 8px; font-weight: 600; font-size: 14px; background: #fffd; padding: 3px 9px; border-radius: 4px; }
+  #panel { position: fixed; right: 10px; top: 10px; width: 300px; background: #fffe; padding: 10px 12px; border-radius: 6px; box-shadow: 0 1px 4px #0003; }
+  #panel h3 { margin: 10px 0 4px; font-size: 13px; }
+  #panel label { display: block; margin: 4px 0; }
+  #panel input[type=range] { width: 100%; }
+  #panel select { max-width: 100%; }
+  #panel .views button { margin: 2px 1px; padding: 2px 6px; }
+  #panel table { border-collapse: collapse; width: 100%; font-size: 12px; }
+  #panel td, #panel th { padding: 2px 3px; text-align: left; border-bottom: 1px solid #ddd; }
+  #panel { max-height: calc(100vh - 60px); overflow-y: auto; box-sizing: border-box; }
+  #left { position: fixed; left: 10px; top: 42px; width: 270px; max-height: calc(100vh - 60px); display: flex; flex-direction: column; gap: 8px; }
+  #legend { display: none; background: #fffd; padding: 6px 9px; border-radius: 4px; font-size: 12px; }
+  #editor { display: none; background: #fffe; padding: 8px 12px 12px; border-radius: 6px; box-shadow: 0 1px 4px #0003; overflow-y: auto; }
+  #editor h3 { margin: 6px 0; font-size: 13px; }
+  #editor .tools { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0; }
+  #editor .palette { margin: 6px 0; }
+  #editor .size { display: flex; gap: 10px; margin: 4px 0; }
+  #editor .size input { width: 70px; margin-left: 6px; }
+  #editor .palette button, #editor .palette label { display: block; width: 100%; text-align: left; margin: 2px 0; }
+  #editor button { padding: 4px 7px; margin: 2px 2px 2px 0; }
+  #editor button.main { font-weight: 600; }
+  #editor .mix { margin: 5px 0; line-height: 1.7; }
+  #editor .mix > span { display: inline-block; margin-right: 9px; }
+  #editor button.active { background: #2f5d3a; color: #fff; }
+  #editor button.active .muted { color: #dfe; }
+  .dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+  #garden .row { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0; }
+  #garden select, #garden input { width: 100%; box-sizing: border-box; }
+  #garden .state { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
+  #garden .main { font-weight: 600; }
+  #garden .fresh { display: block; width: 100%; margin: 4px 0 8px; font-weight: 600; }
+  #garden .error { color: #a33; }
+  #garden .note { margin: 4px 0; }
+  #garden .note:empty { display: none; }
+  #shared { position: fixed; left: 50%; top: 52px; transform: translateX(-50%); z-index: 2; display: flex; align-items: center; gap: 8px; width: max-content; max-width: calc(100vw - 24px); box-sizing: border-box; background: #fffffff2; padding: 8px 8px 8px 14px; border-radius: 12px; box-shadow: 0 2px 10px #0004; font-size: 14px; }
+  #shared button { flex: none; min-height: 40px; border: 0; border-radius: 8px; padding: 8px 12px; background: #2f5d3a; color: #fff; font: 600 14px system-ui, sans-serif; cursor: pointer; }
+  #shared #notNow { background: none; color: #5f695f; padding: 8px; }
+  body.render #shared, body.editing #shared { display: none; }
+  #strip { position: fixed; left: 10px; bottom: 10px; background: #fffe; padding: 6px 9px 8px; border-radius: 6px; box-shadow: 0 1px 4px #0003; font-size: 11px; max-height: 38vh; overflow-y: auto; }
+  #strip .grid { display: grid; clear: both; min-width: max-content; --names: 128px; grid-template-columns: var(--names) repeat(36, 9px); position: relative; }
+  #strip .month { grid-column: span 3; text-align: center; color: #666; }
+  #strip .cell { height: 13px; cursor: pointer; border-top: 1px solid #0000000d; position: relative; }
+  #strip .cell.first { border-left: 1px solid #00000012; box-sizing: border-box; }
+  #strip .cell i { position: absolute; left: 0; right: 0; bottom: 0; }
+  #strip .name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #strip .fold { float: right; margin-left: 8px; }
+  #strip.folded .grid, #strip.folded .key { display: none; }
+  #strip .now { position: absolute; top: 0; bottom: 0; width: 2px; background: #222; pointer-events: none; }
+  body.render #strip { display: none; }
+  #legend span { display: inline-block; width: 12px; height: 12px; vertical-align: middle; margin: 0 4px 0 8px; }
+  .muted { color: #666; font-size: 11px; }
+  #perf { position: fixed; right: 10px; bottom: 10px; background: #fffd; padding: 3px 8px; border-radius: 4px; font: 11px ui-monospace, monospace; }
+  body.render #perf { display: none; }
+  body.render #panel { display: none; }
+  #editor .bar { display: flex; align-items: center; gap: 4px; }
+  #editor .bar { flex-wrap: wrap; }
+  #editor .bar h3 { flex: 1 0 100%; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #dock, #closeMenu, .ondock { display: none; }
+  [hidden] { display: none !important; }
+
+  /* The name of the plant that the user clicked. */
+  #grid { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); font: 600 13px system-ui, sans-serif; color: #26302a; background: #fffd; border: 0; border-radius: 6px; padding: 6px 11px; cursor: pointer; }
+  #grid[hidden] { display: none; }
+  #name { position: fixed; left: 50%; bottom: 60px; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; max-width: calc(100vw - 40px); box-sizing: border-box; background: #fffffff2; padding: 8px 8px 8px 14px; border-radius: 12px; box-shadow: 0 2px 10px #0004; font-size: 14px; }
+  #name small { display: block; color: #5f695f; font-size: 12px; font-style: italic; }
+  #name button { flex: none; border: 0; border-radius: 8px; padding: 10px 12px; background: #2f5d3a; color: #fff; font: 600 14px system-ui, sans-serif; cursor: pointer; }
+
+  #loading { position: fixed; inset: 0; z-index: 9; display: grid; place-items: center; background: #e6ede4; text-align: center; color: #2f5d3a; }
+  #loading b { display: block; font-size: 22px; animation: breathe 1.8s ease-in-out infinite alternate; }
+  #loading span, #loading small { display: block; margin: 8px 24px 0; font-size: 14px; color: #5f695f; }
+  @keyframes breathe { from { opacity: 0.45; } }
+  body.render #loading, body.render #dock { display: none; }
+
+  #gardens { width: min(680px, calc(100vw - 24px)); max-height: min(860px, calc(100dvh - 24px)); box-sizing: border-box; border: 0; border-radius: 18px; padding: 0 18px 18px; color: #26302a; background: #fbfaf5; box-shadow: 0 10px 50px #0006; font: 15px/1.4 system-ui, sans-serif; overscroll-behavior: contain; }
+  #gardens::backdrop { background: #1c262073; }
+  #gardens .top { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; margin: 0 -18px; padding: 14px 18px 10px; background: #fbfaf5; }
+  #gardens h2 { margin: 20px 0 10px; font-size: 19px; color: #2f5d3a; }
+  #gardens .top h2 { margin: 0; font-size: 22px; }
+  #gardens .muted { font-size: 13px; color: #5f695f; }
+  #gardens .note { margin: 0 0 10px; padding: 8px 12px; border-radius: 10px; background: #e3ecd9; }
+  #gardens .note:empty { display: none; }
+  #gardens button, #gardens input { min-height: 40px; box-sizing: border-box; padding: 5px 12px; font: 15px system-ui, sans-serif; color: inherit; background: #fff; border: 1px solid #c8cbbd; border-radius: 10px; }
+  #gardens button { cursor: pointer; }
+  #gardens button.main { background: #2f5d3a; border-color: #2f5d3a; color: #fff; font-weight: 600; }
+  #gardens .do { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  #gardens .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 12px; }
+  #gardens .card { min-width: 0; overflow: hidden; background: #fff; border: 1px solid #d9dccd; border-radius: 14px; }
+  #gardens .card.here { border-color: #2f5d3a; box-shadow: 0 0 0 1px #2f5d3a; }
+  #gardens .go { display: flex; gap: 12px; align-items: center; width: 100%; padding: 10px; border: 0; background: none; text-align: left; }
+  #gardens .go canvas { flex: none; width: 104px; height: 78px; border-radius: 8px; }
+  #gardens .go > span { min-width: 0; }
+  #gardens .go > span > * { display: block; font-size: 13px; color: #5f695f; overflow-wrap: anywhere; }
+  #gardens .go b { font-size: 16px; color: #26302a; }
+  #gardens .go .now { color: #2f5d3a; font-weight: 600; }
+  #gardens .note input { width: 100%; }
+  #gardens .acts { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 10px 10px; }
+  #gardens .acts button { flex: 1; padding: 5px 4px; font-size: 14px; }
+  #gardens .acts input { flex: 3; min-width: 0; font-size: 16px; }
+  #gardens details { margin-top: 14px; }
+  #gardens summary { padding: 8px 0; cursor: pointer; }
+  #gardens .gone { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 0; }
+  #welcome { width: min(400px, calc(100vw - 32px)); box-sizing: border-box; border: 0; border-radius: 18px; padding: 22px 20px 12px; color: #26302a; background: #fbfaf5; box-shadow: 0 10px 50px #0006; }
+  #welcome::backdrop { background: #1c262059; }
+  #welcome h1 { margin: 0 0 6px; font-size: 25px; letter-spacing: -0.01em; color: #2f5d3a; }
+  #welcome p { margin: 0 0 16px; font-size: 16px; line-height: 1.4; }
+  #welcome label { display: block; margin: 0 0 14px; font-size: 15px; font-weight: 600; }
+  #welcome select { display: block; width: 100%; box-sizing: border-box; margin: 6px 0 4px; padding: 10px; font: 16px system-ui, sans-serif; color: inherit; background: #fff; border: 1px solid #c8cbbd; border-radius: 12px; }
+  #welcome label span { font-size: 13px; font-weight: 400; color: #5f695f; }
+  #welcome button { display: block; width: 100%; margin: 8px 0; padding: 12px 14px; text-align: left; font: 16px system-ui, sans-serif; color: inherit; background: #fff; border: 1px solid #c8cbbd; border-radius: 12px; cursor: pointer; }
+  #welcome button span { display: block; font-size: 13px; color: #5f695f; }
+  #welcome button.go { background: #2f5d3a; border-color: #2f5d3a; color: #fff; }
+  #welcome button.go span { color: #dcebdc; }
+  #welcome button.plain { border: 0; background: none; text-align: center; color: #2f5d3a; }
+  #welcome button.plain b { font-weight: 500; }
+
+  /* A phone: the garden first, a bar at the bottom, and everything else in sheets over it. The same condition is in phone.js. */
+  @media (max-width: 900px), (max-height: 500px) and (pointer: coarse) {
+    html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+    button, select, input { touch-action: manipulation; }
+    /* Text smaller than 16px in a field makes an iPhone zoom in. */
+    select, input { font-size: 16px !important; }
+    #label { left: calc(12px + env(safe-area-inset-left)); top: calc(10px + env(safe-area-inset-top)); max-width: 70vw; padding: 5px 11px; border-radius: 9px; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;  }
+    body.editing #label { pointer-events: none; }
+    #perf, .indock { display: none !important; }
+    .ondock { display: inline; }
+
+    #dock { display: block; position: fixed; left: 0; right: 0; bottom: 0; box-sizing: border-box; padding: 10px calc(14px + env(safe-area-inset-right)) calc(4px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left)); background: #fbfaf5f5; border-radius: 18px 18px 0 0; box-shadow: 0 -2px 14px #0003; user-select: none; -webkit-user-select: none; }
+    body.editing #dock { display: none; }
+    #dock > * { max-width: 620px; margin-inline: auto; }
+    #dock button { border: 0; background: none; color: #26302a; font: 500 12px system-ui, sans-serif; cursor: pointer; }
+    #dock .when { display: flex; align-items: center; gap: 12px; }
+    #dock .when > b { flex: 1; font-size: 20px; letter-spacing: -0.01em; }
+    #dock .play { width: 46px; height: 46px; border-radius: 50%; background: #2f5d3a; display: grid; place-items: center; }
+    #dock .play::before { content: ''; border-left: 15px solid #fff; border-block: 9px solid transparent; margin-left: 4px; }
+    #dock .play.on::before { width: 5px; height: 16px; border: solid #fff; border-width: 0 5px; margin: 0; }
+    #dock .year { display: flex; align-items: center; background: #ebece0; border-radius: 11px; font-size: 14px; font-weight: 600; }
+    #dock .year button { width: 40px; height: 44px; font-size: 22px; line-height: 1; }
+    #dock .year button:disabled { opacity: 0.3; }
+    #dock .track { position: relative; margin-top: 8px; padding: 0 13px; }
+    #dock canvas { display: block; width: 100%; height: 26px; background: linear-gradient(#0000 calc(100% - 2px), #b9c4a5 0); }
+    #dock .letters { display: flex; margin-top: 2px; font-size: 11px; color: #5f695f; }
+    #dock .letters span { flex: 1; text-align: center; }
+    /* The slider lies over the ribbon: its handle is a line with a knob, and a press anywhere on the ribbon moves it. */
+    #dock .track input { -webkit-appearance: none; appearance: none; position: absolute; left: 0; right: 0; top: -4px; width: 100%; height: 48px; margin: 0; background: none; touch-action: none; }
+    #dock .track input::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 48px; background: radial-gradient(circle at 13px 39px, #2f5d3a 8px, #fff 8.5px 10px, #0000 10.5px), linear-gradient(90deg, #0000 12px, #2f5d3a 12px 14px, #0000 14px); }
+    #dock .track input::-moz-range-thumb { width: 26px; height: 48px; border: 0; border-radius: 0; background: radial-gradient(circle at 13px 39px, #2f5d3a 8px, #fff 8.5px 10px, #0000 10.5px), linear-gradient(90deg, #0000 12px, #2f5d3a 12px 14px, #0000 14px); }
+    #dock .tabs { display: flex; margin-top: 6px; }
+    #dock .tabs button { flex: 1; min-height: 50px; padding: 4px 0; }
+    #dock .icon { display: block; height: 25px; }
+    #dock svg { width: 23px; height: 23px; fill: none; stroke: #2f5d3a; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+    #look { position: fixed; left: 12px; bottom: calc(var(--dock, 190px) + 10px); background: #fbfaf5; border-radius: 14px; box-shadow: 0 2px 14px #0004; overflow: hidden; z-index: 2; }
+    #look button { display: block; width: 100%; padding: 14px 18px; border: 0; border-bottom: 1px solid #e6e6da; background: none; text-align: left; font: 16px system-ui, sans-serif; color: #26302a; }
+    #grid { left: calc(12px + env(safe-area-inset-left)); top: calc(48px + env(safe-area-inset-top)); bottom: auto; transform: none; min-height: 36px; border-radius: 9px; }
+    #name { bottom: calc(var(--dock, 190px) + 10px); width: max-content; }
+    body.editing #name { display: none; }
+
+    #panel { display: none; inset: auto 0 0; width: auto; max-height: 82dvh; z-index: 3; padding: 14px calc(18px + env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) calc(18px + env(safe-area-inset-left)); border-radius: 18px 18px 0 0; background: #fbfaf5; box-shadow: 0 -4px 30px #0005; font-size: 16px; overscroll-behavior: contain; }
+    body.menu #panel { display: block; }
+    #closeMenu { display: block; float: right; position: sticky; top: 0; z-index: 1; }
+    #panel h3 { margin: 18px 0 8px; font-size: 17px; }
+    #garden h3 { margin-top: 8px; min-height: 38px; }
+    #panel label { margin: 10px 0; }
+    #panel button, #editor button { min-height: 42px; padding: 6px 13px; border: 1px solid #c8cbbd; border-radius: 10px; background: #fff; color: #26302a; font: 15px system-ui, sans-serif; }
+    #panel .views button { min-width: 46px; margin: 3px 2px; }
+    #panel select, #panel input:not([type]), #editor input, #panel input[type=text] { min-height: 44px; margin: 4px 0; padding: 4px 8px; border: 1px solid #c8cbbd; border-radius: 10px; background: #fff; color: #26302a; }
+    #panel select { width: 100%; }
+    #panel input[type=checkbox] { width: 22px; height: 22px; vertical-align: -5px; accent-color: #2f5d3a; }
+    #panel input[type=range] { height: 40px; accent-color: #2f5d3a; }
+    #garden .row { gap: 7px; margin: 8px 0; }
+    .muted { font-size: 13px; }
+
+    #left { inset: auto 0 0; width: auto; max-height: none; }
+    #legend { margin: 0 12px; }
+    body:not(.editing) #left { bottom: calc(var(--dock, 190px) + 10px); pointer-events: none; }
+    #editor { box-sizing: border-box; scroll-padding-top: 120px; height: 42dvh; padding: 0 14px calc(14px + env(safe-area-inset-bottom)); border-radius: 18px 18px 0 0; background: #fbfaf5; box-shadow: 0 -2px 14px #0003; overscroll-behavior: contain; font-size: 15px; }
+    #editor .top { position: sticky; top: 0; z-index: 1; background: #fbfaf5; margin: 0 -14px; padding: 10px 14px 4px; }
+    #editor .bar { flex-wrap: nowrap; }
+    #editor .bar h3 { flex: 1; }
+    #editor h3 { font-size: 16px; }
+    #editor button.active { background: #2f5d3a; border-color: #2f5d3a; color: #fff; }
+    #garden button.main { background: #e3ecd9; border-color: #9db58d; }
+    #editor button.main { background: #e3ecd9; border-color: #9db58d; }
+    #editor > button { margin: 3px 5px 3px 0; }
+    #editor > input { display: block; width: 100%; box-sizing: border-box; }
+    #editor .modes { flex-wrap: nowrap; gap: 0; margin-top: 8px; }
+    #editor .modes button { flex: 1; margin: 0; padding: 5px 4px; border-radius: 0; font-size: 13px; line-height: 1.15; }
+    #editor .modes button:first-child { border-radius: 10px 0 0 10px; }
+    #editor .modes button:last-child { border-radius: 0 10px 10px 0; }
+    #editor .modes button + button { border-left: 0; }
+    #editor .shapes { flex-wrap: nowrap; overflow-x: auto; margin: 6px -14px; padding: 0 14px; }
+    #editor .shapes button { flex: none; margin: 0; }
+    #editor .size input { width: 84px; font-size: 16px; }
+    #editor .palette { display: flex; overflow-x: auto; gap: 6px; margin: 8px -14px; padding: 0 14px; }
+    #editor .palette button { width: auto; flex: none; margin: 0; }
+
+    #strip { left: 8px; right: 8px; bottom: calc(var(--dock, 190px) + 8px); max-height: 50dvh; overflow: auto; border-radius: 12px; font-size: 12px; z-index: 2; }
+    #strip.folded, body.editing #strip { display: none; }
+    #strip .grid { min-width: 0; --names: 118px; grid-template-columns: var(--names) repeat(36, minmax(0, 1fr)); }
+    #strip .cell { height: 17px; }
+    #strip .fold { min-height: 38px; padding: 0 14px; margin-bottom: 6px; border: 1px solid #c8cbbd; border-radius: 10px; background: #fff; color: #26302a; font-size: 14px; }
+  }
+  /* A phone on its side: the bar is low and wide, and the editor stands at the right. */
+  @media (max-height: 500px) and (orientation: landscape) and (pointer: coarse) {
+    #dock { display: flex; align-items: center; gap: 14px; padding-top: 4px; }
+    #dock > * { margin: 0; max-width: none; }
+    #dock .when { gap: 8px; }
+    #dock .when > b { font-size: 16px; min-width: 104px; }
+    #dock .year button { width: 28px; }
+    #dock .track { flex: 1; }
+    #dock .tabs button { padding: 4px 7px; }
+    body.editing #left { inset: 0 0 0 auto; width: 320px; }
+    #editor { height: 100dvh; border-radius: 0; }
+  }
+</style>
+<script>
+  // For phones with a system from before 2024 (Safari before 17.4).
+  Map.groupBy ??= (items, key) => { const m = new Map(); let i = 0; for (const x of items) { const k = key(x, i++); if (m.has(k)) m.get(k).push(x); else m.set(k, [x]); } return m; };
+</script>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.min.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/",
+  "js-yaml": "https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.mjs"
+} }
+</script>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.min.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.core.min.js">
+</head>
+<body>
+<div id="label"></div>
+<button id="grid" type="button" title="Show or hide the grid" hidden></button>
+<div id="left"><div id="legend"></div><div id="editor"></div></div>
+<div id="strip"></div>
+<div id="perf"></div>
+<div id="name" hidden></div>
+<div id="look" hidden></div>
+<div id="shared" hidden><span id="sharedText">A shared garden. Save a copy to keep it and change it.</span><button id="keep">Save a copy</button><button id="notNow" aria-label="Close">✕</button></div>
+<div id="dock"></div>
+<div id="loading"><div><b>The garden grows…</b><span>It loads the plants. This can take a few seconds.</span></div></div>
+<div id="panel">
+  <button id="closeMenu">Close</button>
+  <button id="guide" class="indock">Plant guide</button>
+  <div id="garden"></div>
+  <label class="indock">Year <select id="age"><option value="1">Year 1 (planted from seed)</option><option value="2">Year 2</option><option value="3">Year 3</option><option value="4">Year 4</option><option value="5">Year 5</option><option value="6">Year 6</option><option value="7">Year 7</option><option value="8">Year 8</option></select></label>
+  <label class="indock">Week of <b id="dateText"></b> <span class="muted">(moves the sun and the plants' stage)</span>
+    <input id="week" type="range" min="0" max="52" step="1"></label>
+  <button id="season" class="indock">Play the season</button>
+  <span class="ondock">Speed of the season</span> <select id="speed" title="How fast the days go by">
+    <option value="3">3 days a second</option><option value="7" selected>1 week a second</option><option value="14">2 weeks a second</option><option value="30">1 month a second</option>
+  </select>
+  <span class="muted indock">(the clock stays at the time below; after December, the next year starts)</span>
+  <label>Time <b id="clock"></b> <span id="sunText" class="muted"></span>
+    <input id="time" type="range" min="4" max="22" step="0.25"></label>
+  <button id="play">Play the day</button>
+  <h3>How plants look and live</h3>
+  <label>Sizes <select id="sizes"></select></label>
+  <label>Annuals and short-lived plants <select id="lives"></select></label>
+  <p class="muted" id="lost"></p>
+
+  <h3>Camera</h3>
+  <div class="views" id="views"></div>
+  <h3>Sun</h3>
+  <label><input id="sunmap" type="checkbox"> Hours of direct sun on the ground</label>
+  <label><input id="neighbors" type="checkbox"> Neighbor houses (guessed size and distance)</label>
+  <div id="beds"></div>
+  <p class="muted" id="notes"></p>
+</div>
+<script>
+// If the garden cannot start, say so in place of "loading".
+if (new URLSearchParams(location.search).get('render') !== '1') {
+  const show = (e) => { const box = document.getElementById('loading'); if (box) box.innerHTML = '<div><b>The garden did not open.</b><span>Load the page again. If it still does not open, update the phone or the browser.</span><small></small></div>'; const s = box?.querySelector('small'); if (s) s.textContent = e?.message || String(e || ''); };
+  addEventListener('error', (e) => { if (e.target === window || e.target.tagName === 'SCRIPT') show(e.error || e.message); }, true);
+  addEventListener('unhandledrejection', (e) => show(e.reason));
+}
+// A render has no panel, so an error (for example a mistake in a garden file) shows in the picture and in the title.
+if (new URLSearchParams(location.search).get('render') === '1') {
+  const show = (e) => {
+    document.title = `FAILED: ${e?.message || e}`;
+    document.body.append(Object.assign(document.createElement('pre'), { textContent: document.title, style: 'position:fixed;inset:20px;z-index:99;font-size:18px;white-space:pre-wrap;color:#a00' }));
+  };
+  addEventListener('error', (e) => show(e.error || e.message));
+  addEventListener('unhandledrejection', (e) => show(e.reason));
+}
+</script>
+<script type="module" src="main.js"></script>
+</body>
+</html>

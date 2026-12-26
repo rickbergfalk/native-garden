@@ -1,0 +1,290 @@
+- id: mn-dnr-checklist
+  name: MNTaxa, the State of Minnesota Vascular Plant Checklist (Minnesota DNR)
+  url: https://files.dnr.state.mn.us/natural_resources/plants/2026-mn-vascular-plant-checklist.xlsx
+  terms_url: https://files.dnr.state.mn.us/natural_resources/plants/mntaxa_metadata.pdf
+  license: none stated
+  terms_summary: 'The metadata says lists downloaded from the site are copyright 2026 State of Minnesota, DNR. It gives no license. It asks users to cite the original work for aggregated data.
+
+    '
+  terms_checked: 2026-12-23
+  used_for:
+  - native status
+  - scientific names
+  - family
+  - common names
+  - type
+- id: kew-wcvp
+  name: World Checklist of Vascular Plants (Royal Botanic Gardens, Kew)
+  url: https://doi.org/10.48580/d4nz
+  terms_url: https://www.gbif.org/dataset/f382f0ce-323a-4091-bb9f-add557f3a9a2
+  license: CC BY 4.0
+  terms_summary: 'Free to use and to share with credit. GBIF serves the data and gives the license and the citation: Govaerts R (2026). The World Checklist of Vascular Plants (WCVP). Royal Botanic Gardens, Kew. Checklist dataset https://doi.org/10.48580/d4nz accessed via GBIF.org on 2026-12-25.
+
+    '
+  terms_checked: 2026-12-25
+  used_for:
+  - native and introduced states
+- id: mn-dnr-pollination-guide
+  name: Pollination Guide for Minnesota Native Plant Species and Native Plant Communities (Minnesota DNR)
+  url: https://files.dnr.state.mn.us/eco/mcbs/pollinators/pollination-guide.xlsx
+  terms_url: null
+  license: not checked
+  terms_summary: 'Not checked. The MNTaxa metadata names this guide as the source of its lifespan, clonality, and pollinator fields.
+
+    '
+  terms_checked: null
+  used_for:
+  - lifespan
+  - clonality
+  - specialist pollinators and host species
+- id: minnesota-wildflowers
+  name: Minnesota Wildflowers
+  url: https://minnesotawildflowers.info/
+  terms_url: https://minnesotawildflowers.info/page/terms-of-use
+  license: CC BY-NC-ND 3.0 US (photos by the two main photographers only)
+  terms_summary: 'Photos by other photographers need permission. App use and bulk use of photos need permission. Do not copy text word for word. The terms say that facts cannot be copyrighted.
+
+    '
+  terms_checked: null
+  used_for:
+  - plant facts
+- id: usda-plants
+  name: USDA PLANTS Database
+  url: https://plants.usda.gov/
+  terms_url: https://plants.usda.gov/assets/docs/PLANTS_Help_Document_2022.pdf
+  license: not copyrighted (images need photographer credit)
+  terms_summary: Data is free for any use. Cite the USDA NRCS National Plant Data Team.
+  terms_checked: null
+  used_for:
+  - plant facts
+- id: usfs-feis
+  name: USDA Forest Service Fire Effects Information System (FEIS)
+  url: https://www.fs.usda.gov/database/feis/
+  terms_url: null
+  license: not checked
+  terms_summary: Not checked.
+  terms_checked: null
+  used_for:
+  - plant facts
+  - reproduction and spread
+- id: mn-bwsr
+  name: Featured Plant series, Minnesota Board of Water and Soil Resources (BWSR)
+  url: https://bwsr.state.mn.us/featured-plant
+  terms_url: null
+  license: none stated
+  terms_summary: 'No terms of use page was found on the BWSR site. The Featured Plant PDFs carry no copyright or license notice. They are publications of a Minnesota state agency.
+
+    '
+  terms_checked: 2026-12-23
+  used_for:
+  - plant facts
+  - season facts
+- id: season-watch
+  name: Season Watch (University of Minnesota and Northern Community Radio)
+  url: https://seasonwatch.umn.edu/
+  terms_url: https://seasonwatch.umn.edu/about-season-watch
+  license: per item (photos are Creative Commons from iNaturalist observers); site footer says all rights reserved
+  terms_summary: 'The "Guidelines for reusing content" ask you to cite the original creators, and to cite and link to Season Watch when you reuse content. The footer says copyright Regents of the University of Minnesota, all rights reserved. The historical flowering data comes from the Minnesota Phenology Network observers.
+
+    '
+  terms_checked: 2026-12-23
+  used_for:
+  - season facts
+- id: uw-extension-hort
+  name: Wisconsin Horticulture, Division of Extension, University of Wisconsin-Madison
+  url: https://hort.extension.wisc.edu/
+  terms_url: null
+  license: none stated
+  terms_summary: 'No terms of use page was found. The site footer says copyright 2026 The Board of Regents of the University of Wisconsin System. We take only facts, in our own words.
+
+    '
+  terms_checked: 2026-12-23
+  used_for:
+  - season facts
+- id: umn-native-grasses
+  name: Gardening with Native Grasses in Cold Climates (Narem and Meyer, University of Minnesota Libraries Publishing, 2020)
+  url: https://open.lib.umn.edu/nativegrasses/
+  terms_url: https://open.lib.umn.edu/nativegrasses/front-matter/copyright/
+  license: CC BY-NC 4.0
+  terms_summary: 'You may share and adapt the book if you give credit, link to the license, and note your changes. Commercial use is not allowed.
+
+    '
+  terms_checked: 2026-12-24
+  used_for:
+  - plant facts
+  - season facts
+- id: umn-extension
+  name: University of Minnesota Extension
+  url: https://extension.umn.edu/
+  terms_url: null
+  license: all rights reserved
+  terms_summary: 'No terms of use page was found. The page footer says copyright 2026 Regents of the University of Minnesota, all rights reserved. We take only facts, in our own words.
+
+    '
+  terms_checked: 2026-12-24
+  used_for:
+  - plant facts
+  - season facts
+- id: tallgrass-prairie-center
+  name: Native Seed Production Manual, Tallgrass Prairie Center, University of Northern Iowa
+  url: https://tallgrassprairiecenter.org/native-seed-production-manual
+  terms_url: null
+  license: all rights reserved
+  terms_summary: 'No terms of use page was found. The page footer says copyright 2026 University of Northern Iowa, all rights reserved. We take only facts, in our own words.
+
+    '
+  terms_checked: 2026-12-24
+  used_for:
+  - season facts
+- id: cornell-weed-science
+  name: Weed profiles, Cornell CALS Weed Science
+  url: https://cals.cornell.edu/weed-science/weed-profiles
+  terms_url: https://cals.cornell.edu/copyright-notice
+  license: copyrighted
+  terms_summary: 'Redistribution or commercial use of the site content is prohibited without written permission. We take only facts, in our own words.
+
+    '
+  terms_checked: 2026-12-24
+  used_for:
+  - plant facts
+  - season facts
+- id: ncsu-plant-toolbox
+  name: North Carolina Extension Gardener Plant Toolbox (NC State Extension)
+  url: https://plants.ces.ncsu.edu/
+  terms_url: null
+  license: none stated (each image has its own Creative Commons license)
+  terms_summary: 'No terms of use, copyright line or robots file was found on the site; its About page only says the images are Creative Commons licensed. We take only facts, in our own words, and no images. The timing describes North Carolina, not Minnesota.
+
+    '
+  terms_checked: 2026-12-24
+  used_for:
+  - plant facts
+  - season facts
+  - wildlife associations
+- id: illinois-extension
+  name: The Garden Scoop, University of Illinois Extension
+  url: https://extension.illinois.edu/blogs/garden-scoop
+  terms_url: null
+  license: none stated
+  terms_summary: 'No terms of use page or copyright line was found on the page. We take only facts, in our own words.
+
+    '
+  terms_checked: 2026-12-24
+  used_for:
+  - season facts
+  - plant facts
+- id: iastate-extension
+  name: Yard and Garden, Iowa State University Extension and Outreach
+  url: https://yardandgarden.extension.iastate.edu/
+  terms_url: https://www.iastate.edu/disclaimers-and-terms
+  license: copyrighted
+  terms_summary: 'The page footer has a copyright line of Iowa State University of Science and Technology. The linked terms page covers text messages and web tracking, and gives no rule about the content. We take only facts, in our own words.
+
+    '
+  terms_checked: 2026-12-24
+  used_for:
+  - plant facts
+  - season facts
+- id: wisconsin-dnr
+  name: Wisconsin's rare plants, Natural Heritage Inventory (Wisconsin DNR)
+  url: https://apps.dnr.wi.gov/biodiversity/Home/index/plants
+  terms_url: https://dnr.wisconsin.gov/legal/acceptableuse
+  license: copyrighted
+  terms_summary: 'The material is for the noncommercial use of the general public, and fair use applies. The department keeps the rights to copyrighted material. Use beyond fair use needs permission.
+
+    '
+  terms_checked: 2026-12-24
+  used_for:
+  - native range
+  - season facts
+- id: sdsu-extension
+  name: South Dakota State University Extension
+  url: https://extension.sdstate.edu/
+  terms_url: null
+  license: all rights reserved
+  terms_summary: 'No terms of use page was found. The page footer says copyright 2026 South Dakota Board of Regents, all rights reserved. We take only facts, in our own words.
+
+    '
+  terms_checked: 2026-12-24
+  used_for:
+  - season facts
+- id: uw-propagation-protocols
+  name: Native Plant Production Protocols, ESRM 412 course, University of Washington
+  url: https://courses.washington.edu/esrm412/protocols/
+  terms_url: null
+  license: none stated
+  terms_summary: 'No terms of use or copyright line was found in the protocol. Students write the protocols and cite published papers. We take only facts, in our own words.
+
+    '
+  terms_checked: 2026-12-24
+  used_for:
+  - season facts
+- id: eiu-prairie-plants
+  name: Seeds, seedlings and fruits of tallgrass prairie plants (Eastern Illinois University)
+  url: https://castle.eiu.edu/prairie/
+  terms_url: null
+  license: none stated
+  terms_summary: 'No terms of use or copyright line was found on the pages read. We take only facts, in our own words, and no images. The timing describes Illinois.
+
+    '
+  terms_checked: 2026-12-24
+  used_for:
+  - season facts
+- id: kaye-milkweed-2018
+  name: Seed dormancy and germination vary within and among species of milkweeds (Kaye, Sandlin and Bahm, AoB Plants 10, 2018)
+  url: https://doi.org/10.1093/aobpla/ply018
+  terms_url: http://creativecommons.org/licenses/by/4.0/
+  license: CC BY 4.0
+  terms_summary: 'An open access article. Free to use and to share with credit. We read it at PubMed Central.
+
+    '
+  terms_checked: 2026-12-25
+  used_for:
+  - plant facts
+- id: conservation-garden-park
+  name: Conservation Garden Park, plant pages (Jordan Valley Water Conservancy District, West Jordan, Utah)
+  url: https://conservationgardenpark.jvwcd.gov/plants
+  terms_url: https://jvwcd.gov/terms
+  license: all rights reserved
+  terms_summary: 'The page of the district called "Terms & Privacy" covers only personal data. It gives no rule about the content or about AI. The footer says copyright 2026, all rights reserved. No robots file was found on the garden''s site. We take only facts, in our own words, and no images. The timing describes the Salt Lake City area.
+
+    '
+  terms_checked: 2026-12-25
+  used_for:
+  - plant facts
+  - season facts
+- id: usu-extension
+  name: Utah State University Extension (range plants, and the ecological restoration tool)
+  url: https://extension.usu.edu/
+  terms_url: https://www.usu.edu/copyright/index.cfm
+  license: all rights reserved
+  terms_summary: 'Copyright Utah State University. Redistribution, reproduction and commercial use of the content need written permission. The terms do not mention AI, and the robots file allows these pages. We take only facts, in our own words, and no images.
+
+    '
+  terms_checked: 2026-12-25
+  used_for:
+  - plant facts
+  - season facts
+- id: yang-monarch-windows-2022
+  name: Different factors limit early- and late-season windows of opportunity for monarch development (Yang and others, Ecology and Evolution 12, 2022)
+  url: https://doi.org/10.1002/ece3.9039
+  terms_url: http://creativecommons.org/licenses/by/4.0/
+  license: CC BY 4.0
+  terms_summary: 'An open access article. Free to use and to share with credit. We read it through the Europe PMC service. A study of 318 plants of Asclepias fascicularis in Davis, California, from 2015 to 2017.
+
+    '
+  terms_checked: 2026-12-25
+  used_for:
+  - plant facts
+  - season facts
+- id: bcdc-shoreline-plants
+  name: Shoreline Plants, a landscape guide (San Francisco Bay Conservation and Development Commission, 2007)
+  url: https://www.bcdc.ca.gov/wp-content/uploads/sites/354/2023/09/Landscape-Guide-for-the-San-Francisco-Bay-Shoreline-Plants-PDF.pdf
+  terms_url: https://www.bcdc.ca.gov/conditions-of-use/
+  license: public domain, unless the page says otherwise (photos can be copyrighted)
+  terms_summary: 'A publication of a California state agency. The conditions of use say that information on the site is in general in the public domain, and may be copied as the law permits. The robots file permits the guide. We take only facts, in our own words, and no images.
+
+    '
+  terms_checked: 2026-12-25
+  used_for:
+  - plant facts

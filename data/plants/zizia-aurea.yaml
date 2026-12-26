@@ -1,0 +1,205 @@
+id: zizia-aurea
+scientific_name: Zizia aurea
+dnr_taxon: Zizia aurea
+family: Apiaceae
+common_names:
+- golden alexanders
+- golden zizia
+state_native:
+  MN:
+    value: true
+    sources:
+    - mn-dnr-checklist
+native_states:
+  value:
+  - AL
+  - AR
+  - CT
+  - DC
+  - DE
+  - FL
+  - GA
+  - IA
+  - IL
+  - IN
+  - KS
+  - KY
+  - LA
+  - MA
+  - MD
+  - ME
+  - MI
+  - MN
+  - MO
+  - MS
+  - NC
+  - ND
+  - NE
+  - NH
+  - NJ
+  - NY
+  - OH
+  - OK
+  - PA
+  - RI
+  - SC
+  - SD
+  - TN
+  - TX
+  - VA
+  - VT
+  - WI
+  - WV
+  sources:
+  - kew-wcvp
+introduced_states:
+  value: []
+  sources:
+  - kew-wcvp
+type:
+  value: forb
+  sources:
+  - mn-dnr-checklist
+lifespan:
+  value:
+  - perennial
+  sources:
+  - mn-dnr-checklist
+height_in:
+  value:
+    min: 12
+    max: 36
+  sources:
+  - minnesota-wildflowers
+spread_in:
+  value:
+    min: 12
+    max: 24
+  sources:
+  - ncsu-plant-toolbox
+spacing_in: null
+bloom_months:
+  value:
+  - 5
+  - 6
+  - 7
+  sources:
+  - minnesota-wildflowers
+bloom_colors:
+  value:
+  - yellow
+  sources:
+  - minnesota-wildflowers
+sun:
+  value:
+  - full
+  - part
+  sources:
+  - minnesota-wildflowers
+soil: null
+moisture:
+  value:
+  - medium
+  sources:
+  - minnesota-wildflowers
+  note: Moist fields and woods in the wild.
+wildlife:
+  pollinators: null
+  specialists:
+    value:
+    - Andrena vernalis
+    - Andrena ziziae
+    - Hylaeus sparsus
+    - Papaipema rigida
+    - Papilio polyxenes
+    sources:
+    - mn-dnr-pollination-guide
+  notes: null
+simulation:
+  clonal:
+    value: false
+    sources:
+    - mn-dnr-pollination-guide
+  spread_methods: null
+  aggressiveness: null
+  seed_production: null
+  self_seeding: null
+  ease_from_seed: null
+references:
+  kew-wcvp: https://www.gbif.org/species/206548157
+  mn-dnr-checklist: https://files.dnr.state.mn.us/natural_resources/plants/2026-mn-vascular-plant-checklist.xlsx
+  mn-dnr-pollination-guide: https://files.dnr.state.mn.us/eco/mcbs/pollinators/pollination-guide.xlsx
+  minnesota-wildflowers: https://www.minnesotawildflowers.info/flower/golden-alexanders
+  ncsu-plant-toolbox: https://plants.ces.ncsu.edu/plants/zizia-aurea/
+art_references:
+- url: https://www.inaturalist.org/observations/74009240
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/120905644/large.jpeg
+  author: Angus Mossman
+  license: CC BY-NC
+  notes: Red shoots on red stalks, folded leaves. March 31, Sauk County, Wisconsin (not Minnesota)
+  stage:
+  - spring
+- url: https://www.inaturalist.org/observations/74885335
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/122445714/large.jpg
+  author: Kevin
+  license: CC BY-NC
+  notes: A round, leafy, bright green mound from above, with the first yellow buds and red stalks. April 22, New Berlin, Wisconsin (not Minnesota)
+  stage:
+  - spring
+- url: https://www.inaturalist.org/observations/80811751
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/132483536/large.jpg
+  author: ganderson58
+  license: CC BY-NC
+  notes: Umbels in green-yellow bud above light green toothed leaves. May 29, West St. Paul, Minnesota
+  stage:
+  - bud
+- url: https://www.inaturalist.org/observations/367224086
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/670598832/large.jpg
+  author: Liren Varghese
+  license: CC BY
+  notes: Whole bushy plant in bloom from above, with umbels all around it. May 31, Minneapolis, Minnesota
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/221240038
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/391790796/large.jpg
+  author: Micah Pierce
+  license: CC BY-NC
+  notes: 'Whole plant in bloom: many stems, umbels at several heights over the leaves. June 7, Duluth, Minnesota'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/167996738
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/291088878/large.jpg
+  author: Kevin
+  license: CC BY-NC
+  notes: 'One umbel from the side: thin rays, separate clusters, a flat top. June 17, Bayside, Wisconsin (not Minnesota)'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/299366685
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/539323172/large.jpg
+  author: LeAnn Plinske
+  license: CC BY-NC
+  notes: Green oval seeds in the open umbel. July 19, Brainerd, Minnesota
+  stage:
+  - fruit
+- url: https://www.inaturalist.org/observations/55281767
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/88017214/large.jpg
+  author: ehammer
+  license: CC BY-NC
+  notes: Whole stems, leaves and seeds in dull red. August 2, Rogers, Minnesota
+  stage:
+  - fruit
+  - fall
+- url: https://www.inaturalist.org/observations/183585388
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/320308395/large.jpeg
+  author: Priscilla Titus
+  license: CC BY-NC
+  notes: 'Fall clump: yellow leaves low down, red upper leaves and stems, dark red seeds. September 16, Marshfield Township, Minnesota'
+  stage:
+  - fall
+- url: https://www.inaturalist.org/observations/258870168
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/464559015/large.jpeg
+  author: sls42
+  license: CC BY-NC
+  notes: 'Dry umbel in winter: bare rays with a few dark seeds. March 15, William O''Brien State Park, Minnesota'
+  stage:
+  - winter

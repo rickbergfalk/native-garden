@@ -1,0 +1,240 @@
+id: rudbeckia-triloba
+scientific_name: Rudbeckia triloba
+dnr_taxon: Rudbeckia triloba var. triloba
+family: Asteraceae
+common_names:
+- three-leaved coneflower
+- browneyed Susan
+- brown-eyed Susan
+state_native:
+  MN:
+    value: true
+    sources:
+    - mn-dnr-checklist
+    note: Listed as threatened in Minnesota (DNR pollination guide, Minnesota Wildflowers).
+native_states:
+  value:
+  - AL
+  - AR
+  - CO
+  - CT
+  - DE
+  - FL
+  - GA
+  - IA
+  - IL
+  - IN
+  - KS
+  - KY
+  - LA
+  - MA
+  - MD
+  - MI
+  - MN
+  - MO
+  - MS
+  - NC
+  - NE
+  - NJ
+  - NY
+  - OH
+  - OK
+  - PA
+  - TN
+  - TX
+  - UT
+  - VA
+  - VT
+  - WI
+  - WV
+  sources:
+  - kew-wcvp
+introduced_states:
+  value: []
+  sources:
+  - kew-wcvp
+type:
+  value: forb
+  sources:
+  - mn-dnr-checklist
+lifespan:
+  value:
+  - perennial
+  sources:
+  - mn-dnr-checklist
+  note: Short-lived.
+  disagreements:
+  - value:
+    - biennial
+    - perennial
+    sources:
+    - ncsu-plant-toolbox
+  - value:
+    - annual
+    - perennial
+    sources:
+    - minnesota-wildflowers
+height_in:
+  value:
+    min: 12
+    max: 60
+  sources:
+  - minnesota-wildflowers
+  note: Minnesota Wildflowers says 1 to 5 ft.
+  disagreements:
+  - value:
+      min: 36
+      max: 60
+    sources:
+    - ncsu-plant-toolbox
+spread_in:
+  value:
+    min: 12
+    max: 18
+  sources:
+  - ncsu-plant-toolbox
+  note: Photos show single plants that look wider than this. NC State gives a planting space of 3 to 6 ft.
+spacing_in: null
+bloom_months:
+  value:
+  - 7
+  - 8
+  - 9
+  - 10
+  sources:
+  - minnesota-wildflowers
+  - ncsu-plant-toolbox
+bloom_colors:
+  value:
+  - yellow
+  sources:
+  - minnesota-wildflowers
+  note: The center is dark purple-brown to black.
+sun:
+  value:
+  - full
+  - part
+  sources:
+  - minnesota-wildflowers
+soil: null
+moisture:
+  value:
+  - medium
+  sources:
+  - minnesota-wildflowers
+  note: Medium to moist soil. NC State adds that it can be dry now and then.
+season:
+  emergence_months: null
+  fruit_months:
+    value:
+    - 8
+    - 9
+    - 10
+    - 11
+    sources:
+    - ncsu-plant-toolbox
+    note: In North Carolina.
+  fall_color: null
+  winter_form:
+    value: standing
+    sources:
+    - iastate-extension
+    note: Iowa State lists the genus Rudbeckia among perennials with winter interest. NC State says the low leaf rosette also lasts through winter. That is in North Carolina.
+  years_to_first_bloom:
+    value:
+      min: 2
+      max: 2
+    sources:
+    - minnesota-wildflowers
+    note: 'Minnesota Wildflowers: from a grower''s comment on the page.'
+wildlife:
+  pollinators: null
+  specialists: null
+  notes:
+    value: Songbirds, such as goldfinches, eat the seeds. The leaves feed the caterpillars of the silvery checkerspot and the wavy-lined emerald.
+    sources:
+    - ncsu-plant-toolbox
+simulation:
+  clonal:
+    value: true
+    sources:
+    - mn-dnr-pollination-guide
+  spread_methods: null
+  aggressiveness: null
+  seed_production: null
+  self_seeding: null
+  ease_from_seed: null
+references:
+  kew-wcvp: https://www.gbif.org/species/206723697
+  mn-dnr-checklist: https://files.dnr.state.mn.us/natural_resources/plants/2026-mn-vascular-plant-checklist.xlsx
+  mn-dnr-pollination-guide: https://files.dnr.state.mn.us/eco/mcbs/pollinators/pollination-guide.xlsx
+  minnesota-wildflowers: https://www.minnesotawildflowers.info/flower/brown-eyed-susan
+  ncsu-plant-toolbox: https://plants.ces.ncsu.edu/plants/rudbeckia-triloba/
+  iastate-extension: https://yardandgarden.extension.iastate.edu/how-to/perennials-winter-interest
+art_references:
+- url: https://www.inaturalist.org/observations/212436671
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/375414533/large.jpg
+  author: Chris Krook-Magnuson
+  license: CC BY-NC
+  notes: 'Low spring rosettes: oval, stalked, gray-green leaves, some with side lobes. April 30, Roseville, Minnesota'
+  stage:
+  - spring
+- url: https://www.inaturalist.org/observations/288191126
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/518243201/large.jpg
+  author: joycemiller
+  license: CC BY-NC
+  notes: 'Leafy clump before the buds: dark, hairy stems and light green leaves, many of the low ones cut into three lobes. June 9, Coralville, Iowa'
+  stage:
+  - spring
+  - summer
+- url: https://www.inaturalist.org/observations/130280062
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/221529872/large.jpeg
+  author: rayrob
+  license: CC BY-NC
+  notes: 'Upright plant from the side: a dark red, much-branched stem with small flat flowers at many heights. August 8, Madison, Wisconsin'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/392738784
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/719778868/large.jpg
+  author: Derek Arnold
+  license: CC BY-NC
+  notes: 'Whole clump in full bloom: small flowers cover it from the top almost to the ground. August 19, Iowa'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/393531345
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/721325883/large.jpg
+  author: tacocatzz
+  license: CC BY-NC
+  notes: 'Flower close up: 8 short, broad, golden rays with notched tips around a small near-black button. August 22, East Troy, Wisconsin'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/180616905
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/314654099/large.jpg
+  author: beagsmn
+  license: CC BY
+  notes: 'Open plant in a prairie: flowers of different sizes on spreading branches. August 27, Eyota, Minnesota'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/97707784
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/162538916/large.jpeg
+  author: richard burger
+  license: CC BY-NC
+  notes: 'Late bloom: drooping rays under taller dark cones, and bare cones between them. October 9, Madison, Wisconsin'
+  stage:
+  - bloom
+  - fruit
+- url: https://www.inaturalist.org/observations/65161235
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/104837995/large.jpg
+  author: Dra. Leah
+  license: CC BY-NC
+  notes: 'Seed heads close up: spiny, red-brown balls on thin, forked, brown stalks. November 18, Milwaukee, Wisconsin'
+  stage:
+  - fruit
+  - winter
+- url: https://www.inaturalist.org/observations/200506108
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/353771689/large.jpeg
+  author: sls42
+  license: CC BY-NC
+  notes: 'Winter seed heads: pale brown spiny balls, some half empty. February 23, Roseville, Minnesota'
+  stage:
+  - winter

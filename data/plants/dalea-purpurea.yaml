@@ -1,0 +1,208 @@
+id: dalea-purpurea
+scientific_name: Dalea purpurea
+dnr_taxon: Dalea purpurea var. purpurea
+synonyms:
+- Petalostemum purpureum
+family: Fabaceae
+common_names:
+- purple prairie clover
+state_native:
+  MN:
+    value: true
+    sources:
+    - mn-dnr-checklist
+native_states:
+  value:
+  - AL
+  - AZ
+  - CO
+  - GA
+  - ID
+  - IL
+  - IN
+  - KS
+  - KY
+  - LA
+  - MI
+  - MN
+  - MT
+  - ND
+  - NM
+  - OK
+  - TN
+  - TX
+  - WI
+  - WY
+  sources:
+  - kew-wcvp
+introduced_states:
+  value:
+  - NY
+  sources:
+  - kew-wcvp
+type:
+  value: forb
+  sources:
+  - mn-dnr-checklist
+lifespan:
+  value:
+  - perennial
+  sources:
+  - mn-dnr-pollination-guide
+height_in:
+  value:
+    min: 12
+    max: 36
+  sources:
+  - minnesota-wildflowers
+spread_in:
+  value:
+    min: 12
+    max: 18
+  sources:
+  - ncsu-plant-toolbox
+spacing_in: null
+bloom_months:
+  value:
+  - 6
+  - 7
+  - 8
+  sources:
+  - minnesota-wildflowers
+bloom_colors:
+  value:
+  - purple
+  sources:
+  - minnesota-wildflowers
+sun:
+  value:
+  - full
+  - part
+  sources:
+  - minnesota-wildflowers
+  disagreements:
+  - value:
+    - full
+    sources:
+    - minnesota-wildflowers
+soil:
+  value:
+  - loam
+  - clay
+  - sand
+  - rocky
+  sources:
+  - minnesota-wildflowers
+  note: IL calls it indifferent to soil, including gravel. A MNW comment notes sandy or rocky prairie.
+moisture:
+  value:
+  - dry
+  - medium
+  sources:
+  - minnesota-wildflowers
+  note: Average to dry.
+wildlife:
+  pollinators: null
+  specialists:
+    value:
+    - Zerene cesonia
+    - Aristotelia roseosuffusella
+    sources:
+    - mn-dnr-pollination-guide
+    note: 'The guide also lists: Numerous bee species.'
+  notes: null
+simulation:
+  clonal:
+    value: true
+    sources:
+    - mn-dnr-pollination-guide
+  spread_methods:
+    value:
+    - seed_gravity
+    - seed_animal
+    sources:
+    - minnesota-wildflowers
+    note: Seed falls close by when wind shakes the spikes; IL suggests rodents may carry some off.
+  aggressiveness: null
+  seed_production: null
+  self_seeding: null
+  ease_from_seed: null
+references:
+  kew-wcvp: https://www.gbif.org/species/207064491
+  mn-dnr-checklist: https://files.dnr.state.mn.us/natural_resources/plants/2026-mn-vascular-plant-checklist.xlsx
+  mn-dnr-pollination-guide: https://files.dnr.state.mn.us/eco/mcbs/pollinators/pollination-guide.xlsx
+  minnesota-wildflowers: https://www.minnesotawildflowers.info/flower/purple-prairie-clover
+  ncsu-plant-toolbox: https://plants.ces.ncsu.edu/plants/dalea-purpurea/
+art_references:
+- url: https://www.inaturalist.org/observations/156909010
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/271351345/large.jpg
+  author: Diana Soteropoulos
+  license: CC BY-NC
+  notes: 'Young shoots: upright stems with bright green, narrow leaflets in small tufts. April 26, Fulton County, Arkansas (not Minnesota)'
+  stage:
+  - spring
+- url: https://www.inaturalist.org/observations/119812645
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/202580633/large.jpg
+  author: Jeff Steele
+  license: CC BY-NC
+  notes: 'Leafy clump before the buds: many spreading stems with fine, narrow leaflets. May 31, Saint Croix Falls, Wisconsin'
+  stage:
+  - spring
+- url: https://www.inaturalist.org/observations/7061624
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/9066025/large.jpg
+  author: botanicalwanderer
+  license: CC BY-NC
+  notes: 'Flower head close up: a rose-purple ring with orange anthers at the base of a gray-green cone, and smaller closed heads on side stalks. July 14, Chippewa County, Minnesota'
+  stage:
+  - bud
+  - bloom
+- url: https://www.inaturalist.org/observations/125674670
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/213146202/large.jpg
+  author: Matthew Thompson
+  license: CC BY-NC
+  notes: 'Late flower head close up: the ring is near the top, over brown spent flowers. A white prairie clover head is beside it. July 10, Farmington, Minnesota'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/127633646
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/216662446/large.jpeg
+  author: Mitch Van Dyke
+  license: CC BY
+  notes: Group of heads above the grass, with the rings low on the cones and red-brown stalks. July 17, Dane County, Wisconsin
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/233326825
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/414649027/large.jpeg
+  author: Bryce
+  license: CC BY
+  notes: 'Whole clump late in bloom: many thin, upright stems with a fine, airy texture. August 2, Polk County, Wisconsin'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/404057352
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/741961089/large.jpg
+  author: Bree Carlson
+  license: CC BY-NC
+  notes: Whole clump with dark gray seed cones above gray-green leaves. September 27, Dayton, Minnesota
+  stage:
+  - fruit
+- url: https://www.inaturalist.org/observations/403585244
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/741025933/large.jpg
+  author: Scott Pakudaitis
+  license: CC BY-NC
+  notes: Seed heads on dark, bare stems. Some heads have started to shed. September 26, Denmark Township, Minnesota
+  stage:
+  - fruit
+  - fall
+- url: https://www.inaturalist.org/observations/147485060
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/253790447/large.jpg
+  author: Matthew Thompson
+  license: CC BY-NC
+  notes: One dark seed cone on a bent, wiry stem above snow. January 26, Rosemount, Minnesota
+  stage:
+  - winter
+- url: https://www.inaturalist.org/observations/338814124
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/616227543/large.jpg
+  author: flwrs4evr
+  license: CC BY-NC
+  notes: 'Weathered seed heads close up: some are whole, and some have shed down to pale gray. February 15, Hastings, Minnesota'
+  stage:
+  - winter

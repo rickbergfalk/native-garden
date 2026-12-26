@@ -1,0 +1,259 @@
+id: epilobium-canum
+scientific_name: Epilobium canum
+synonyms:
+- Zauschneria californica
+- Zauschneria latifolia
+family: Onagraceae
+common_names:
+- California fuchsia
+- hummingbird trumpet
+- hummingbird flower
+- wild fuchsia
+- zauschneria
+- firechalice
+native_states:
+  value:
+  - AZ
+  - CA
+  - ID
+  - NM
+  - NV
+  - OR
+  - UT
+  - WY
+  sources:
+  - kew-wcvp
+introduced_states:
+  value: []
+  sources:
+  - kew-wcvp
+type:
+  value: forb
+  sources:
+  - usda-plants
+  - uw-propagation-protocols
+lifespan:
+  value:
+  - perennial
+  sources:
+  - usda-plants
+  - conservation-garden-park
+height_in:
+  value:
+    min: 12
+    max: 36
+  sources:
+  - usda-plants
+  - uw-propagation-protocols
+  note: Some forms are low mats.
+  disagreements:
+  - value:
+      min: 12
+      max: 18
+    sources:
+    - conservation-garden-park
+spread_in:
+  value:
+    min: 24
+    max: 60
+  sources:
+  - usda-plants
+  note: The widths that it gives for garden varieties. The plant spreads under the ground, so an old one has no fixed width.
+  disagreements:
+  - value:
+      min: 12
+      max: 24
+    sources:
+    - conservation-garden-park
+spacing_in: null
+bloom_months:
+  value:
+  - 8
+  - 9
+  - 10
+  sources:
+  - usda-plants
+  - uw-propagation-protocols
+  note: Garden varieties can bloom from early summer to the first frost, and water makes the bloom longer (USDA).
+  disagreements:
+  - value:
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    sources:
+    - conservation-garden-park
+bloom_colors:
+  value:
+  - red
+  sources:
+  - usda-plants
+  - conservation-garden-park
+  note: Scarlet to orange-red.
+sun:
+  value:
+  - full
+  - part
+  sources:
+  - conservation-garden-park
+  - uw-propagation-protocols
+  note: It blooms best in full sun.
+soil:
+  value:
+  - sand
+  - rocky
+  sources:
+  - usda-plants
+  note: Read from 'well-drained and rocky slopes'. Good drainage matters more than the kind of soil.
+moisture:
+  value:
+  - dry
+  sources:
+  - usda-plants
+  - conservation-garden-park
+wildlife:
+  pollinators: null
+  specialists: null
+  notes:
+    value: One of the best nectar plants for hummingbirds late in the year. Deer do not like it. Two of its subspecies, angustifolium and canum, grow wild only in California, and some of their populations are small, so buy plants that a nursery grew.
+    sources:
+    - usda-plants
+season:
+  emergence_months:
+    value:
+    - 3
+    sources:
+    - usda-plants
+    - uw-propagation-protocols
+    note: Both say that new growth comes in spring, which is read here as March. Near the coast, gray-green shoots can be there all winter (art reference 106721997, February 13).
+  fruit_months:
+    value:
+    - 10
+    - 11
+    sources:
+    - usda-plants
+    note: 'Worked out from its text: the seed is ripe 8 to 10 weeks after a flower. Flowers, green pods and open pods are on the plant at the same time.'
+  fall_color: null
+  winter_form:
+    value: standing
+    sources:
+    - usda-plants
+    - uw-propagation-protocols
+    note: Both tell gardeners to mow or cut the old stems in winter, so the stems stand until then. Art reference 257436597 (January 4) shows them.
+    disagreements:
+    - value: collapsed
+      sources:
+      - conservation-garden-park
+      note: It says that the plant dies back in winter
+  years_to_first_bloom: null
+simulation:
+  clonal:
+    value: true
+    sources:
+    - usda-plants
+    - uw-propagation-protocols
+    note: Rhizomes. It also grows easily from divisions.
+  spread_methods:
+    value:
+    - rhizome
+    - seed_wind
+    sources:
+    - usda-plants
+    note: The seeds have a tuft of hairs.
+  aggressiveness:
+    value: 3
+    estimate: true
+    sources:
+    - usda-plants
+    - conservation-garden-park
+    note: USDA says that it spreads from the base by its roots. Conservation Garden Park says that it spreads weakly.
+  seed_production: null
+  self_seeding: null
+  ease_from_seed:
+    value: 3
+    estimate: true
+    sources:
+    - usda-plants
+    - uw-propagation-protocols
+    note: The seed needs a cold and moist time, such as a winter outside. Then almost all of it can come up. Gardeners more often use cuttings or divisions.
+references:
+  kew-wcvp: https://www.gbif.org/species/207339378
+  usda-plants: https://plants.usda.gov/DocumentLibrary/plantguide/pdf/pg_epca3.pdf
+  uw-propagation-protocols: https://courses.washington.edu/esrm412/protocols/2017/EPCA3.pdf
+  conservation-garden-park: https://conservationgardenpark.jvwcd.gov/plants/101/fire-chalice
+art_references:
+- url: https://www.inaturalist.org/observations/237787684
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/423242718/large.jpeg
+  author: Jeff Bisbee
+  license: CC BY-NC
+  notes: A low mound covered in scarlet. August 24, 2024, Alpine County, CA
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/126660673
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/214932603/large.jpg
+  author: atwalls
+  license: CC BY-NC
+  notes: A mat that flows down over granite. July 16, 2022, Mount San Jacinto State Park And Wilderness, Palm Springs, CA
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/8319491
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/11048432/large.jpg
+  author: W. Terry Hunefeld
+  license: CC BY
+  notes: A wide, round garden plant in bloom. October 8, 2017, San Diego County, CA
+  stage:
+  - bloom
+  - fall
+- url: https://www.inaturalist.org/observations/72268618
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/120816504/large.jpg
+  author: rriddle
+  license: CC BY-NC
+  notes: The gray, narrow-leaved form in bloom. October 5, 2020, Ina Coolbrith Park, San Francisco, CA
+  stage:
+  - bloom
+  - fall
+- url: https://www.inaturalist.org/observations/99741951
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/166338375/large.jpg
+  author: hsuroots
+  license: CC BY-NC
+  notes: Hanging trumpets and buds, with stamens that stick out. October 16, 2021, Saint Helena, CA
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/320791322
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/580058423/large.jpg
+  author: Daniel Hetzel
+  license: CC BY-NC
+  notes: 'One flower close by: tube, notched petals and stamens. October 13, 2025, Lakeside, CA'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/18492046
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/28280436/large.jpeg
+  author: kevinhintsa
+  license: CC BY-NC
+  notes: Gray leaves and scarlet trumpets above dry grass. November 3, 2018, Putah Creek, CA
+  stage:
+  - bloom
+  - fall
+- url: https://www.inaturalist.org/observations/106721997
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/179341264/large.jpg
+  author: Justin Paulin
+  license: CC BY
+  notes: Gray-green new shoots. February 13, 2022, Santa Cruz County, CA
+  stage:
+  - winter
+  - spring
+- url: https://www.inaturalist.org/observations/257436597
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/461811427/large.jpg
+  author: mel letterman
+  license: CC BY
+  notes: A tangle of dry, gray-tan stems with new gray tips. January 4, 2025, Santa Catalina Island, Avalon, CA
+  stage:
+  - winter
+- url: https://www.inaturalist.org/observations/8608730
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/11513492/large.jpg
+  author: Cullen Hanks
+  license: CC BY-NC
+  notes: A mat late in the season, with yellow and red leaves. October 28, 2017, Placer County, CA
+  stage:
+  - fall

@@ -1,0 +1,278 @@
+id: antennaria-neglecta
+scientific_name: Antennaria neglecta
+dnr_taxon: Antennaria neglecta
+family: Asteraceae
+common_names:
+- field pussytoes
+state_native:
+  MN:
+    value: true
+    sources:
+    - mn-dnr-checklist
+native_states:
+  value:
+  - AR
+  - CO
+  - CT
+  - DE
+  - IA
+  - IL
+  - IN
+  - KS
+  - KY
+  - MA
+  - MD
+  - ME
+  - MI
+  - MN
+  - MO
+  - MT
+  - ND
+  - NE
+  - NH
+  - NJ
+  - NY
+  - OH
+  - OK
+  - PA
+  - RI
+  - SD
+  - VA
+  - VT
+  - WI
+  - WV
+  - WY
+  sources:
+  - kew-wcvp
+introduced_states:
+  value: []
+  sources:
+  - kew-wcvp
+type:
+  value: forb
+  sources:
+  - mn-dnr-checklist
+lifespan:
+  value:
+  - perennial
+  sources:
+  - mn-dnr-checklist
+height_in:
+  value:
+    min: 4
+    max: 16
+  sources:
+  - minnesota-wildflowers
+  note: The height is the flower stalk. The leaves grow at ground level. NC State says typically 6 in or less.
+  disagreements:
+  - value:
+      min: 6
+      max: 12
+    sources:
+    - ncsu-plant-toolbox
+  - value:
+      min: 6
+      max: 6
+    sources:
+    - mn-bwsr
+    note: up to 6 in, in bloom
+spread_in:
+  value:
+    min: 6
+    max: 12
+  sources:
+  - ncsu-plant-toolbox
+  note: 'The size of one plant. Its runners root and make a colony that keeps growing: a Minnesota Wildflowers reader describes solid colonies 2 ft across.'
+spacing_in: null
+bloom_months:
+  value:
+  - 4
+  - 5
+  - 6
+  sources:
+  - minnesota-wildflowers
+  note: NC State says that the bloom lasts about 3 weeks.
+  disagreements:
+  - value:
+    - 4
+    - 5
+    sources:
+    - mn-bwsr
+bloom_colors:
+  value:
+  - white
+  sources:
+  - minnesota-wildflowers
+  - mn-bwsr
+  note: Male and female flowers grow on separate plants.
+sun:
+  value:
+  - full
+  - part
+  sources:
+  - minnesota-wildflowers
+  - ncsu-plant-toolbox
+soil: null
+moisture:
+  value:
+  - dry
+  - medium
+  sources:
+  - ncsu-plant-toolbox
+wildlife:
+  pollinators:
+    value:
+    - butterflies
+    sources:
+    - ncsu-plant-toolbox
+    note: BWSR says that the early flowers are important nectar sources for pollinators, but it names no groups. So this list is likely not complete.
+  specialists:
+    value: []
+    sources:
+    - mn-dnr-pollination-guide
+  notes:
+    value: The caterpillars of the American lady butterfly eat the leaves and tie them together with silk. Deer and rabbits leave the plant alone. The plant survives the caterpillars.
+    sources:
+    - mn-bwsr
+    - minnesota-wildflowers
+season:
+  emergence_months: null
+  fruit_months:
+    value:
+    - 5
+    - 6
+    sources:
+    - mn-bwsr
+    note: BWSR says to collect seed in late spring or early summer; we read that as May and June.
+    disagreements:
+    - value:
+      - 6
+      - 7
+      sources:
+      - minnesota-wildflowers
+      note: mid-June to mid-July, from a reader's question and the site's reply
+  fall_color: null
+  winter_form:
+    value: evergreen
+    sources:
+    - minnesota-wildflowers
+    note: The site says that the basal leaves tend to stay until the next season, and then shrivel.
+  years_to_first_bloom: null
+simulation:
+  clonal:
+    value: true
+    sources:
+    - mn-dnr-pollination-guide
+  spread_methods:
+    value:
+    - stolon
+    - seed_wind
+    sources:
+    - minnesota-wildflowers
+    - mn-bwsr
+    - ncsu-plant-toolbox
+  aggressiveness:
+    value: 3
+    estimate: true
+    sources:
+    - mn-bwsr
+    - minnesota-wildflowers
+    note: Several readers of Minnesota Wildflowers say that it took over parts of their lawns; the site replies that it is easy to keep in check.
+  seed_production:
+    value: medium
+    estimate: true
+    sources:
+    - minnesota-wildflowers
+    note: No source gives a yield. Only female plants make seed, and a colony is often all male or all female.
+  self_seeding:
+    value: 2
+    estimate: true
+    sources:
+    - mn-bwsr
+    - minnesota-wildflowers
+    note: BWSR says that the wind carries the seed. Minnesota Wildflowers says that it spreads mostly by runners.
+  ease_from_seed:
+    value: 2
+    estimate: true
+    sources:
+    - mn-bwsr
+    note: 'Lowered one step: it says that the seed may be difficult or slow. BWSR says that you can sow outdoors in fall or early spring, and that germination can take several weeks.'
+references:
+  kew-wcvp: https://www.gbif.org/species/206664999
+  mn-dnr-checklist: https://files.dnr.state.mn.us/natural_resources/plants/2026-mn-vascular-plant-checklist.xlsx
+  mn-dnr-pollination-guide: https://files.dnr.state.mn.us/eco/mcbs/pollinators/pollination-guide.xlsx
+  minnesota-wildflowers: https://www.minnesotawildflowers.info/flower/field-pussytoes
+  mn-bwsr: https://bwsr.state.mn.us/sites/default/files/2024-03/featured_plant_april_2024_field_pussytoes.pdf
+  ncsu-plant-toolbox: https://plants.ces.ncsu.edu/plants/antennaria-neglecta/
+art_references:
+- url: https://www.inaturalist.org/observations/204437550
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/361351748/large.jpeg
+  author: Robert Russo
+  license: CC BY-NC
+  notes: Spring mat with fresh, upright, pale green leaves. March 29, North Carolina
+  stage:
+  - spring
+- url: https://www.inaturalist.org/observations/76392326
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/124962468/large.jpeg
+  author: jenniferf4
+  license: CC BY-NC
+  notes: Fresh flower stalks beside a ruler, a few inches tall, with tight white heads. April 30, Sherburne County, Minnesota
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/355497032
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/648323750/large.jpg
+  author: csledge
+  license: CC BY-NC
+  notes: 'Female heads close up: white, thread-like brushes in pale bracts. April 26, Louisville Township, Minnesota'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/270269868
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/486036782/large.jpg
+  author: Gordon C. Tucker
+  license: CC BY-NC
+  notes: 'A large colony in bloom: a haze of small, pale heads over a low mat. April 13, Coles County, Illinois'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/117751450
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/198892465/large.jpg
+  author: LeAnn Plinske
+  license: CC BY-NC
+  notes: Woolly stalks with clusters of white heads above the gray mat. May 19, Minnesota
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/119941605
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/202809486/large.jpg
+  author: colebiagi
+  license: CC BY-NC
+  notes: Tall, late stalks that nod, with loose, cream fluff. May 29, Aitkin County, Minnesota
+  stage:
+  - fruit
+- url: https://www.inaturalist.org/observations/301252130
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/542837836/large.jpg
+  author: rock-knoll
+  license: CC BY-NC
+  notes: 'Summer rosettes close up: gray-green, spoon-shaped leaves with a pale edge. July 26, Boulder Junction, Wisconsin'
+  stage:
+  - summer
+- url: https://www.inaturalist.org/observations/397229194
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/728537807/large.jpg
+  author: Anne Troyer
+  license: CC BY-NC
+  notes: A closed carpet at the edge of a mulched bed. September 4, Gibbon, Nebraska. It can be planted
+  stage:
+  - summer
+  - fall
+- url: https://www.inaturalist.org/observations/324034937
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/586415995/large.jpg
+  author: Eli
+  license: CC BY-NC
+  notes: 'A dense mat in late fall: the old leaves are bronze-purple, the young ones gray-green. October 30, Minnesota'
+  stage:
+  - fall
+- url: https://www.inaturalist.org/observations/198365688
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/349612860/large.jpg
+  author: Suzanne Dingwell
+  license: CC BY-NC
+  notes: 'The winter mat: small, closed, silver-gray rosettes. February 2, Boulder, Colorado'
+  stage:
+  - winter

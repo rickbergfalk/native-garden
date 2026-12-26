@@ -1,0 +1,190 @@
+id: sisyrinchium-bellum
+scientific_name: Sisyrinchium bellum
+synonyms:
+- Sisyrinchium eastwoodiae
+- Sisyrinchium greenei
+- Sisyrinchium hesperium
+- Sisyrinchium maritimum
+family: Iridaceae
+common_names:
+- western blue-eyed grass
+- California blue-eyed grass
+- beautiful blue-eyed grass
+native_states:
+  value:
+  - CA
+  - OR
+  sources:
+  - kew-wcvp
+introduced_states:
+  value: []
+  sources:
+  - kew-wcvp
+type:
+  value: forb
+  sources:
+  - usda-plants
+  note: It is a relative of the irises, not a grass.
+lifespan:
+  value:
+  - perennial
+  sources:
+  - usda-plants
+  - uw-propagation-protocols
+height_in:
+  value:
+    min: 4
+    max: 24
+  sources:
+  - bcdc-shoreline-plants
+spread_in: null
+spacing_in: null
+bloom_months:
+  value:
+  - 3
+  - 4
+  - 5
+  - 6
+  sources:
+  - uw-propagation-protocols
+  note: One flower lasts a day, but many follow.
+bloom_colors:
+  value:
+  - purple
+  - blue
+  sources:
+  - uw-propagation-protocols
+  note: Deep blue-violet to light blue, with a yellow middle. White flowers are rare.
+sun:
+  value:
+  - full
+  - part
+  sources:
+  - uw-propagation-protocols
+soil: null
+moisture:
+  value:
+  - medium
+  - dry
+  sources:
+  - uw-propagation-protocols
+  note: Moist in spring while it grows and blooms, and dry in summer.
+wildlife:
+  pollinators: null
+  specialists: null
+  notes: null
+season:
+  emergence_months: null
+  fruit_months:
+    value:
+    - 5
+    - 6
+    sources:
+    - uw-propagation-protocols
+    note: The months in which its growers collect the seed.
+  fall_color: null
+  winter_form: null
+  years_to_first_bloom: null
+simulation:
+  clonal: null
+  spread_methods:
+    value:
+    - rhizome
+    - seed_gravity
+    estimate: true
+    sources:
+    - uw-propagation-protocols
+    note: Seed that falls near the plant is an estimate. The sources say only that it seeds itself.
+  aggressiveness: null
+  seed_production: null
+  self_seeding:
+    value: 4
+    estimate: true
+    sources:
+    - uw-propagation-protocols
+    note: Readily (University of Washington).
+  ease_from_seed:
+    value: 3
+    estimate: true
+    sources:
+    - uw-propagation-protocols
+    note: A University of Washington protocol gives up to 15% germination, and some seed waits for the second spring.
+references:
+  kew-wcvp: https://www.gbif.org/species/207181080
+  usda-plants: https://plants.usda.gov/plant-profile/SIBE
+  uw-propagation-protocols: https://courses.washington.edu/esrm412/protocols/2026/SIBE.pdf
+  bcdc-shoreline-plants: https://www.bcdc.ca.gov/wp-content/uploads/sites/354/2023/09/Landscape-Guide-for-the-San-Francisco-Bay-Shoreline-Plants-PDF.pdf
+art_references:
+- url: https://www.inaturalist.org/observations/106714681
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/179326989/large.jpg
+  author: isabelrealy
+  license: CC BY-NC
+  notes: A full tuft of leaves before the bloom, like a small iris. February 12, 2022, Lake Berryessa Recreation Area, Napa, CA
+  stage:
+  - spring
+- url: https://www.inaturalist.org/observations/271591819
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/488544979/large.jpeg
+  author: John Cowles
+  license: CC0
+  notes: A whole clump of the pale form in bloom. April 19, 2025, Anaheim, CA
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/214316537
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/378805766/large.jpg
+  author: Aerin Jacob
+  license: CC BY
+  notes: A clump with many deep violet flowers. May 7, 2024, Point Reyes National Seashore, Marin County, CA
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/276764713
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/496987170/large.jpg
+  author: Bonnie Nickel
+  license: CC BY-NC
+  notes: 'One flower close by: notched violet petals, dark lines and a yellow middle. April 28, 2025, San Elijo Lagoon Ecological Reserve, Encinitas, CA'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/76815161
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/125634100/large.jpg
+  author: Christopher Reiger
+  license: CC BY-NC
+  notes: A clump in bloom, from above. May 2, 2021, Penngrove, CA
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/320276057
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/579043528/large.jpg
+  author: Vasily Reinkymov
+  license: CC0
+  notes: A dry, red-brown tuft that still stands. October 11, 2025, Corona, CA
+  stage:
+  - fall
+  - winter
+- url: https://www.inaturalist.org/observations/174568146
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/303284510/large.jpg
+  author: Dan Antonaccio
+  license: CC BY-NC
+  notes: Dry stems with pale round capsules and one late flower. July 23, 2023, San Mateo County, CA
+  stage:
+  - fruit
+  - summer
+- url: https://www.inaturalist.org/observations/312111743
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/563477231/large.jpg
+  author: SummerShay
+  license: CC BY-NC
+  notes: Open capsules, almost black, in a hand. September 6, 2025, Santa Rosa, CA
+  stage:
+  - fruit
+- url: https://www.inaturalist.org/observations/34141408
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/53693336/large.jpg
+  author: Ulysses M
+  license: CC BY-NC
+  notes: 'A plant with water: green, with two buds in fall. October 9, 2019, Moran Lake, Santa Cruz, CA'
+  stage:
+  - fall
+- url: https://www.inaturalist.org/observations/329616067
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/597527299/large.jpg
+  author: zadat
+  license: CC0
+  notes: New green tufts after the first rains. December 5, 2025, Griffith Park, CA
+  stage:
+  - winter
+  - young

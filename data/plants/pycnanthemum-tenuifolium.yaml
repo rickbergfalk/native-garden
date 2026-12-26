@@ -1,0 +1,249 @@
+id: pycnanthemum-tenuifolium
+scientific_name: Pycnanthemum tenuifolium
+dnr_taxon: Pycnanthemum tenuifolium
+family: Lamiaceae
+common_names:
+- slender mountain mint
+- narrow-leaf mountain mint
+state_native:
+  MN:
+    value: false
+    sources:
+    - mn-dnr-checklist
+    note: The checklist marks its native status in Minnesota as uncertain (U), with state rank SNR and a place on the Watchlist. The value is false because it is not confirmed as native. NC State lists Iowa and Wisconsin, and also Minnesota. The USDA plant guide says its range runs northwest to Minnesota.
+native_states:
+  value:
+  - AL
+  - AR
+  - CT
+  - DC
+  - DE
+  - GA
+  - IA
+  - IL
+  - IN
+  - KS
+  - KY
+  - LA
+  - MA
+  - MD
+  - ME
+  - MI
+  - MN
+  - MO
+  - MS
+  - NC
+  - NE
+  - NH
+  - NJ
+  - NY
+  - OH
+  - OK
+  - PA
+  - RI
+  - SC
+  - TN
+  - TX
+  - VA
+  - VT
+  - WI
+  - WV
+  sources:
+  - kew-wcvp
+introduced_states:
+  value: []
+  sources:
+  - kew-wcvp
+type:
+  value: forb
+  sources:
+  - usda-plants
+lifespan:
+  value:
+  - perennial
+  sources:
+  - usda-plants
+height_in:
+  value:
+    min: 24
+    max: 36
+  sources:
+  - usda-plants
+  disagreements:
+  - value:
+      min: 24
+      max: 48
+    sources:
+    - ncsu-plant-toolbox
+spread_in:
+  value:
+    min: 24
+    max: 36
+  sources:
+  - ncsu-plant-toolbox
+  - usda-plants
+spacing_in: null
+bloom_months:
+  value:
+  - 7
+  - 8
+  sources:
+  - usda-plants
+  disagreements:
+  - value:
+    - 6
+    - 7
+    - 8
+    sources:
+    - ncsu-plant-toolbox
+bloom_colors:
+  value:
+  - white
+  sources:
+  - usda-plants
+  note: Tiny white flowers in small flat clusters. NC State adds a touch of pink.
+sun:
+  value:
+  - full
+  - part
+  sources:
+  - ncsu-plant-toolbox
+soil:
+  value:
+  - loam
+  - clay
+  - sand
+  - rocky
+  sources:
+  - ncsu-plant-toolbox
+moisture:
+  value:
+  - dry
+  - medium
+  sources:
+  - usda-plants
+season:
+  emergence_months: null
+  fruit_months:
+    value:
+    - 9
+    - 10
+    sources:
+    - ncsu-plant-toolbox
+    - usda-plants
+    note: NC State gives September to October. The USDA plant guide says the seeds are ripe in late September.
+  fall_color: null
+  winter_form: null
+  years_to_first_bloom: null
+wildlife:
+  pollinators: null
+  specialists:
+    value:
+    - Synchlora aerata
+    sources:
+    - ncsu-plant-toolbox
+    note: The DNR pollination guide does not list this species. The caterpillar of the wavy-lined emerald moth also uses many other plants.
+  notes:
+    value: The seeds are too small to interest birds.
+    sources:
+    - usda-plants
+simulation:
+  clonal:
+    value: true
+    sources:
+    - usda-plants
+  spread_methods:
+    value:
+    - rhizome
+    - seed_wind
+    sources:
+    - usda-plants
+    note: The seeds have no hairs, but they are small enough for gusts of wind to carry.
+  aggressiveness:
+    value: 4
+    estimate: true
+    sources:
+    - usda-plants
+  seed_production:
+    value: high
+    estimate: true
+    sources:
+    - usda-plants
+    note: An estimate from the many flower clusters and tiny seeds (about 375,000 in an ounce). No source gives a yield.
+  self_seeding: null
+  ease_from_seed:
+    value: 5
+    estimate: true
+    sources:
+    - usda-plants
+    note: The seed is tiny and needs light.
+references:
+  kew-wcvp: https://www.gbif.org/species/207225897
+  mn-dnr-checklist: https://files.dnr.state.mn.us/natural_resources/plants/2026-mn-vascular-plant-checklist.xlsx
+  usda-plants: https://plants.usda.gov/DocumentLibrary/plantguide/pdf/pg_pyte.pdf
+  ncsu-plant-toolbox: https://plants.ces.ncsu.edu/plants/pycnanthemum-tenuifolium/
+art_references:
+- url: https://www.inaturalist.org/observations/110335000
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/186108236/large.jpg
+  author: Alan Weakley
+  license: CC0
+  notes: 'A young shoot in spring: narrow, upright, green leaves in pairs. April 3, Arkansas'
+  stage:
+  - spring
+- url: https://www.inaturalist.org/observations/285415585
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/513016120/large.jpg
+  author: Rob Van Epps
+  license: CC BY-NC
+  notes: Pale green-white buttons with sharp bracts, before most flowers open, over fine leaves. May 30, North Carolina
+  stage:
+  - bud
+- url: https://www.inaturalist.org/observations/15303298
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/22909453/large.jpg
+  author: William Van Hemessen
+  license: CC BY-NC
+  notes: 'A whole wild clump in bloom: bushy, fine green leaves and many small white clusters on top. August 10, Ontario'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/49995967
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/79382197/large.jpg
+  author: Brand R
+  license: CC BY
+  notes: One leafy stem with a flat white cluster. June 17, Texas
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/54103926
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/86070449/large.jpg
+  author: privatenoaccess
+  license: CC BY-NC
+  notes: 'Buttons close up: pale green calyces and white flowers with purple dots. July 23, New York'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/330894673
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/600136969/large.jpg
+  author: wanderingeden
+  license: CC BY-NC
+  notes: 'After the bloom: flat clusters of cream buttons over green leaves. September 6, Maine'
+  stage:
+  - fruit
+- url: https://www.inaturalist.org/observations/188530822
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/330001130/large.jpeg
+  author: Alison Northup
+  license: CC BY
+  notes: Dark brown clusters over yellow-green leaves. October 14, North Carolina
+  stage:
+  - fruit
+  - fall
+- url: https://www.inaturalist.org/observations/18705168
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/28639399/large.jpeg
+  author: Sara Rall
+  license: CC BY-NC
+  notes: Standing bare stems with flat clusters of gray buttons. November 28, New Jersey
+  stage:
+  - winter
+- url: https://www.inaturalist.org/observations/146464259
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/251814645/large.jpg
+  author: dpvision
+  license: CC BY-NC
+  notes: Pale gray buttons close up, still on the stems. January 10, Tennessee
+  stage:
+  - winter

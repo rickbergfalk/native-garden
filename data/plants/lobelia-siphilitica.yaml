@@ -1,0 +1,243 @@
+id: lobelia-siphilitica
+scientific_name: Lobelia siphilitica
+dnr_taxon: Lobelia siphilitica
+family: Campanulaceae
+common_names:
+- great lobelia
+- great blue lobelia
+- blue lobelia
+- blue cardinal flower
+state_native:
+  MN:
+    value: true
+    sources:
+    - mn-dnr-checklist
+native_states:
+  value:
+  - AL
+  - AR
+  - CO
+  - CT
+  - DE
+  - GA
+  - IA
+  - IL
+  - IN
+  - KS
+  - KY
+  - LA
+  - MA
+  - MD
+  - ME
+  - MI
+  - MN
+  - MO
+  - MS
+  - NC
+  - ND
+  - NE
+  - NH
+  - NJ
+  - NY
+  - OH
+  - OK
+  - PA
+  - RI
+  - SC
+  - SD
+  - TN
+  - TX
+  - VA
+  - VT
+  - WI
+  - WV
+  - WY
+  sources:
+  - kew-wcvp
+introduced_states:
+  value: []
+  sources:
+  - kew-wcvp
+type:
+  value: forb
+  sources:
+  - mn-dnr-checklist
+lifespan:
+  value:
+  - perennial
+  sources:
+  - mn-dnr-checklist
+height_in:
+  value:
+    min: 12
+    max: 48
+  sources:
+  - minnesota-wildflowers
+  disagreements:
+  - value:
+      min: 18
+      max: 48
+    sources:
+    - ncsu-plant-toolbox
+spread_in:
+  value:
+    min: 12
+    max: 18
+  sources:
+  - ncsu-plant-toolbox
+spacing_in: null
+bloom_months:
+  value:
+  - 7
+  - 8
+  - 9
+  - 10
+  sources:
+  - minnesota-wildflowers
+  - ncsu-plant-toolbox
+  note: In the Minnesota photos that we looked at on iNaturalist, the first flowers are open in late July, and most plants are in bloom in August and early September.
+bloom_colors:
+  value:
+  - blue
+  sources:
+  - ncsu-plant-toolbox
+  note: Light blue to bright blue-violet (Minnesota Wildflowers), with small white patches in the throat.
+  disagreements:
+  - value:
+    - blue
+    - purple
+    sources:
+    - minnesota-wildflowers
+sun:
+  value:
+  - full
+  - part
+  sources:
+  - minnesota-wildflowers
+soil: null
+moisture:
+  value:
+  - medium
+  - wet
+  sources:
+  - ncsu-plant-toolbox
+  note: NC State says wet to moist. Minnesota Wildflowers gives moist fields and shores.
+wildlife:
+  pollinators: null
+  specialists:
+    value: []
+    sources:
+    - mn-dnr-pollination-guide
+  notes:
+    value: The leaves feed the caterpillars of the pink-washed looper moth. All parts are toxic to people in large amounts.
+    sources:
+    - ncsu-plant-toolbox
+season:
+  emergence_months: null
+  fruit_months:
+    value:
+    - 8
+    - 9
+    - 10
+    - 11
+    sources:
+    - ncsu-plant-toolbox
+    note: In North Carolina.
+  fall_color: null
+  winter_form: null
+  years_to_first_bloom: null
+simulation:
+  clonal:
+    value: false
+    sources:
+    - mn-dnr-pollination-guide
+  spread_methods: null
+  aggressiveness: null
+  seed_production:
+    value: high
+    estimate: true
+    sources:
+    - minnesota-wildflowers
+    note: An estimate from the hundreds of tiny seeds in each capsule. No source gives a yield.
+  self_seeding: null
+  ease_from_seed: null
+references:
+  kew-wcvp: https://www.gbif.org/species/206860188
+  mn-dnr-checklist: https://files.dnr.state.mn.us/natural_resources/plants/2026-mn-vascular-plant-checklist.xlsx
+  mn-dnr-pollination-guide: https://files.dnr.state.mn.us/eco/mcbs/pollinators/pollination-guide.xlsx
+  minnesota-wildflowers: https://www.minnesotawildflowers.info/flower/blue-lobelia
+  ncsu-plant-toolbox: https://plants.ces.ncsu.edu/plants/lobelia-siphilitica/
+art_references:
+- url: https://www.inaturalist.org/observations/292356018
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/528668842/large.jpg
+  author: jplart
+  license: CC BY-NC
+  notes: 'Leafy shoots from above: several rosettes of broad, pointed, toothed leaves. June 17, Minneapolis, Minnesota'
+  stage:
+  - summer
+- url: https://www.inaturalist.org/observations/301086294
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/542537705/large.jpg
+  author: bbolan
+  license: CC BY-NC
+  notes: Tall green spike with the first flowers open at the bottom, over large leaves. July 24, Northfield, Minnesota
+  stage:
+  - bud
+  - bloom
+- url: https://www.inaturalist.org/observations/342996635
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/624706773/large.jpg
+  author: jonah_joestar
+  license: CC BY-NC
+  notes: A dense garden spike in full bloom, with green buds in the top quarter. August 14, New Hope, Minnesota
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/57451332
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/92874138/large.jpg
+  author: hockeygrl24
+  license: CC BY-NC
+  notes: One tall, narrow spike above the leaves of a whole plant. August 24, Saint Paul, Minnesota
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/397332067
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/728742561/large.jpg
+  author: williamwanders
+  license: CC BY-NC
+  notes: Two spikes in a prairie, clearly blue beside a purple blazing star. August 22, Pope County, Minnesota
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/239823865
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/427184411/large.jpeg
+  author: kamonsen
+  license: CC BY-NC
+  notes: Two spikes in a strong, bright blue. September 4, Scandia, Minnesota
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/322085884
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/582595004/large.jpg
+  author: williamwanders
+  license: CC BY-NC
+  notes: Late spike with green buds at the top, blue flowers in the middle and leaves below. October 16, Mankato, Minnesota
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/244960185
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/437038247/large.jpeg
+  author: Davis Harder
+  license: CC BY-NC
+  notes: 'Stalk in seed: a dense column of tan capsules, with dead leaves below. September 27, Minnesota'
+  stage:
+  - fruit
+- url: https://www.inaturalist.org/observations/324980424
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/588314916/large.jpg
+  author: Marilynn Miller
+  license: CC BY
+  notes: Last flowers on a stem with drying leaves. November 4, Minneapolis, Minnesota
+  stage:
+  - bloom
+  - fall
+- url: https://www.inaturalist.org/observations/191184873
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/335331175/large.jpeg
+  author: Matt Welter
+  license: CC BY-NC
+  notes: 'Dead stalk: pale brown, with ragged capsules and bracts. November 15, Appleton, Wisconsin'
+  stage:
+  - fall
+  - winter

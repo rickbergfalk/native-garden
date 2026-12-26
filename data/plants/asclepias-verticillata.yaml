@@ -1,0 +1,283 @@
+id: asclepias-verticillata
+scientific_name: Asclepias verticillata
+dnr_taxon: Asclepias verticillata
+family: Apocynaceae
+common_names:
+- whorled milkweed
+state_native:
+  MN:
+    value: true
+    sources:
+    - mn-dnr-checklist
+native_states:
+  value:
+  - AL
+  - AR
+  - AZ
+  - CT
+  - DC
+  - DE
+  - FL
+  - GA
+  - IA
+  - IL
+  - IN
+  - KS
+  - KY
+  - LA
+  - MA
+  - MD
+  - MI
+  - MN
+  - MO
+  - MS
+  - MT
+  - NC
+  - ND
+  - NE
+  - NJ
+  - NY
+  - OH
+  - OK
+  - PA
+  - RI
+  - SC
+  - SD
+  - TN
+  - TX
+  - VA
+  - VT
+  - WI
+  - WV
+  sources:
+  - kew-wcvp
+introduced_states:
+  value: []
+  sources:
+  - kew-wcvp
+type:
+  value: forb
+  sources:
+  - mn-dnr-checklist
+lifespan:
+  value:
+  - perennial
+  sources:
+  - mn-dnr-checklist
+height_in:
+  value:
+    min: 12
+    max: 24
+  sources:
+  - minnesota-wildflowers
+  disagreements:
+  - value:
+      min: 12
+      max: 30
+    sources:
+    - ncsu-plant-toolbox
+spread_in:
+  value:
+    min: 12
+    max: 24
+  sources:
+  - ncsu-plant-toolbox
+  note: One clump. The rhizomes make a colony that has no fixed width.
+spacing_in: null
+bloom_months:
+  value:
+  - 7
+  - 8
+  - 9
+  sources:
+  - minnesota-wildflowers
+  disagreements:
+  - value:
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    sources:
+    - ncsu-plant-toolbox
+  - value:
+    - 8
+    - 9
+    sources:
+    - mn-bwsr
+bloom_colors:
+  value:
+  - white
+  - green
+  sources:
+  - ncsu-plant-toolbox
+  - mn-bwsr
+  note: White hoods above pale green petals.
+sun:
+  value:
+  - full
+  - part
+  sources:
+  - ncsu-plant-toolbox
+  - mn-bwsr
+  disagreements:
+  - value:
+    - full
+    sources:
+    - minnesota-wildflowers
+soil:
+  value:
+  - sand
+  - loam
+  - clay
+  - rocky
+  sources:
+  - ncsu-plant-toolbox
+moisture:
+  value:
+  - dry
+  sources:
+  - minnesota-wildflowers
+  note: Minnesota Wildflowers says dry ground.
+  disagreements:
+  - value:
+    - dry
+    - medium
+    - wet
+    sources:
+    - mn-bwsr
+    note: medium wet to dry
+wildlife:
+  pollinators: null
+  specialists:
+    value:
+    - Danaus plexippus
+    - Cycnia collaris
+    sources:
+    - mn-dnr-pollination-guide
+  notes: null
+season:
+  emergence_months: null
+  fruit_months:
+    value:
+    - 8
+    - 9
+    - 10
+    sources:
+    - mn-bwsr
+    - ncsu-plant-toolbox
+    note: BWSR says that the pods form in late summer and are ripe in early fall. NC State says that the seeds blow away in September and October.
+  fall_color: null
+  winter_form: null
+  years_to_first_bloom: null
+simulation:
+  clonal:
+    value: true
+    sources:
+    - ncsu-plant-toolbox
+    - mn-bwsr
+    note: All of them say that it spreads by rhizomes.
+    disagreements:
+    - value: false
+      sources:
+      - mn-dnr-pollination-guide
+  spread_methods:
+    value:
+    - rhizome
+    - seed_wind
+    sources:
+    - ncsu-plant-toolbox
+  aggressiveness: null
+  seed_production:
+    value: high
+    estimate: true
+    sources:
+    - minnesota-wildflowers
+    note: The pods hold many seeds.
+  self_seeding: null
+  ease_from_seed:
+    value: 4
+    estimate: true
+    sources:
+    - mn-bwsr
+references:
+  kew-wcvp: https://www.gbif.org/species/206553012
+  mn-dnr-checklist: https://files.dnr.state.mn.us/natural_resources/plants/2026-mn-vascular-plant-checklist.xlsx
+  mn-dnr-pollination-guide: https://files.dnr.state.mn.us/eco/mcbs/pollinators/pollination-guide.xlsx
+  minnesota-wildflowers: https://www.minnesotawildflowers.info/flower/whorled-milkweed
+  ncsu-plant-toolbox: https://plants.ces.ncsu.edu/plants/asclepias-verticillata/
+  mn-bwsr: https://bwsr.state.mn.us/sites/default/files/2018-12/FeaturedPlant_WhorledMilkweed_Dec2017.pdf
+art_references:
+- url: https://www.inaturalist.org/observations/364871693
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/666117921/large.jpg
+  author: jill12l
+  license: CC BY-NC
+  notes: 'A colony before bloom: a soft, fine mass of thread-like, bright green leaves. May 23, Yankton, South Dakota'
+  stage:
+  - spring
+- url: https://www.inaturalist.org/observations/14090048
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/20862724/large.jpg
+  author: aarongunnar
+  license: CC BY
+  notes: 'A stem top close up: thin leaves in whorls that point up. June 30, Dane County, Wisconsin'
+  stage:
+  - summer
+- url: https://www.inaturalist.org/observations/142676351
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/244651416/large.jpg
+  author: matthewhokanson
+  license: CC BY-NC
+  notes: White umbels under round green buds, above whorls like a bottle brush. July 25, Marquette County, Wisconsin
+  stage:
+  - bud
+  - bloom
+- url: https://www.inaturalist.org/observations/3944769
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/4647612/large.jpg
+  author: eknuth
+  license: CC BY-NC
+  notes: Upright, slim stems with white clusters at the tops. August 22, Rockville, Minnesota
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/93629632
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/155198404/large.jpg
+  author: wirich
+  license: CC BY-NC
+  notes: 'A group of stems from above: blue-green, feathery leaves and several white umbels on each stem. August 25, Columbia County, Wisconsin'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/8012499
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/10604113/large.jpg
+  author: aarongunnar
+  license: CC BY
+  notes: A leafy green stem with slim, tan, upright pods at the top. September 19, Dane County, Wisconsin
+  stage:
+  - fruit
+- url: https://www.inaturalist.org/observations/137484206
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/234820585/large.jpg
+  author: Paul Marcum
+  license: CC BY-NC
+  notes: A whole patch in clear yellow, with dark red-brown pods. October 3, Channahon, Illinois
+  stage:
+  - fruit
+  - fall
+- url: https://www.inaturalist.org/observations/8698144
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/11660625/large.jpg
+  author: Andrea Grover
+  license: CC BY
+  notes: Open, pale pods with silky white fluff. November 5, Fort Calhoun, Nebraska
+  stage:
+  - fruit
+  - fall
+- url: https://www.inaturalist.org/observations/193887005
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/340668289/large.jpeg
+  author: clnoll
+  license: CC BY-NC
+  notes: Thin, tan stems without leaves, with open pods. December 13, Burke, Wisconsin
+  stage:
+  - winter
+- url: https://www.inaturalist.org/observations/20500832
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/31641295/large.jpg
+  author: Sheri
+  license: CC BY-NC
+  notes: A dead stem with split pods above the snow. February 19, Mazomanie, Wisconsin
+  stage:
+  - winter

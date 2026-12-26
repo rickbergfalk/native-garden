@@ -1,0 +1,227 @@
+id: juncus-torreyi
+scientific_name: Juncus torreyi
+dnr_taxon: Juncus torreyi
+family: Juncaceae
+common_names:
+- Torrey's rush
+state_native:
+  MN:
+    value: true
+    sources:
+    - mn-dnr-checklist
+native_states:
+  value:
+  - AL
+  - AR
+  - AZ
+  - CA
+  - CO
+  - GA
+  - IA
+  - ID
+  - IL
+  - IN
+  - KS
+  - KY
+  - LA
+  - MD
+  - ME
+  - MI
+  - MN
+  - MO
+  - MS
+  - MT
+  - ND
+  - NE
+  - NJ
+  - NM
+  - NV
+  - NY
+  - OH
+  - OK
+  - OR
+  - PA
+  - SD
+  - TN
+  - TX
+  - UT
+  - VA
+  - VT
+  - WA
+  - WI
+  - WV
+  - WY
+  sources:
+  - kew-wcvp
+introduced_states:
+  value: []
+  sources:
+  - kew-wcvp
+type:
+  value: rush
+  sources:
+  - mn-dnr-checklist
+lifespan:
+  value:
+  - perennial
+  sources:
+  - mn-dnr-checklist
+height_in:
+  value:
+    min: 12
+    max: 40
+  sources:
+  - minnesota-wildflowers
+spread_in: null
+spacing_in: null
+bloom_months:
+  value:
+  - 7
+  sources:
+  - usda-plants
+  note: Read from USDA's 'mid summer'. Minnesota Wildflowers gives a fruiting season of July to October.
+bloom_colors:
+  value:
+  - green
+  - brown
+  sources:
+  - minnesota-wildflowers
+  - usda-plants
+  note: Green to straw-colored flowers, sometimes reddish, that dry to dark brown.
+sun:
+  value:
+  - full
+  sources:
+  - minnesota-wildflowers
+soil: null
+moisture:
+  value:
+  - wet
+  - medium
+  sources:
+  - minnesota-wildflowers
+wildlife:
+  pollinators: null
+  specialists:
+    value: []
+    sources:
+    - mn-dnr-pollination-guide
+  notes: null
+season:
+  emergence_months: null
+  fruit_months:
+    value:
+    - 7
+    - 8
+    - 9
+    - 10
+    sources:
+    - minnesota-wildflowers
+  fall_color: null
+  winter_form: null
+  years_to_first_bloom: null
+simulation:
+  clonal:
+    value: true
+    sources:
+    - mn-dnr-pollination-guide
+  spread_methods:
+    value:
+    - rhizome
+    - seed_wind
+    - seed_animal
+    sources:
+    - minnesota-wildflowers
+    note: Rhizomes with small tubers send up new stems. The tiny seeds also float on water; the schema has no value for that.
+  aggressiveness: null
+  seed_production:
+    value: high
+    estimate: true
+    sources:
+    - minnesota-wildflowers
+    note: Estimated from 25 to 100 flowers in each head, and many tiny seeds in each capsule.
+  self_seeding:
+    value: 3
+    estimate: true
+    sources: []
+    note: No hint found.
+  ease_from_seed: null
+references:
+  kew-wcvp: https://www.gbif.org/species/207179327
+  mn-dnr-checklist: https://files.dnr.state.mn.us/natural_resources/plants/2026-mn-vascular-plant-checklist.xlsx
+  mn-dnr-pollination-guide: https://files.dnr.state.mn.us/eco/mcbs/pollinators/pollination-guide.xlsx
+  minnesota-wildflowers: https://www.minnesotawildflowers.info/grass-sedge-rush/torreys-rush
+  usda-plants: https://plants.usda.gov/plant-profile/JUTO
+art_references:
+- url: https://www.inaturalist.org/observations/52602865
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/83630269/large.jpeg
+  author: Aaron
+  license: CC BY-NC
+  notes: 'Loose group in bloom: round, pale yellow-green heads in clusters. July 10, Beloit, Wisconsin'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/299270524
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/539157014/large.jpg
+  author: tacocatzz
+  license: CC BY-NC
+  notes: 'A cluster close up: green, spiky balls with red-brown tips and cream flowers. July 19, Kansasville, Wisconsin'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/299977714
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/540461721/large.jpg
+  author: bekahguthery5
+  license: CC BY-NC
+  notes: 'Whole stand on bare sand: separate, thin, dark green stems with brown heads. July 21, Salem, Wisconsin'
+  stage:
+  - bloom
+  - fruit
+- url: https://www.inaturalist.org/observations/30572281
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/47769722/large.jpg
+  author: aarongunnar
+  license: CC BY
+  notes: 'Two tiers of heads: green with red-brown points, and one long leaf that rises past them. August 1, Walworth County, Wisconsin'
+  stage:
+  - fruit
+- url: https://www.inaturalist.org/observations/234600668
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/417086298/large.jpg
+  author: Kevin
+  license: CC BY-NC
+  notes: Bright red-brown heads. August 2, Bong State Recreation Area, Wisconsin
+  stage:
+  - fruit
+- url: https://www.inaturalist.org/observations/59098956
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/94402001/large.jpg
+  author: Davis Harder
+  license: CC BY-NC
+  notes: One stem with red-brown balls on short branches, and one long leaf. September 2, Washington County, Minnesota
+  stage:
+  - fruit
+- url: https://www.inaturalist.org/observations/8503662
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/11346510/large.jpeg
+  author: Warren Dunlop
+  license: CC BY-NC
+  notes: 'A stand in fall: many brown clusters over yellow and tan stems. October 21, Brighton, Ontario'
+  stage:
+  - fruit
+  - fall
+- url: https://www.inaturalist.org/observations/63336713
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/101771042/large.jpeg
+  author: keoni_mamani
+  license: CC BY-NC
+  notes: 'Dense garden clump: golden tan stems and red-brown heads. October 23, Westminster, Colorado'
+  stage:
+  - fall
+- url: https://www.inaturalist.org/observations/328098855
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/594471026/large.jpg
+  author: buffalobuffalobuffalobuffalobuffalo
+  license: CC BY-NC
+  notes: Dark brown heads on brown, stiff stems by the water. November 24, Kenosha, Wisconsin
+  stage:
+  - winter
+- url: https://www.inaturalist.org/observations/35686718
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/56302776/large.jpg
+  author: Pat Deacon
+  license: CC BY-NC
+  notes: A dark brown cluster above snow. November 14, Comber, Ontario
+  stage:
+  - winter

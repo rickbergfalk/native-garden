@@ -1,0 +1,221 @@
+id: helianthus-petiolaris
+scientific_name: Helianthus petiolaris
+dnr_taxon: Helianthus petiolaris subsp. petiolaris
+family: Asteraceae
+common_names:
+- prairie sunflower
+- plains sunflower
+state_native:
+  MN:
+    value: true
+    sources:
+    - mn-dnr-checklist
+native_states:
+  value:
+  - AR
+  - AZ
+  - CA
+  - CO
+  - CT
+  - DC
+  - DE
+  - IA
+  - ID
+  - IL
+  - IN
+  - KS
+  - LA
+  - MA
+  - ME
+  - MI
+  - MN
+  - MO
+  - MT
+  - NC
+  - ND
+  - NE
+  - NJ
+  - NM
+  - NV
+  - NY
+  - OH
+  - OK
+  - OR
+  - PA
+  - SC
+  - SD
+  - TN
+  - TX
+  - UT
+  - VA
+  - WA
+  - WI
+  - WV
+  - WY
+  sources:
+  - kew-wcvp
+introduced_states:
+  value: []
+  sources:
+  - kew-wcvp
+type:
+  value: forb
+  sources:
+  - mn-dnr-checklist
+lifespan:
+  value:
+  - annual
+  sources:
+  - mn-dnr-pollination-guide
+height_in:
+  value:
+    min: 12
+    max: 48
+  sources:
+  - minnesota-wildflowers
+  note: The page's author has not seen it above about 2 ft in Minnesota.
+spread_in: null
+spacing_in: null
+bloom_months:
+  value:
+  - 6
+  - 7
+  - 8
+  - 9
+  sources:
+  - minnesota-wildflowers
+  note: Minnesota Wildflowers says it is common on roadsides in mid to late summer.
+bloom_colors:
+  value:
+  - yellow
+  sources:
+  - minnesota-wildflowers
+sun:
+  value:
+  - full
+  sources:
+  - minnesota-wildflowers
+soil:
+  value:
+  - sand
+  - rocky
+  sources:
+  - minnesota-wildflowers
+  note: Minnesota Wildflowers adds gravelly roadsides.
+moisture:
+  value:
+  - dry
+  sources:
+  - minnesota-wildflowers
+  note: Dry, sandy soil in the wild.
+season:
+  emergence_months: null
+  fruit_months: null
+  fall_color: null
+  winter_form: null
+  years_to_first_bloom:
+    value:
+      min: 1
+      max: 1
+    sources:
+    - mn-dnr-pollination-guide
+wildlife:
+  pollinators: null
+  specialists:
+    value:
+    - Chlosyne gorgone
+    - Ponometia binocula
+    sources:
+    - mn-dnr-pollination-guide
+    note: 'The guide also lists: numerous bee species.'
+  notes: null
+simulation:
+  clonal:
+    value: false
+    sources:
+    - mn-dnr-pollination-guide
+  spread_methods: null
+  aggressiveness: null
+  seed_production: null
+  self_seeding: null
+  ease_from_seed: null
+references:
+  kew-wcvp: https://www.gbif.org/species/206737631
+  mn-dnr-checklist: https://files.dnr.state.mn.us/natural_resources/plants/2026-mn-vascular-plant-checklist.xlsx
+  mn-dnr-pollination-guide: https://files.dnr.state.mn.us/eco/mcbs/pollinators/pollination-guide.xlsx
+  minnesota-wildflowers: https://www.minnesotawildflowers.info/flower/prairie-sunflower
+art_references:
+- url: https://www.inaturalist.org/observations/260779769
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/468379330/large.jpg
+  author: Jared Shorma
+  license: CC BY
+  notes: 'Seedling from above: a few stalked, egg-shaped, gray-green leaves on bare sand. May 29, Rush, Colorado (not near Minnesota)'
+  stage:
+  - young
+- url: https://www.inaturalist.org/observations/392528273
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/719368924/large.jpg
+  author: jlefor
+  license: CC BY-NC
+  notes: 'Small plant with its first flower: blue-green leaves on long stalks. June 16, Billings County, North Dakota'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/301279325
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/542976900/large.jpg
+  author: Brittany Mason
+  license: CC BY-NC
+  notes: 'Whole single plant: an upright leafy stem with hanging, triangular leaves and one flower on top. July 26, Conata, South Dakota'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/88241923
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/145569617/large.jpeg
+  author: mrabenberg
+  license: CC BY-NC
+  notes: 'Flower close up: many pointed yellow rays, and a large red-brown center with a pale middle. July 22, Kidder County, North Dakota'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/382750199
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/700467775/large.jpg
+  author: addisonolson
+  license: CC BY-NC
+  notes: 'Whole bushy plant: many thin branches from the base, gray-green leaves, and flowers all over it. July 18, Medora, North Dakota'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/57874990
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/92353360/large.jpg
+  author: Matthew Thompson
+  license: CC BY-NC
+  notes: 'Large group in bloom: small flowers that face all ways, on long bare stalks. August 28, Coon Rapids, Minnesota'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/192949627
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/338828493/large.jpg
+  author: Peter Jessen
+  license: CC BY-NC
+  notes: 'Whole open plant from the side: pale leaves low down, and nodding flowers, buds and seed heads on long stalks. September 8, Theodore Roosevelt National Park, North Dakota'
+  stage:
+  - bloom
+  - fruit
+- url: https://www.inaturalist.org/observations/36150990
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/57110071/large.jpg
+  author: westp101
+  license: CC BY-NC
+  notes: 'Open plant in fall from below: rising branches, a dark head and one last flower. October 2, Duluth, Minnesota'
+  stage:
+  - bloom
+  - fruit
+  - fall
+- url: https://www.inaturalist.org/observations/137543754
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/234930396/large.jpg
+  author: adminnesota
+  license: CC BY-NC
+  notes: 'Seed heads close up: black centers in pointed green bracts, and an empty tan head. October 4, Duluth, Minnesota'
+  stage:
+  - fruit
+- url: https://www.inaturalist.org/observations/408944947
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/751811540/large.jpg
+  author: Carter Ertel
+  license: CC BY
+  notes: Dying plant with many black heads on thin, dark branches. October 15, Duluth, Minnesota
+  stage:
+  - fruit
+  - fall

@@ -1,0 +1,277 @@
+id: gaillardia-aristata
+scientific_name: Gaillardia aristata
+family: Asteraceae
+common_names:
+- blanketflower
+- common gaillardia
+- Indian blanketflower
+- great blanketflower
+- brown-eyed Susan
+native_states:
+  value:
+  - CO
+  - CT
+  - ID
+  - MA
+  - MN
+  - MT
+  - ND
+  - NH
+  - OR
+  - SD
+  - UT
+  - WA
+  - WY
+  sources:
+  - kew-wcvp
+introduced_states:
+  value:
+  - NY
+  - WI
+  sources:
+  - kew-wcvp
+type:
+  value: forb
+  sources:
+  - usda-plants
+lifespan:
+  value:
+  - perennial
+  sources:
+  - usda-plants
+  - minnesota-wildflowers
+  - ncsu-plant-toolbox
+height_in:
+  value:
+    min: 12
+    max: 36
+  sources:
+  - ncsu-plant-toolbox
+  - minnesota-wildflowers
+  disagreements:
+  - value:
+      min: 26
+      max: 26
+    sources:
+    - usda-plants
+    note: The average height
+  - value:
+      min: 8
+      max: 28
+    sources:
+    - uw-propagation-protocols
+spread_in:
+  value:
+    min: 12
+    max: 24
+  sources:
+  - ncsu-plant-toolbox
+spacing_in:
+  value:
+    min: 12
+    max: 36
+  sources:
+  - ncsu-plant-toolbox
+bloom_months:
+  value:
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  sources:
+  - ncsu-plant-toolbox
+  - minnesota-wildflowers
+  note: The main bloom is in early summer. Some flowers come until fall.
+bloom_colors:
+  value:
+  - yellow
+  - red
+  sources:
+  - ncsu-plant-toolbox
+  - minnesota-wildflowers
+  note: Yellow rays, often with a red base, around a red-brown center. Garden hybrids (Gaillardia x grandiflora) have more red.
+sun:
+  value:
+  - full
+  sources:
+  - usda-plants
+  - ncsu-plant-toolbox
+soil:
+  value:
+  - loam
+  - sand
+  - rocky
+  sources:
+  - ncsu-plant-toolbox
+  note: Good drainage. Its roots can rot in wet soil (USDA).
+moisture:
+  value:
+  - dry
+  sources:
+  - usda-plants
+  note: USDA says dry to medium.
+wildlife:
+  pollinators:
+    value:
+    - bees
+    - butterflies
+    - moths
+    - beetles
+    sources:
+    - ncsu-plant-toolbox
+    - usda-plants
+  specialists:
+    value:
+    - Schinia masoni
+    sources:
+    - usda-plants
+    note: A moth with the colors of the flower. Its caterpillar eats the flowers and young seeds. USDA gives its scientific name only in its list of references. USDA also says that specialist bees use this plant, but it does not name them.
+  notes:
+    value: The Dakota skipper, a threatened butterfly, depends on this and other prairie flowers. It seeds itself freely and can become weedy. The hairs can irritate skin.
+    sources:
+    - minnesota-wildflowers
+    - usda-plants
+    - ncsu-plant-toolbox
+season:
+  emergence_months: null
+  fruit_months:
+    value:
+    - 8
+    - 9
+    sources:
+    - ncsu-plant-toolbox
+    - uw-propagation-protocols
+    note: Late summer. Each head becomes a round, bristly ball.
+  fall_color: null
+  winter_form: null
+  years_to_first_bloom:
+    value:
+      min: 1
+      max: 2
+    sources:
+    - uw-propagation-protocols
+    note: Some plants flower at the end of their first season.
+simulation:
+  clonal:
+    value: false
+    sources:
+    - usda-plants
+    note: It has a taproot.
+  spread_methods:
+    value:
+    - seed_wind
+    estimate: true
+    sources:
+    - minnesota-wildflowers
+    note: The seed is hairy and has papery scales. No source says how it travels.
+  aggressiveness:
+    value: 3
+    estimate: true
+    sources:
+    - usda-plants
+    - ncsu-plant-toolbox
+    note: Both say that it can become weedy, by seed only.
+  seed_production:
+    value: high
+    estimate: true
+    sources:
+    - usda-plants
+    note: USDA says that it can seed itself in abundance.
+  self_seeding:
+    value: 4
+    estimate: true
+    sources:
+    - usda-plants
+    - ncsu-plant-toolbox
+    - uw-propagation-protocols
+    note: It easily seeds itself, and a group lasts mostly through its seedlings.
+  ease_from_seed:
+    value: 5
+    estimate: true
+    sources:
+    - usda-plants
+    note: Easy. The seed needs no cold period.
+references:
+  kew-wcvp: https://www.gbif.org/species/206649414
+  usda-plants: https://plants.usda.gov/DocumentLibrary/plantguide/pdf/pg_gaar.pdf
+  ncsu-plant-toolbox: https://plants.ces.ncsu.edu/plants/gaillardia-aristata/
+  minnesota-wildflowers: https://www.minnesotawildflowers.info/flower/blanketflower
+  uw-propagation-protocols: https://courses.washington.edu/esrm412/protocols/2012/GAAR.pdf
+art_references:
+- url: https://www.inaturalist.org/observations/211140125
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/373334076/large.jpeg
+  author: Eric Watts
+  license: CC BY
+  notes: A clump of gray-green leaves with the first buds. April 28, 2024, Jefferson Park, Denver, CO
+  stage:
+  - spring
+  - bud
+- url: https://www.inaturalist.org/observations/355577616
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/648456902/large.jpg
+  author: Karen Mackintosh
+  license: CC BY-NC
+  notes: A whole small plant in bloom. April 27, 2026, Henderson, CO
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/118865957
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/200877774/large.jpg
+  author: David Martin
+  license: CC BY-NC
+  notes: 'A flower close by: three-toothed yellow rays and a red-brown dome. May 26, 2022, Jefferson County, CO'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/80355050
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/131694391/large.jpg
+  author: Robert Johnson
+  license: CC BY-NC
+  notes: A whole plant with buds, flowers and round heads. May 25, 2021, Lincoln County, WA
+  stage:
+  - bloom
+  - bud
+- url: https://www.inaturalist.org/observations/292187998
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/525783335/large.jpg
+  author: lisamason
+  license: CC BY-NC
+  notes: Flowers and round red heads after the rays drop. June 23, 2025, Lakewood, CO
+  stage:
+  - bloom
+  - fruit
+- url: https://www.inaturalist.org/observations/87601553
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/144446367/large.jpg
+  author: omerpearlman
+  license: CC BY-NC
+  notes: Flowers from the side, with drooping rays and high domes. July 18, 2021, Boulder County, CO
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/129301477
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/219716294/large.jpg
+  author: Levi Cormier
+  license: CC BY-NC
+  notes: A leafy plant with flowers and pale balls. August 3, 2022, Holbrook, ID
+  stage:
+  - bloom
+  - fruit
+- url: https://www.inaturalist.org/observations/129541252
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/220158954/large.jpg
+  author: siteobserve62
+  license: CC BY-NC
+  notes: 'Seed balls close by: gold, brown and silver. August 5, 2022, Pawnee National Grassland, CO'
+  stage:
+  - fruit
+- url: https://www.inaturalist.org/observations/135569437
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/231242872/large.jpg
+  author: Stephen Hornbeck
+  license: CC BY
+  notes: Golden balls on bare stalks. September 17, 2022, Bellvue, CO
+  stage:
+  - fruit
+  - fall
+- url: https://www.inaturalist.org/observations/325783240
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/589910554/large.jpg
+  author: hfeinberg87
+  license: CC BY-NC
+  notes: A green rosette below dry stems, with late flowers. November 9, 2025, The Dalles, OR
+  stage:
+  - fall
+  - bloom

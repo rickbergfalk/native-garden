@@ -1,0 +1,263 @@
+{
+ "format": 1,
+ "name": "Western garden",
+ "place": "open-land",
+ "state": "CA",
+ "note": "An example garden for the West: 35 plants of 8 species. California poppies cover the front in spring, and California fuchsia blooms in late summer and fall. Each plant has the months of its home region. Only plants native to California by Kew's checklist are here, except Rocky Mountain penstemon.",
+ "beds": [
+  {
+   "name": "Bed",
+   "x0_ft": -8,
+   "x1_ft": 8,
+   "z0_ft": -4,
+   "z1_ft": 4
+  }
+ ],
+ "plants": [
+  {
+   "plant": "asclepias-fascicularis",
+   "x_ft": -6.68,
+   "z_ft": -2.69,
+   "seed": 1,
+   "yaw_deg": 189
+  },
+  {
+   "plant": "asclepias-fascicularis",
+   "x_ft": -4.28,
+   "z_ft": -2.71,
+   "seed": 2,
+   "yaw_deg": 297
+  },
+  {
+   "plant": "aquilegia-formosa",
+   "x_ft": -1.93,
+   "z_ft": -2.85,
+   "seed": 3,
+   "yaw_deg": 240
+  },
+  {
+   "plant": "aquilegia-formosa",
+   "x_ft": 0.53,
+   "z_ft": -2.78,
+   "seed": 4,
+   "yaw_deg": 240
+  },
+  {
+   "plant": "penstemon-strictus",
+   "x_ft": 3.21,
+   "z_ft": -2.79,
+   "seed": 5,
+   "yaw_deg": 203
+  },
+  {
+   "plant": "penstemon-strictus",
+   "x_ft": 5.04,
+   "z_ft": -2.9,
+   "seed": 6,
+   "yaw_deg": 325
+  },
+  {
+   "plant": "penstemon-strictus",
+   "x_ft": 6.7,
+   "z_ft": -2.67,
+   "seed": 7,
+   "yaw_deg": 199
+  },
+  {
+   "plant": "epilobium-canum",
+   "x_ft": -6.23,
+   "z_ft": -0.15,
+   "seed": 8,
+   "yaw_deg": 32
+  },
+  {
+   "plant": "epilobium-canum",
+   "x_ft": -3.5,
+   "z_ft": -0.06,
+   "seed": 9,
+   "yaw_deg": 21
+  },
+  {
+   "plant": "linum-lewisii",
+   "x_ft": -0.86,
+   "z_ft": -0.44,
+   "seed": 10,
+   "yaw_deg": 137
+  },
+  {
+   "plant": "linum-lewisii",
+   "x_ft": 1.79,
+   "z_ft": -0.23,
+   "seed": 11,
+   "yaw_deg": 198
+  },
+  {
+   "plant": "linum-lewisii",
+   "x_ft": 4.46,
+   "z_ft": -0.17,
+   "seed": 12,
+   "yaw_deg": 202
+  },
+  {
+   "plant": "epilobium-canum",
+   "x_ft": 6.67,
+   "z_ft": -0.18,
+   "seed": 13,
+   "yaw_deg": 68
+  },
+  {
+   "plant": "camassia-quamash",
+   "x_ft": -2.09,
+   "z_ft": -1.62,
+   "seed": 14,
+   "yaw_deg": 69
+  },
+  {
+   "plant": "camassia-quamash",
+   "x_ft": -1.1,
+   "z_ft": -1.57,
+   "seed": 15,
+   "yaw_deg": 344
+  },
+  {
+   "plant": "camassia-quamash",
+   "x_ft": -0.02,
+   "z_ft": -1.46,
+   "seed": 16,
+   "yaw_deg": 154
+  },
+  {
+   "plant": "camassia-quamash",
+   "x_ft": 1.08,
+   "z_ft": -1.4,
+   "seed": 17,
+   "yaw_deg": 293
+  },
+  {
+   "plant": "camassia-quamash",
+   "x_ft": 2.16,
+   "z_ft": -1.47,
+   "seed": 18,
+   "yaw_deg": 299
+  },
+  {
+   "plant": "sisyrinchium-bellum",
+   "x_ft": -7.08,
+   "z_ft": 1.55,
+   "seed": 19,
+   "yaw_deg": 14
+  },
+  {
+   "plant": "sisyrinchium-bellum",
+   "x_ft": -5.59,
+   "z_ft": 1.75,
+   "seed": 20,
+   "yaw_deg": 343
+  },
+  {
+   "plant": "sisyrinchium-bellum",
+   "x_ft": -4.34,
+   "z_ft": 1.66,
+   "seed": 21,
+   "yaw_deg": 167
+  },
+  {
+   "plant": "sisyrinchium-bellum",
+   "x_ft": -2.96,
+   "z_ft": 1.72,
+   "seed": 22,
+   "yaw_deg": 291
+  },
+  {
+   "plant": "sisyrinchium-bellum",
+   "x_ft": -1.92,
+   "z_ft": 1.65,
+   "seed": 23,
+   "yaw_deg": 324
+  },
+  {
+   "plant": "sisyrinchium-bellum",
+   "x_ft": -0.4,
+   "z_ft": 1.62,
+   "seed": 24,
+   "yaw_deg": 145
+  },
+  {
+   "plant": "sisyrinchium-bellum",
+   "x_ft": 2.49,
+   "z_ft": 1.69,
+   "seed": 25,
+   "yaw_deg": 327
+  },
+  {
+   "plant": "sisyrinchium-bellum",
+   "x_ft": 4.05,
+   "z_ft": 1.58,
+   "seed": 26,
+   "yaw_deg": 34
+  },
+  {
+   "plant": "sisyrinchium-bellum",
+   "x_ft": 5.17,
+   "z_ft": 1.6,
+   "seed": 27,
+   "yaw_deg": 150
+  },
+  {
+   "plant": "sisyrinchium-bellum",
+   "x_ft": 6.48,
+   "z_ft": 1.67,
+   "seed": 28,
+   "yaw_deg": 60
+  },
+  {
+   "plant": "eschscholzia-californica",
+   "x_ft": -6.74,
+   "z_ft": 3.03,
+   "seed": 29,
+   "yaw_deg": 23
+  },
+  {
+   "plant": "eschscholzia-californica",
+   "x_ft": -4.44,
+   "z_ft": 3.03,
+   "seed": 30,
+   "yaw_deg": 282
+  },
+  {
+   "plant": "eschscholzia-californica",
+   "x_ft": -2.09,
+   "z_ft": 3.14,
+   "seed": 31,
+   "yaw_deg": 258
+  },
+  {
+   "plant": "eschscholzia-californica",
+   "x_ft": -0.08,
+   "z_ft": 2.86,
+   "seed": 32,
+   "yaw_deg": 3
+  },
+  {
+   "plant": "eschscholzia-californica",
+   "x_ft": 2.07,
+   "z_ft": 3.03,
+   "seed": 33,
+   "yaw_deg": 16
+  },
+  {
+   "plant": "eschscholzia-californica",
+   "x_ft": 4.53,
+   "z_ft": 3.14,
+   "seed": 34,
+   "yaw_deg": 149
+  },
+  {
+   "plant": "eschscholzia-californica",
+   "x_ft": 6.63,
+   "z_ft": 2.9,
+   "seed": 35,
+   "yaw_deg": 21
+  }
+ ]
+}

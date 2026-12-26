@@ -1,0 +1,233 @@
+id: festuca-idahoensis
+scientific_name: Festuca idahoensis
+family: Poaceae
+common_names:
+- Idaho fescue
+- bluebunch fescue
+native_states:
+  value:
+  - AZ
+  - CA
+  - CO
+  - ID
+  - MT
+  - NM
+  - NV
+  - OR
+  - SD
+  - UT
+  - WA
+  - WY
+  sources:
+  - kew-wcvp
+introduced_states:
+  value: []
+  sources:
+  - kew-wcvp
+type:
+  value: grass
+  sources:
+  - usda-plants
+lifespan:
+  value:
+  - perennial
+  sources:
+  - usda-plants
+  - uw-propagation-protocols
+height_in:
+  value:
+    min: 12
+    max: 39
+  sources:
+  - usda-plants
+  - uw-propagation-protocols
+  note: With the seed heads. The leaves are 2 to 10 in long.
+spread_in: null
+spacing_in:
+  value:
+    min: 8
+    max: 10
+  sources:
+  - uw-propagation-protocols
+  note: From a page about Roemer's fescue, a close relative that was once a subspecies of this grass.
+bloom_months:
+  value:
+  - 6
+  sources:
+  - usda-plants
+  note: Read from USDA's 'early summer'.
+bloom_colors:
+  value:
+  - yellow
+  sources:
+  - usda-plants
+  note: The heads are gray-green, then tan, in the photos.
+sun:
+  value:
+  - full
+  - part
+  sources:
+  - usda-plants
+  - uw-propagation-protocols
+  note: USDA says that it stands some shade.
+soil:
+  value:
+  - loam
+  - sand
+  - rocky
+  sources:
+  - usda-plants
+  note: Silt loam to sandy loam (USDA). Good drainage.
+moisture:
+  value:
+  - dry
+  sources:
+  - usda-plants
+wildlife:
+  pollinators: null
+  specialists: null
+  notes:
+    value: Elk, deer and other grazers eat it, also in winter. The caterpillar of the Sonora skipper eats it. Its dense roots hold soil.
+    sources:
+    - usda-plants
+season:
+  emergence_months:
+    value:
+    - 3
+    - 4
+    sources:
+    - usda-plants
+    note: The start of new growth.
+  fruit_months:
+    value:
+    - 7
+    sources:
+    - uw-propagation-protocols
+    - usda-plants
+    note: Midsummer.
+  fall_color: null
+  winter_form: null
+  years_to_first_bloom:
+    value:
+      min: 2
+      max: 3
+    sources:
+    - usda-plants
+    note: USDA says no seed in the first year, and a little in the second.
+simulation:
+  clonal:
+    value: false
+    sources:
+    - usda-plants
+    note: It grows in bunches. New shoots stay in the bunch.
+  spread_methods:
+    value:
+    - seed_gravity
+    estimate: true
+    sources:
+    - usda-plants
+    note: It spreads by seed. No source says how the seed travels.
+  aggressiveness:
+    value: 1
+    estimate: true
+    sources:
+    - usda-plants
+    note: Seedlings are weak against other plants. Grown plants are strong.
+  seed_production:
+    value: low
+    sources:
+    - usda-plants
+  self_seeding:
+    value: 2
+    estimate: true
+    sources:
+    - usda-plants
+    note: No source says how freely it seeds itself. It makes few seeds, and its seedlings are weak.
+  ease_from_seed:
+    value: 3
+    estimate: true
+    sources:
+    - usda-plants
+    - uw-propagation-protocols
+    note: It needs no treatment (University of Washington), but not many seeds come up, and a stand takes years (USDA).
+references:
+  kew-wcvp: https://www.gbif.org/species/207587145
+  usda-plants: https://plants.usda.gov/DocumentLibrary/plantguide/pdf/pg_feid.pdf
+  uw-propagation-protocols: https://courses.washington.edu/esrm412/protocols/2011/FEID.pdf
+art_references:
+- url: https://www.inaturalist.org/observations/204649473
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/361753276/large.jpg
+  author: krissquirrely
+  license: CC BY-NC
+  notes: A round, green tuft with straw blades. March 30, 2024, Goldendale, WA
+  stage:
+  - spring
+- url: https://www.inaturalist.org/observations/46279001
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/73395405/large.jpg
+  author: Lucky Peak State Park
+  license: CC BY-NC
+  notes: Narrow heads close by. May 17, 2020, Boise County, ID
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/329939437
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/598177181/large.jpg
+  author: Matt Berger
+  license: CC BY
+  notes: A blue-green tuft with the first stems. May 29, 2025, Washoe County, NV
+  stage:
+  - spring
+  - bloom
+- url: https://www.inaturalist.org/observations/285196137
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/512596696/large.jpg
+  author: Deniz Wilson
+  license: CC BY
+  notes: Blue-green blades close by. May 29, 2025, Elko County, NV
+  stage:
+  - spring
+- url: https://www.inaturalist.org/observations/18384896
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/28098617/large.jpeg
+  author: Barbara L. Wilson
+  license: CC BY-NC
+  notes: Many straight, tan stems above a tuft. June 17, 2012, Crook County, OR
+  stage:
+  - fruit
+  - summer
+- url: https://www.inaturalist.org/observations/340695219
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/620041443/large.jpg
+  author: olsh10
+  license: CC BY-NC
+  notes: A blue tuft from above. August 7, 2025, Deschutes National Forest, OR
+  stage:
+  - summer
+- url: https://www.inaturalist.org/observations/315755562
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/570440440/large.jpg
+  author: deathcap
+  license: CC BY-NC
+  notes: Straw stems above a green tuft. September 9, 2025, Lake County, OR
+  stage:
+  - fruit
+  - fall
+- url: https://www.inaturalist.org/observations/186075335
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/325098789/large.jpeg
+  author: thurmanjohnson
+  license: CC BY-NC
+  notes: A whole green tuft with thin, tan stems far above it. October 3, 2023, Colville, WA
+  stage:
+  - fall
+  - fruit
+- url: https://www.inaturalist.org/observations/192512182
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/337966510/large.jpeg
+  author: thurmanjohnson
+  license: CC BY-NC
+  notes: 'A tuft from above: green in the middle and straw outside. November 28, 2023, Colville, WA'
+  stage:
+  - fall
+  - winter
+- url: https://www.inaturalist.org/observations/95035394
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/157723619/large.jpg
+  author: Matt Lavin
+  license: CC BY
+  notes: A whole straw-colored plant with tall stems. December 25, 2003, Boise, ID
+  stage:
+  - winter
+  - fruit

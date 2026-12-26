@@ -1,0 +1,266 @@
+id: symphyotrichum-laeve
+scientific_name: Symphyotrichum laeve
+dnr_taxon: Symphyotrichum laeve
+synonyms:
+- Aster laevis
+family: Asteraceae
+common_names:
+- smooth blue aster
+state_native:
+  MN:
+    value: true
+    sources:
+    - mn-dnr-checklist
+native_states:
+  value:
+  - AL
+  - AR
+  - CA
+  - CO
+  - CT
+  - DC
+  - DE
+  - FL
+  - GA
+  - IA
+  - ID
+  - IL
+  - IN
+  - KS
+  - KY
+  - LA
+  - MA
+  - MD
+  - ME
+  - MI
+  - MN
+  - MO
+  - MS
+  - MT
+  - NC
+  - ND
+  - NE
+  - NH
+  - NJ
+  - NM
+  - NV
+  - NY
+  - OH
+  - OR
+  - PA
+  - RI
+  - SC
+  - SD
+  - TN
+  - TX
+  - UT
+  - VA
+  - VT
+  - WA
+  - WI
+  - WV
+  - WY
+  sources:
+  - kew-wcvp
+introduced_states:
+  value: []
+  sources:
+  - kew-wcvp
+type:
+  value: forb
+  sources:
+  - mn-dnr-checklist
+lifespan:
+  value:
+  - perennial
+  sources:
+  - mn-dnr-checklist
+height_in:
+  value:
+    min: 12
+    max: 36
+  sources:
+  - minnesota-wildflowers
+  disagreements:
+  - value:
+      min: 24
+      max: 48
+    sources:
+    - ncsu-plant-toolbox
+spread_in:
+  value:
+    min: 24
+    max: 48
+  sources:
+  - ncsu-plant-toolbox
+spacing_in: null
+bloom_months:
+  value:
+  - 8
+  - 9
+  - 10
+  sources:
+  - minnesota-wildflowers
+bloom_colors:
+  value:
+  - blue
+  - purple
+  sources:
+  - minnesota-wildflowers
+  note: Light blue-violet or lavender, and rarely white, with yellow centers that turn red.
+sun:
+  value:
+  - full
+  - part
+  sources:
+  - ncsu-plant-toolbox
+  disagreements:
+  - value:
+    - full
+    sources:
+    - minnesota-wildflowers
+soil: null
+moisture:
+  value:
+  - dry
+  - medium
+  sources:
+  - ncsu-plant-toolbox
+  disagreements:
+  - value:
+    - dry
+    sources:
+    - minnesota-wildflowers
+wildlife:
+  pollinators:
+    value:
+    - bees
+    - butterflies
+    - flies
+    sources:
+    - ncsu-plant-toolbox
+  specialists:
+    value: []
+    sources:
+    - mn-dnr-pollination-guide
+    note: 'The guide also lists: Numerous bee species.'
+  notes:
+    value: A late source of nectar. Host plant of the pearl crescent. Songbirds and small mammals eat the seeds.
+    sources:
+    - ncsu-plant-toolbox
+season:
+  emergence_months: null
+  fruit_months:
+    value:
+    - 10
+    - 11
+    sources:
+    - ncsu-plant-toolbox
+    - eiu-prairie-plants
+    note: NC State gives October to November. Eastern Illinois University gives October.
+  fall_color: null
+  winter_form: null
+  years_to_first_bloom: null
+simulation:
+  clonal:
+    value: true
+    sources:
+    - mn-dnr-pollination-guide
+  spread_methods: null
+  aggressiveness:
+    value: 2
+    estimate: true
+    sources:
+    - ncsu-plant-toolbox
+  seed_production:
+    value: high
+    estimate: true
+    sources:
+    - ncsu-plant-toolbox
+    note: Estimated from easy self-seeding and many flower heads.
+  self_seeding:
+    value: 4
+    estimate: true
+    sources:
+    - ncsu-plant-toolbox
+  ease_from_seed: null
+references:
+  kew-wcvp: https://www.gbif.org/species/206656426
+  mn-dnr-checklist: https://files.dnr.state.mn.us/natural_resources/plants/2026-mn-vascular-plant-checklist.xlsx
+  mn-dnr-pollination-guide: https://files.dnr.state.mn.us/eco/mcbs/pollinators/pollination-guide.xlsx
+  minnesota-wildflowers: https://www.minnesotawildflowers.info/flower/smooth-blue-aster
+  ncsu-plant-toolbox: https://plants.ces.ncsu.edu/plants/symphyotrichum-laeve/
+  eiu-prairie-plants: https://castle.eiu.edu/prairie/astelaev.htm
+art_references:
+- url: https://www.inaturalist.org/observations/80560027
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/132052521/large.jpeg
+  author: Davis Harder
+  license: CC BY-NC
+  notes: 'Low rosette: smooth, blue-green, oval leaves on stalks. May 27, Midway Township, Minnesota'
+  stage:
+  - spring
+- url: https://www.inaturalist.org/observations/288304418
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/518397471/large.jpg
+  author: cwarneke
+  license: CC0
+  notes: 'Young stem from above: broad, pointed, waxy leaves with a pink edge. June 7, Dane, Wisconsin'
+  stage:
+  - spring
+- url: https://www.inaturalist.org/observations/54992620
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/87535869/large.jpg
+  author: aarongunnar
+  license: CC BY
+  notes: 'Tall stem before bloom: slender and upright, with leaves that hug it and thin side branches near the top. July 31, Jefferson County, Wisconsin'
+  stage:
+  - bud
+- url: https://www.inaturalist.org/observations/56815710
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/90569802/large.jpg
+  author: J.T.
+  license: CC BY-NC
+  notes: 'Open spray in bud: stiff, rising branches with many green buds and the first lavender flowers. August 17, Luverne, Minnesota'
+  stage:
+  - bud
+  - bloom
+- url: https://www.inaturalist.org/observations/32535371
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/51039404/large.jpg
+  author: Mary Nodulman
+  license: CC BY-NC
+  notes: 'Many lavender flowers close up: narrow rays, with yellow centers and older red ones. September 11, Eden, Wisconsin'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/194235390
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/341368344/large.jpg
+  author: Lane Keller
+  license: CC BY-NC
+  notes: 'Flower cluster: pale lavender-blue flowers with gaps between the rays. September 16, Bagley, Minnesota'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/246192076
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/439456031/large.jpeg
+  author: gj
+  license: CC BY-NC
+  notes: 'Whole plant: a narrow column of lavender-blue flower groups with gaps between them. October 7, Westchester, Illinois'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/320775587
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/580026979/large.jpg
+  author: flwrs4evr
+  license: CC BY-NC
+  notes: Smooth leaves that clasp a purple stem and turn pink at the edges, with white seed fluff. October 13, Woodbury, Minnesota
+  stage:
+  - fruit
+  - fall
+- url: https://www.inaturalist.org/observations/18068501
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/27625684/large.jpeg
+  author: Mark Nofsinger
+  license: CC BY-NC
+  notes: Late plant with dark red leaves and stem under a small spray of pale flowers. November 3, Madison, Wisconsin
+  stage:
+  - fall
+- url: https://www.inaturalist.org/observations/413222558
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/760494175/large.jpg
+  author: Emery
+  license: CC BY-NC
+  notes: Loose groups of small tan fluffy seed heads over brown and pink leaves. November 3, Batavia, Illinois
+  stage:
+  - fruit

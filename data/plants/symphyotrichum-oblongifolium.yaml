@@ -1,0 +1,266 @@
+id: symphyotrichum-oblongifolium
+scientific_name: Symphyotrichum oblongifolium
+dnr_taxon: Symphyotrichum oblongifolium
+synonyms:
+- Aster oblongifolius
+family: Asteraceae
+common_names:
+- aromatic aster
+- fall aster
+state_native:
+  MN:
+    value: true
+    sources:
+    - mn-dnr-checklist
+native_states:
+  value:
+  - AL
+  - AR
+  - CO
+  - IA
+  - IL
+  - IN
+  - KS
+  - KY
+  - MD
+  - MN
+  - MO
+  - MS
+  - MT
+  - NC
+  - ND
+  - NE
+  - NM
+  - OH
+  - OK
+  - PA
+  - SD
+  - TN
+  - TX
+  - VA
+  - WI
+  - WV
+  - WY
+  sources:
+  - kew-wcvp
+introduced_states:
+  value: []
+  sources:
+  - kew-wcvp
+type:
+  value: forb
+  sources:
+  - mn-dnr-checklist
+lifespan:
+  value:
+  - perennial
+  sources:
+  - mn-dnr-checklist
+height_in:
+  value:
+    min: 12
+    max: 24
+  sources:
+  - minnesota-wildflowers
+  disagreements:
+  - value:
+      min: 12
+      max: 36
+    sources:
+    - ncsu-plant-toolbox
+    - usda-plants
+spread_in:
+  value:
+    min: 12
+    max: 36
+  sources:
+  - ncsu-plant-toolbox
+spacing_in: null
+bloom_months:
+  value:
+  - 9
+  - 10
+  sources:
+  - minnesota-wildflowers
+  disagreements:
+  - value:
+    - 9
+    - 10
+    - 11
+    sources:
+    - usda-plants
+bloom_colors:
+  value:
+  - purple
+  - blue
+  sources:
+  - minnesota-wildflowers
+  note: Lavender to deep violet or blue-violet rays. The yellow center turns reddish with age (Minnesota Wildflowers).
+sun:
+  value:
+  - full
+  sources:
+  - minnesota-wildflowers
+  - ncsu-plant-toolbox
+  disagreements:
+  - value:
+    - full
+    - part
+    sources:
+    - usda-plants
+soil: null
+moisture:
+  value:
+  - dry
+  - medium
+  sources:
+  - usda-plants
+  - ncsu-plant-toolbox
+  note: USDA says moist to dry soil that drains well.
+  disagreements:
+  - value:
+    - dry
+    sources:
+    - minnesota-wildflowers
+    note: wild habitat
+season:
+  emergence_months: null
+  fruit_months:
+    value:
+    - 10
+    - 11
+    sources:
+    - ncsu-plant-toolbox
+    - usda-plants
+    note: NC State gives October to November. The USDA fact sheet says to collect seed in late fall.
+  fall_color: null
+  winter_form: null
+  years_to_first_bloom: null
+wildlife:
+  pollinators:
+    value:
+    - bees
+    - butterflies
+    sources:
+    - usda-plants
+    note: Long-tongued and short-tongued bees, small to medium butterflies and skippers. One of the last flowers of the year for them.
+  specialists:
+    value:
+    - Schinia septentrionalis
+    sources:
+    - mn-dnr-pollination-guide
+    note: 'The guide also lists: Numerous bee species.'
+  notes:
+    value: Silvery checkerspot and many moth caterpillars feed on asters. Wild turkeys eat some seeds and leaves. NC State says deer and rabbits mostly leave it alone.
+    sources:
+    - usda-plants
+    - ncsu-plant-toolbox
+simulation:
+  clonal:
+    value: true
+    sources:
+    - mn-dnr-pollination-guide
+  spread_methods:
+    value:
+    - rhizome
+    - seed_wind
+    sources:
+    - minnesota-wildflowers
+    note: The USDA fact sheet and NC State say stolons, not rhizomes.
+    disagreements:
+    - value:
+      - stolon
+      - seed_wind
+      sources:
+      - ncsu-plant-toolbox
+  aggressiveness:
+    value: 3
+    estimate: true
+    sources:
+    - illinois-extension
+  seed_production: null
+  self_seeding: null
+  ease_from_seed: null
+references:
+  kew-wcvp: https://www.gbif.org/species/206655333
+  mn-dnr-checklist: https://files.dnr.state.mn.us/natural_resources/plants/2026-mn-vascular-plant-checklist.xlsx
+  mn-dnr-pollination-guide: https://files.dnr.state.mn.us/eco/mcbs/pollinators/pollination-guide.xlsx
+  minnesota-wildflowers: https://www.minnesotawildflowers.info/flower/aromatic-aster
+  usda-plants: https://plants.usda.gov/DocumentLibrary/factsheet/pdf/fs_syob.pdf
+  ncsu-plant-toolbox: https://plants.ces.ncsu.edu/plants/symphyotrichum-oblongifolium/
+  illinois-extension: https://extension.illinois.edu/blogs/garden-scoop/2025-11-18-late-season-standouts
+art_references:
+- url: https://www.inaturalist.org/observations/273411313
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/491746407/large.jpeg
+  author: Bobby Jean Avery-Kimball
+  license: CC BY-NC
+  notes: Spring shoots with soft, gray-green leaves. April 25, Indiana
+  stage:
+  - spring
+- url: https://www.inaturalist.org/observations/218119192
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/385942799/large.jpg
+  author: Dustin Schroer
+  license: CC BY-NC
+  notes: A dense, leafy mound of fine branches. May 25, Kansas City, Missouri. It can be planted. Used for habit only
+  stage:
+  - spring
+- url: https://www.inaturalist.org/observations/67325285
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/108748398/large.jpeg
+  author: Angus Mossman
+  license: CC BY-NC
+  notes: A green bud close up, with bracts that spread, and small, narrow leaves. August 30, Sauk County, Wisconsin
+  stage:
+  - bud
+- url: https://www.inaturalist.org/observations/98699156
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/166730076/large.jpeg
+  author: penguingirl134
+  license: CC BY-NC
+  notes: Blue-violet daisies and spiky green buds over fine leaves. October 19, Seward. It grows at pavement and can be planted
+  stage:
+  - bud
+  - bloom
+- url: https://www.inaturalist.org/observations/140109609
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/239781543/large.jpg
+  author: abdullahraja
+  license: CC BY-NC
+  notes: Many pale blue-violet heads with red-brown centers on thin branches. October 26, Virginia
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/414448826
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/762969607/large.jpg
+  author: Alyssa Crawford
+  license: CC BY-NC
+  notes: A rounded, bushy plant with many small heads, late in the bloom. November 12, Kansas. It grows at a building and can be a cultivar. Used for habit only, not color
+  stage:
+  - bloom
+  - fruit
+- url: https://www.inaturalist.org/observations/30777167
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/48102601/large.jpeg
+  author: Lisa
+  license: CC BY-NC
+  notes: 'A closed carpet of lavender heads: fresh, reddened and curled. November 5, Missouri'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/65276889
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/105034770/large.jpg
+  author: jasonfosterwi
+  license: CC BY-NC
+  notes: Seed heads with tan fluff, wilted blue rays and gray-green leaves. November 4, Devil's Lake, Wisconsin
+  stage:
+  - fruit
+  - fall
+- url: https://www.inaturalist.org/observations/191306461
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/335571273/large.jpg
+  author: Jeff Steele
+  license: CC BY-NC
+  notes: Dry, tan twigs with small leaves and fluffy heads. November 17, Madison, Wisconsin
+  stage:
+  - fruit
+  - winter
+- url: https://www.inaturalist.org/observations/194696623
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/342305061/large.jpg
+  author: Nathan Aaron
+  license: CC BY
+  notes: 'Whole plant in winter: a vase of thin brown stems with dry heads. December 23, Missouri'
+  stage:
+  - winter

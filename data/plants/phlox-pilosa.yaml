@@ -1,0 +1,266 @@
+id: phlox-pilosa
+scientific_name: Phlox pilosa
+dnr_taxon: Phlox pilosa var. fulgida
+family: Polemoniaceae
+common_names:
+- prairie phlox
+- downy phlox
+state_native:
+  MN:
+    value: true
+    sources:
+    - mn-dnr-checklist
+native_states:
+  value:
+  - AL
+  - AR
+  - CT
+  - DC
+  - DE
+  - FL
+  - GA
+  - IA
+  - IL
+  - IN
+  - KS
+  - KY
+  - LA
+  - MD
+  - MI
+  - MN
+  - MO
+  - MS
+  - NC
+  - ND
+  - NE
+  - NJ
+  - NY
+  - OH
+  - OK
+  - PA
+  - SC
+  - SD
+  - TN
+  - TX
+  - VA
+  - WI
+  - WV
+  sources:
+  - kew-wcvp
+introduced_states:
+  value: []
+  sources:
+  - kew-wcvp
+type:
+  value: forb
+  sources:
+  - mn-dnr-checklist
+lifespan:
+  value:
+  - perennial
+  sources:
+  - mn-dnr-pollination-guide
+height_in:
+  value:
+    min: 6
+    max: 24
+  sources:
+  - minnesota-wildflowers
+  disagreements:
+  - value:
+      min: 12
+      max: 24
+    sources:
+    - ncsu-plant-toolbox
+    - mn-bwsr
+spread_in:
+  value:
+    min: 12
+    max: 18
+  sources:
+  - ncsu-plant-toolbox
+spacing_in: null
+bloom_months:
+  value:
+  - 5
+  - 6
+  - 7
+  sources:
+  - minnesota-wildflowers
+  - mn-bwsr
+bloom_colors:
+  value:
+  - pink
+  - purple
+  sources:
+  - minnesota-wildflowers
+  - mn-bwsr
+  note: Pink to lavender, and seldom white. There is often a darker spot at the base of each lobe.
+  disagreements:
+  - value:
+    - white
+    - pink
+    - purple
+    sources:
+    - ncsu-plant-toolbox
+sun:
+  value:
+  - full
+  - part
+  sources:
+  - minnesota-wildflowers
+  - ncsu-plant-toolbox
+  - mn-bwsr
+soil: null
+moisture:
+  value:
+  - dry
+  - medium
+  sources:
+  - ncsu-plant-toolbox
+  disagreements:
+  - value:
+    - dry
+    sources:
+    - minnesota-wildflowers
+wildlife:
+  pollinators:
+    value:
+    - butterflies
+    - bees
+    - moths
+    - flies
+    sources:
+    - mn-bwsr
+    note: Long-tongued bees, butterflies and skippers matter most, because the nectar is deep in the tube. The flies are bee flies.
+  specialists:
+    value:
+    - Schinia indiana
+    sources:
+    - mn-dnr-pollination-guide
+  notes:
+    value: The caterpillars of the phlox flower moth eat the flowers and the young seeds. Rabbits, deer, groundhogs and livestock eat the plant, so young plants need protection.
+    sources:
+    - mn-bwsr
+season:
+  emergence_months: null
+  fruit_months:
+    value:
+    - 6
+    - 7
+    - 8
+    sources:
+    - ncsu-plant-toolbox
+    note: It says summer, which is read here as June to August.
+  fall_color: null
+  winter_form: null
+  years_to_first_bloom: null
+simulation:
+  clonal:
+    value: true
+    sources:
+    - ncsu-plant-toolbox
+    note: They say that rhizomes make the clump.
+    disagreements:
+    - value: false
+      sources:
+      - mn-dnr-pollination-guide
+  spread_methods:
+    value:
+    - rhizome
+    - seed_explosive
+    sources:
+    - minnesota-wildflowers
+    - ncsu-plant-toolbox
+    note: Minnesota Wildflowers says that the ripe capsules throw the seeds several feet.
+  aggressiveness:
+    value: 2
+    estimate: true
+    sources:
+    - ncsu-plant-toolbox
+    note: NC State says that it takes a medium amount of care to stop it from spreading.
+  seed_production: null
+  self_seeding:
+    value: 2
+    estimate: true
+    sources:
+    - minnesota-wildflowers
+    note: No source says how freely it seeds itself. The capsules throw the seeds, but the seeds are hard to germinate.
+  ease_from_seed:
+    value: 2
+    estimate: true
+    sources:
+    - mn-bwsr
+    note: It says that the seed may be difficult or slow.
+references:
+  kew-wcvp: https://www.gbif.org/species/207518896
+  mn-dnr-checklist: https://files.dnr.state.mn.us/natural_resources/plants/2026-mn-vascular-plant-checklist.xlsx
+  mn-dnr-pollination-guide: https://files.dnr.state.mn.us/eco/mcbs/pollinators/pollination-guide.xlsx
+  minnesota-wildflowers: https://www.minnesotawildflowers.info/flower/prairie-phlox
+  ncsu-plant-toolbox: https://plants.ces.ncsu.edu/plants/phlox-pilosa/
+  mn-bwsr: https://bwsr.state.mn.us/sites/default/files/2018-12/FeaturedPlant-May-2018-PrairiePhlox-FINAL.pdf
+art_references:
+- url: https://www.inaturalist.org/observations/198482957
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/349846508/large.jpg
+  author: Theo Witsell
+  license: CC BY-NC
+  notes: A low, wide clump with many small, flat pink clusters above dense green leaves. May 5, Arkansas
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/285171967
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/512563611/large.jpg
+  author: Elizabeth Axley
+  license: CC BY
+  notes: 'One loose cluster from the side: long, thin tubes, open flowers and pointed buds. May 29, Arkdale, Wisconsin'
+  stage:
+  - bud
+  - bloom
+- url: https://www.inaturalist.org/observations/165517462
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/286521342/large.jpg
+  author: alucy
+  license: CC BY-NC
+  notes: Several stems with pale lavender, almost white clusters. June 4, Hastings, Minnesota
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/290817720
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/523195102/large.jpg
+  author: colecreeps
+  license: CC BY-NC
+  notes: Pink, domed clusters among tall grass, from the side. June 18, Mapleton, Minnesota
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/83681292
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/137457556/large.jpeg
+  author: Samuel A Schmid, PhD, PWS
+  license: CC BY
+  notes: 'A full cluster close up: five broad, overlapping lobes, deep pink, with a darker eye. June 19, Kasota, Minnesota'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/389679983
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/713814663/large.jpg
+  author: Bria Abeles-Allison
+  license: CC BY
+  notes: A stem after bloom, with narrow green leaves and a dry, tan head. August 4, Empire, Minnesota
+  stage:
+  - fruit
+- url: https://www.inaturalist.org/observations/393188253
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/720655742/large.jpg
+  author: mac7mn
+  license: CC BY-NC
+  notes: Pale, papery seed heads that still stand above green leaves. August 18, Chippewa County, Minnesota
+  stage:
+  - fruit
+- url: https://www.inaturalist.org/observations/408809165
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/751540358/large.jpg
+  author: Paul Marcum
+  license: CC BY-NC
+  notes: 'Late leaves: narrow, stiff and still gray-green. October 16, Farina, Illinois'
+  stage:
+  - fall
+- url: https://www.inaturalist.org/observations/411093938
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/756198115/large.jpg
+  author: dafoley
+  license: CC BY-NC
+  notes: A bleached, star-like seed head beside green leaf tufts. October 26, Eyota, Minnesota
+  stage:
+  - fall

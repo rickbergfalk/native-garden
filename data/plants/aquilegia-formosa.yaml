@@ -1,0 +1,248 @@
+id: aquilegia-formosa
+scientific_name: Aquilegia formosa
+synonyms:
+- Aquilegia fosteri
+- Aquilegia mohavensis
+- Aquilegia shockleyi
+family: Ranunculaceae
+common_names:
+- western columbine
+- red columbine
+- crimson columbine
+native_states:
+  value:
+  - AK
+  - CA
+  - ID
+  - MT
+  - NV
+  - OR
+  - UT
+  - WA
+  - WY
+  sources:
+  - kew-wcvp
+introduced_states:
+  value: []
+  sources:
+  - kew-wcvp
+type:
+  value: forb
+  sources:
+  - uw-propagation-protocols
+lifespan:
+  value:
+  - perennial
+  sources:
+  - uw-propagation-protocols
+  - conservation-garden-park
+  note: One protocol of the University of Washington calls it short-lived. It seeds itself.
+height_in:
+  value:
+    min: 24
+    max: 36
+  sources:
+  - conservation-garden-park
+  disagreements:
+  - value:
+      min: 12
+      max: 36
+    sources:
+    - uw-propagation-protocols
+spread_in:
+  value:
+    min: 8
+    max: 18
+  sources:
+  - uw-propagation-protocols
+  disagreements:
+  - value:
+      min: 18
+      max: 18
+    sources:
+    - conservation-garden-park
+spacing_in:
+  value:
+    min: 18
+    max: 24
+  sources:
+  - uw-propagation-protocols
+bloom_months:
+  value:
+  - 5
+  - 6
+  sources:
+  - conservation-garden-park
+  note: In a garden near Salt Lake City, Utah. It is probably later at high elevations.
+bloom_colors:
+  value:
+  - red
+  - yellow
+  sources:
+  - uw-propagation-protocols
+  disagreements:
+  - value:
+    - red
+    - yellow
+    - orange
+    sources:
+    - conservation-garden-park
+sun:
+  value:
+  - full
+  - part
+  sources:
+  - uw-propagation-protocols
+  disagreements:
+  - value:
+    - full
+    - part
+    - shade
+    sources:
+    - conservation-garden-park
+soil:
+  value:
+  - loam
+  - sand
+  - rocky
+  sources:
+  - uw-propagation-protocols
+  note: Moist, rocky soil, with a medium to coarse texture. It also grows in poor soil.
+moisture:
+  value:
+  - medium
+  sources:
+  - uw-propagation-protocols
+  - conservation-garden-park
+wildlife:
+  pollinators:
+    value:
+    - hummingbirds
+    - bees
+    - butterflies
+    - moths
+    sources:
+    - uw-propagation-protocols
+  specialists: null
+  notes:
+    value: Songbirds, such as juncos and song sparrows, eat the seeds. Deer mostly leave it alone. It crosses easily with other columbines, so its seedlings near garden columbines can look different.
+    sources:
+    - uw-propagation-protocols
+    - conservation-garden-park
+season:
+  emergence_months: null
+  fruit_months:
+    value:
+    - 6
+    - 7
+    - 8
+    sources:
+    - uw-propagation-protocols
+    note: The seeds ripen from June to August.
+  fall_color: null
+  winter_form:
+    value: collapsed
+    sources:
+    - conservation-garden-park
+    note: 'It dies back in winter and grows again in spring. The University of Washington calls it deciduous. Unverified: photos from the mild coast of California show green leaves in January.'
+  years_to_first_bloom: null
+simulation:
+  clonal:
+    value: false
+    sources:
+    - uw-propagation-protocols
+    note: It spreads by seed, not by its roots.
+  spread_methods: null
+  aggressiveness:
+    value: 3
+    estimate: true
+    sources:
+    - uw-propagation-protocols
+    note: Seed only. A protocol of the University of Washington says that it spreads quickly by its many seeds.
+  seed_production:
+    value: high
+    estimate: true
+    sources:
+    - uw-propagation-protocols
+    note: It says that the plant puts out lots of seeds.
+  self_seeding:
+    value: 4
+    estimate: true
+    sources:
+    - uw-propagation-protocols
+    note: Both say that it readily seeds itself.
+  ease_from_seed:
+    value: 4
+    estimate: true
+    sources:
+    - uw-propagation-protocols
+    note: In a trial from a high mountain, 6 months of moist cold gave a little more than 15% germination, and 3 days gave 8%.
+references:
+  kew-wcvp: https://www.gbif.org/species/207650718
+  uw-propagation-protocols: https://courses.washington.edu/esrm412/protocols/2021/AQFO.pdf
+  conservation-garden-park: https://conservationgardenpark.jvwcd.gov/plants/731/western-columbine
+art_references:
+- url: https://www.inaturalist.org/observations/207991807
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/367958078/large.jpg
+  author: jcornelius
+  license: CC BY-NC
+  notes: 'A plant in bloom: dark, branched stems with hanging red flowers over a mound of rounded leaflets. April 18, 2024, O''Shaughnessy Hollow, San Francisco, CA'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/176229281
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/306360315/large.jpeg
+  author: Jeff Bisbee
+  license: CC BY-NC
+  notes: 'A whole plant: a dense, low, round mound, and many thin, bare stems far above it. July 31, 2023, White Pine County, NV'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/23071162
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/35766652/large.jpeg
+  author: Alan Rockefeller
+  license: CC BY
+  notes: 'A flower from the side: straight, stout spurs, sepals that spread wide, a very short yellow edge, and a long brush of stamens; a green bud beside it. April 24, 2019, Alameda County, CA'
+  stage:
+  - bud
+  - bloom
+- url: https://www.inaturalist.org/observations/147226549
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/253296899/large.jpg
+  author: Wendy McCrady
+  license: CC BY
+  notes: 'A stand from above: bright green leaves with red and yellow flowers. June 29, 2018, Custer County, ID'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/235239410
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/418323622/large.jpeg
+  author: Michael Stein
+  license: CC BY-NC
+  notes: Upright green pods with long, thin beaks. August 10, 2024, Okanogan - Wenatchee National Forest, Naches, WA
+  stage:
+  - fruit
+- url: https://www.inaturalist.org/observations/326094199
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/590528642/large.jpg
+  author: quandary
+  license: CC BY-NC
+  notes: A full mound of fresh green leaves in November. November 10, 2025, Riverside County, CA
+  stage:
+  - fall
+- url: https://www.inaturalist.org/observations/414792597
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/763661375/large.jpg
+  author: Sarah L Larson
+  license: CC BY-NC
+  notes: 'Low leaves close up: leaflets in threes with rounded lobes. November 14, 2026, Olympia, WA USA'
+  stage:
+  - fall
+- url: https://www.inaturalist.org/observations/66238452
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/106734684/large.jpg
+  author: Ulysses M
+  license: CC BY-NC
+  notes: Leaves that turned pale yellow in December. December 6, 2020, Montgomery Woods State Natural Reserve, Ukiah, CA
+  stage:
+  - fall
+- url: https://www.inaturalist.org/observations/331587063
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/601564236/large.jpg
+  author: possiblybuddha
+  license: CC BY-NC
+  notes: Tan, dry leaves and stems, with a few yellow and green leaves at the crown. December 20, 2025, San Gabriel Mountains National Monument, Valyermo, CA
+  stage:
+  - winter

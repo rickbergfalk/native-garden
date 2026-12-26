@@ -1,0 +1,233 @@
+id: eriophyllum-lanatum
+scientific_name: Eriophyllum lanatum
+family: Asteraceae
+common_names:
+- Oregon sunshine
+- common woolly sunflower
+- golden yarrow
+- yarrow-leaved eriophyllum
+- dwarf woolly sunflower
+native_states:
+  value:
+  - CA
+  - ID
+  - MT
+  - NV
+  - OR
+  - UT
+  - WA
+  - WY
+  sources:
+  - kew-wcvp
+introduced_states:
+  value: []
+  sources:
+  - kew-wcvp
+type:
+  value: forb
+  sources:
+  - usda-plants
+  note: Its base can be woody, so some call it a subshrub.
+lifespan:
+  value:
+  - perennial
+  sources:
+  - usda-plants
+  - uw-propagation-protocols
+  note: USDA says that some plants live only one or two years, depending on the place.
+height_in:
+  value:
+    min: 4
+    max: 24
+  sources:
+  - usda-plants
+spread_in:
+  value:
+    min: 12
+    max: 36
+  sources:
+  - bcdc-shoreline-plants
+  note: For var. achillaeoides, in California.
+spacing_in:
+  value:
+    min: 6
+    max: 18
+  sources:
+  - usda-plants
+bloom_months:
+  value:
+  - 5
+  - 6
+  - 7
+  sources:
+  - usda-plants
+bloom_colors:
+  value:
+  - yellow
+  sources:
+  - usda-plants
+sun:
+  value:
+  - full
+  sources:
+  - usda-plants
+soil:
+  value:
+  - sand
+  - rocky
+  sources:
+  - usda-plants
+  note: Thin, poor soil with fast drainage.
+moisture:
+  value:
+  - dry
+  sources:
+  - usda-plants
+wildlife:
+  pollinators:
+    value:
+    - bees
+    - butterflies
+    - moths
+    - flies
+    - beetles
+    sources:
+    - usda-plants
+  specialists: null
+  notes:
+    value: The endangered Fender's blue butterfly drinks its nectar, and caterpillars of the painted lady eat its leaves. It makes much seed and spreads fast into open ground. There are many varieties, so choose a local one if you can.
+    sources:
+    - usda-plants
+season:
+  emergence_months: null
+  fruit_months:
+    value:
+    - 7
+    sources:
+    - usda-plants
+    - uw-propagation-protocols
+  fall_color: null
+  winter_form: null
+  years_to_first_bloom:
+    value:
+      min: 1
+      max: 2
+    sources:
+    - usda-plants
+    - uw-propagation-protocols
+    note: USDA says that most plants flower in their first year. A University of Washington page saw only a few flowers late in the first season.
+simulation:
+  clonal:
+    value: false
+    estimate: true
+    sources:
+    - usda-plants
+    note: No source says that it spreads by its roots. USDA describes spread by seed.
+  spread_methods:
+    value:
+    - seed_gravity
+    estimate: true
+    sources:
+    - usda-plants
+    note: The seed has no hairs for the wind.
+  aggressiveness:
+    value: 3
+    estimate: true
+    sources:
+    - usda-plants
+    note: By seed only, into open ground.
+  seed_production:
+    value: high
+    sources:
+    - usda-plants
+  self_seeding:
+    value: 4
+    estimate: true
+    sources:
+    - usda-plants
+    note: It makes much seed and spreads fast into open ground.
+  ease_from_seed:
+    value: 3
+    estimate: true
+    sources:
+    - usda-plants
+    note: USDA says about 90 days of cold.
+references:
+  kew-wcvp: https://www.gbif.org/species/206641707
+  usda-plants: https://plants.usda.gov/DocumentLibrary/plantguide/pdf/pg_erla6.pdf
+  uw-propagation-protocols: https://courses.washington.edu/esrm412/protocols/2006/ERLA6.pdf
+  bcdc-shoreline-plants: https://www.bcdc.ca.gov/wp-content/uploads/sites/354/2023/09/Landscape-Guide-for-the-San-Francisco-Bay-Shoreline-Plants-PDF.pdf
+art_references:
+- url: https://www.inaturalist.org/observations/275347025
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/494811173/large.jpg
+  author: Marcus Ashton
+  license: CC BY-NC
+  notes: A silver-green mound before the bloom. April 27, 2025, Rochester, WA
+  stage:
+  - spring
+- url: https://www.inaturalist.org/observations/25161104
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/38946698/large.jpg
+  author: p38
+  license: CC BY-NC
+  notes: Flowers and woolly buds close by. May 14, 2019, Benton City, WA
+  stage:
+  - bloom
+  - bud
+- url: https://www.inaturalist.org/observations/254456914
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/455785353/large.jpg
+  author: Parker James Lloyd
+  license: CC BY
+  notes: A plant that is a mass of gold. May 14, 2022, White City, OR
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/26098162
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/40492911/large.jpg
+  author: Tony Ernst
+  license: CC BY-NC
+  notes: Silver, lobed leaves with flowers. May 26, 2019, Jackson County, OR
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/29209012
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/45571237/large.jpg
+  author: Ken Chamberlain
+  license: CC BY-NC
+  notes: Flowers on tall bare stalks above a silver mat. July 16, 2019, Curry County, OR
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/56171931
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/89494790/large.jpg
+  author: wreynier
+  license: CC BY-NC
+  notes: A gray mat with flowers, from above. August 11, 2020, Bingen, WA
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/92137718
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/152507479/large.jpeg
+  author: brcevans
+  license: CC BY-NC
+  notes: Buds, flowers and a dry head on woolly stalks. August 16, 2021, Port Angeles, WA
+  stage:
+  - bloom
+  - fruit
+- url: https://www.inaturalist.org/observations/180699644
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/314810590/large.jpeg
+  author: James H. Thomas
+  license: CC BY
+  notes: A silver mat with the last flowers. August 27, 2023, Jefferson County, WA
+  stage:
+  - summer
+- url: https://www.inaturalist.org/observations/252452454
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/451925459/large.jpg
+  author: ehappy
+  license: CC BY-NC
+  notes: Dry, dark, round heads above a gray-green mat, with snow. November 20, 2024, Buck Mountain, Lane County, OR
+  stage:
+  - fall
+  - fruit
+- url: https://www.inaturalist.org/observations/198966534
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/350790206/large.jpeg
+  author: ehappy
+  license: CC BY-NC
+  notes: A gray-green mat with old stalks. February 10, 2024, Linn County, OR
+  stage:
+  - winter

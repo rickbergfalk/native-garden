@@ -1,0 +1,252 @@
+id: anemone-patens
+scientific_name: Anemone patens
+dnr_taxon: Anemone patens var. multifida
+synonyms:
+- Pulsatilla patens
+- Pulsatilla nuttalliana
+- Pulsatilla patens subsp. multifida
+- Anemone patens var. wolfgangiana
+family: Ranunculaceae
+common_names:
+- pasqueflower
+- cutleaf anemone
+- eastern pasqueflower
+state_native:
+  MN:
+    value: true
+    sources:
+    - mn-dnr-checklist
+native_states:
+  value:
+  - AK
+  - CO
+  - IA
+  - ID
+  - IL
+  - MN
+  - MT
+  - ND
+  - NE
+  - NM
+  - SD
+  - UT
+  - WI
+  - WY
+  sources:
+  - kew-wcvp
+  note: Kew lists this plant as Pulsatilla nuttalliana.
+introduced_states:
+  value: []
+  sources:
+  - kew-wcvp
+  note: Kew lists this plant as Pulsatilla nuttalliana.
+type:
+  value: forb
+  sources:
+  - mn-dnr-checklist
+lifespan:
+  value:
+  - perennial
+  sources:
+  - mn-dnr-checklist
+height_in:
+  value:
+    min: 3
+    max: 18
+  sources:
+  - minnesota-wildflowers
+spread_in: null
+spacing_in: null
+bloom_months:
+  value:
+  - 3
+  - 4
+  - 5
+  sources:
+  - minnesota-wildflowers
+bloom_colors:
+  value:
+  - purple
+  - blue
+  - white
+  sources:
+  - minnesota-wildflowers
+  note: Sepals range from blue-violet or lavender to white.
+sun:
+  value:
+  - full
+  - part
+  sources:
+  - minnesota-wildflowers
+soil:
+  value:
+  - sand
+  - loam
+  sources:
+  - minnesota-wildflowers
+  note: Dry sandy loam (WFC).
+  disagreements:
+  - value:
+    - sand
+    sources:
+    - minnesota-wildflowers
+    note: dry sandy soil
+moisture:
+  value:
+  - dry
+  - medium
+  sources:
+  - minnesota-wildflowers
+  note: Mostly dry.
+season:
+  emergence_months:
+    value:
+    - 3
+    - 4
+    sources:
+    - season-watch
+    note: 'These are the fuzzy flower buds, which come up before the leaves: Season Watch shows them on March 27 (Goodhue County). The basal leaves open after the bloom (Minnesota Wildflowers); a University of Washington protocol puts them in late May to early June.'
+    disagreements:
+    - value:
+      - 5
+      - 6
+      sources:
+      - uw-propagation-protocols
+      note: the leaves, not the buds; region not stated
+  fruit_months:
+    value:
+    - 5
+    - 6
+    sources:
+    - season-watch
+    note: Season Watch shows the plumed seed head on May 27 (Polk County). In southern Wisconsin seed is ripe from late May to mid-June.
+    disagreements:
+    - value:
+      - 6
+      - 7
+      sources:
+      - uw-propagation-protocols
+      note: when seed is shed; region not stated
+  fall_color: null
+  winter_form:
+    value: collapsed
+    sources:
+    - season-watch
+    note: Season Watch says the parts above ground die back for winter.
+  years_to_first_bloom: null
+wildlife:
+  pollinators:
+    value:
+    - bees
+    - beetles
+    sources:
+    - minnesota-wildflowers
+    note: Only from reader comments on MNW (small beetles and a bee in the flowers). No source gives a researched visitor list.
+  specialists:
+    value: []
+    sources:
+    - mn-dnr-pollination-guide
+  notes: null
+simulation:
+  clonal:
+    value: true
+    sources:
+    - mn-dnr-pollination-guide
+  spread_methods:
+    value:
+    - seed_wind
+    sources:
+    - minnesota-wildflowers
+    note: Feathery plumes on the fruit help wind carry seed (MNW). The DNR guide marks it clonal.
+  aggressiveness:
+    value: 1
+    sources:
+    - minnesota-wildflowers
+    estimate: true
+  seed_production:
+    value: low
+    sources:
+    - minnesota-wildflowers
+    estimate: true
+    note: Small plant in scattered clumps.
+  self_seeding: null
+  ease_from_seed: null
+references:
+  kew-wcvp: https://www.gbif.org/species/207666898
+  mn-dnr-checklist: https://files.dnr.state.mn.us/natural_resources/plants/2026-mn-vascular-plant-checklist.xlsx
+  mn-dnr-pollination-guide: https://files.dnr.state.mn.us/eco/mcbs/pollinators/pollination-guide.xlsx
+  minnesota-wildflowers: https://www.minnesotawildflowers.info/flower/american-pasqueflower
+  season-watch: https://seasonwatch.umn.edu/pasqueflower
+  uw-propagation-protocols: https://courses.washington.edu/esrm412/protocols/2021/PUPA5.pdf
+art_references:
+- url: https://www.inaturalist.org/observations/268489531
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/482616753/large.jpeg
+  author: Tanner Barnharst
+  license: CC BY
+  notes: A closed, silky lavender-blue cup above dead grass, with a hairy collar. April 3, Minnesota
+  stage:
+  - bud
+- url: https://www.inaturalist.org/observations/154905902
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/267706292/large.jpg
+  author: Nate Martineau
+  license: CC BY-NC
+  notes: 'Pale cups on furry stems against a low sun: the hairs glow at the rim. April 14, Wisconsin'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/22915699
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/35519906/large.jpg
+  author: interpsloan
+  license: CC BY-NC
+  notes: A clump of open lavender cups with gold centers. April 21, Manitoba
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/114486096
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/193318759/large.jpeg
+  author: jenniferf4
+  license: CC BY-NC
+  notes: A clump of about a dozen nodding, silky blue-lavender flowers on furry stems on bare ground. May 1, Minnesota
+  stage:
+  - bud
+  - bloom
+- url: https://www.inaturalist.org/observations/116159014
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/196050843/large.jpeg
+  author: Lily Fulton
+  license: CC BY-NC
+  notes: 'Open flowers close up: six pointed sepals, a gold ring of stamens, a pale middle. May 6, Minnesota'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/118111572
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/199525082/large.jpg
+  author: Daniel Pohl
+  license: CC BY-NC
+  notes: Plumed, silvery seed heads over new leaves. May 21, Illinois
+  stage:
+  - fruit
+- url: https://www.inaturalist.org/observations/307884369
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/555396353/large.jpg
+  author: waygo
+  license: CC BY-NC
+  notes: A plumed seed head close up. August 19, Minnesota
+  stage:
+  - fruit
+- url: https://www.inaturalist.org/observations/13383671
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/19626394/large.jpg
+  author: Ashley M Bradford
+  license: CC BY-NC
+  notes: A mound of finely cut leaves. June 4, Minnesota
+  stage:
+  - summer
+- url: https://www.inaturalist.org/observations/401003349
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/735962160/large.jpg
+  author: pstep_09
+  license: CC BY-NC
+  notes: Cut leaves that turn yellow with brown tips. September 17, Minnesota
+  stage:
+  - fall
+- url: https://www.inaturalist.org/observations/408084492
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/750216528/large.jpg
+  author: karl3397
+  license: CC BY-NC
+  notes: One divided leaf from above, yellow-green. October 13, Wisconsin
+  stage:
+  - fall

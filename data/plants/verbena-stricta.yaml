@@ -1,0 +1,284 @@
+id: verbena-stricta
+scientific_name: Verbena stricta
+dnr_taxon: Verbena stricta
+family: Verbenaceae
+common_names:
+- hoary vervain
+- hoary verbena
+state_native:
+  MN:
+    value: true
+    sources:
+    - mn-dnr-checklist
+native_states:
+  value:
+  - AL
+  - AR
+  - AZ
+  - CO
+  - CT
+  - DE
+  - GA
+  - IA
+  - IL
+  - IN
+  - KS
+  - KY
+  - MA
+  - MI
+  - MN
+  - MO
+  - MS
+  - MT
+  - NC
+  - ND
+  - NE
+  - NJ
+  - NM
+  - NV
+  - NY
+  - OH
+  - OK
+  - PA
+  - SD
+  - TN
+  - TX
+  - UT
+  - VT
+  - WA
+  - WI
+  - WV
+  - WY
+  sources:
+  - kew-wcvp
+introduced_states:
+  value: []
+  sources:
+  - kew-wcvp
+type:
+  value: forb
+  sources:
+  - mn-dnr-checklist
+lifespan:
+  value:
+  - perennial
+  sources:
+  - mn-dnr-checklist
+  - minnesota-wildflowers
+height_in:
+  value:
+    min: 12
+    max: 36
+  sources:
+  - minnesota-wildflowers
+  disagreements:
+  - value:
+      min: 24
+      max: 48
+    sources:
+    - ncsu-plant-toolbox
+    - mn-bwsr
+spread_in:
+  value:
+    min: 18
+    max: 24
+  sources:
+  - ncsu-plant-toolbox
+spacing_in: null
+bloom_months:
+  value:
+  - 6
+  - 7
+  - 8
+  - 9
+  sources:
+  - minnesota-wildflowers
+  disagreements:
+  - value:
+    - 7
+    - 8
+    - 9
+    sources:
+    - mn-bwsr
+    note: BWSR says late July into September.
+bloom_colors:
+  value:
+  - purple
+  sources:
+  - minnesota-wildflowers
+  - mn-bwsr
+  note: Lavender to blue-violet, sometimes rose pink or white (Minnesota Wildflowers).
+  disagreements:
+  - value:
+    - blue
+    - purple
+    sources:
+    - ncsu-plant-toolbox
+sun:
+  value:
+  - full
+  sources:
+  - minnesota-wildflowers
+  - mn-bwsr
+soil:
+  value:
+  - sand
+  - loam
+  - clay
+  - rocky
+  sources:
+  - ncsu-plant-toolbox
+  disagreements:
+  - value:
+    - clay
+    - sand
+    - rocky
+    sources:
+    - ncsu-plant-toolbox
+moisture:
+  value:
+  - dry
+  sources:
+  - minnesota-wildflowers
+  note: Minnesota Wildflowers says dry ground.
+wildlife:
+  pollinators: null
+  specialists:
+    value:
+    - Calliopsis nebraskensis
+    - Crambodes talidiformis
+    - Catabena lineolata
+    sources:
+    - mn-dnr-pollination-guide
+  notes:
+    value: Caterpillars of the common buckeye, the verbena moth and the fine-lined sallow eat the leaves. Songbirds, prairie chickens and small mammals eat the seeds. The leaves are hairy and bitter, so grazing animals leave them, and the plant can increase in grazed pastures.
+    sources:
+    - mn-bwsr
+season:
+  emergence_months: null
+  fruit_months:
+    value:
+    - 9
+    - 10
+    - 11
+    sources:
+    - ncsu-plant-toolbox
+    note: Inference. NC State gives only fall; the months are our mapping.
+  fall_color: null
+  winter_form: null
+  years_to_first_bloom:
+    value:
+      min: 2
+      max: 2
+    sources:
+    - ncsu-plant-toolbox
+simulation:
+  clonal:
+    value: true
+    sources:
+    - mn-dnr-pollination-guide
+  spread_methods:
+    value:
+    - seed_gravity
+    - seed_animal
+    sources:
+    - mn-bwsr
+    note: It spreads by seed from one taproot; wind shakes the seeds loose, and birds may carry some.
+  aggressiveness:
+    value: 3
+    estimate: true
+    sources:
+    - mn-bwsr
+    note: It reseeds abundantly on open or disturbed ground, but not in dense planting.
+  seed_production:
+    value: high
+    estimate: true
+    sources:
+    - mn-bwsr
+    note: BWSR says that it reproduces abundantly by seed. No source read gives a yield.
+  self_seeding:
+    value: 4
+    estimate: true
+    sources:
+    - mn-bwsr
+  ease_from_seed: null
+references:
+  kew-wcvp: https://www.gbif.org/species/207855648
+  mn-dnr-checklist: https://files.dnr.state.mn.us/natural_resources/plants/2026-mn-vascular-plant-checklist.xlsx
+  mn-dnr-pollination-guide: https://files.dnr.state.mn.us/eco/mcbs/pollinators/pollination-guide.xlsx
+  minnesota-wildflowers: https://www.minnesotawildflowers.info/flower/hoary-vervain
+  ncsu-plant-toolbox: https://plants.ces.ncsu.edu/plants/verbena-stricta/
+  mn-bwsr: https://bwsr.state.mn.us/sites/default/files/2024-09/featured_plant_october_2024_hoary_vervain.pdf
+art_references:
+- url: https://www.inaturalist.org/observations/218987542
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/387562585/large.jpg
+  author: Jonathan Sellman
+  license: CC BY-NC
+  notes: 'Young clump: broad, folded, toothed leaves in crossed pairs on gray-purple stems. May 28, Cottage Grove, Minnesota'
+  stage:
+  - spring
+- url: https://www.inaturalist.org/observations/286378911
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/514829455/large.jpg
+  author: Kevin
+  license: CC BY-NC
+  notes: Low, spreading clump of many short leafy stems. May 27, Rainbow Springs, Wisconsin
+  stage:
+  - spring
+- url: https://www.inaturalist.org/observations/229607344
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/407583727/large.jpeg
+  author: quyksilver
+  license: CC BY-NC
+  notes: 'Early bloom: a tall middle spike with 4 shorter ones, gray and woolly above the violet ring. June 23, Johnson County, Iowa'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/14395378
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/21408876/large.jpg
+  author: mahpin
+  license: CC BY-NC
+  notes: Thick lavender zones, a third of each spike, with long gray-green tips. July 2, St. Paul, Minnesota
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/230620862
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/409507994/large.jpg
+  author: Lauren McLaurin
+  license: CC BY
+  notes: 'Group in full bloom: stiff, straight stems with gray-green leaves held up close to them. July 20, Bemidji, Minnesota'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/87647053
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/145110791/large.jpg
+  author: jandikoetxea
+  license: CC BY-NC
+  notes: 'Whole clump late in bloom: long, bare, green spikes with small violet rings near the tips. July 18, St. Paul, Minnesota'
+  stage:
+  - bloom
+  - fruit
+- url: https://www.inaturalist.org/observations/183721758
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/320571920/large.jpeg
+  author: carissab
+  license: CC BY-NC
+  notes: 'Clump in seed: long, curved, gray-green spikes. September 17, Minnesota'
+  stage:
+  - fruit
+- url: https://www.inaturalist.org/observations/100082680
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/166989635/large.jpeg
+  author: kbormann
+  license: CC BY-NC
+  notes: Dark brown seed spikes over yellow-green leaves. November 2, Fairfield, Wisconsin
+  stage:
+  - fruit
+  - fall
+- url: https://www.inaturalist.org/observations/191265998
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/335492552/large.jpeg
+  author: sls42
+  license: CC BY-NC
+  notes: 'Dead clumps: tall, stiff, near-black spikes and a few hanging leaves. November 16, Roseville, Minnesota'
+  stage:
+  - winter
+- url: https://www.inaturalist.org/observations/107646286
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/181091264/large.jpg
+  author: ThatFoodGirl
+  license: CC BY-NC
+  notes: Dark brown seed spikes above snow. February 28, Minneapolis, Minnesota
+  stage:
+  - winter

@@ -1,0 +1,275 @@
+id: eschscholzia-californica
+scientific_name: Eschscholzia californica
+family: Papaveraceae
+common_names:
+- California poppy
+- golden poppy
+- California goldenpoppy
+- flame flower
+- cup of gold
+- copa de oro
+native_states:
+  value:
+  - AZ
+  - CA
+  - NM
+  - NV
+  - OR
+  - TX
+  - UT
+  - WA
+  sources:
+  - kew-wcvp
+introduced_states:
+  value:
+  - AL
+  - CO
+  - HI
+  - IL
+  - KY
+  - NY
+  sources:
+  - kew-wcvp
+type:
+  value: forb
+  sources:
+  - usda-plants
+lifespan:
+  value:
+  - annual
+  - perennial
+  sources:
+  - usda-plants
+  - ncsu-plant-toolbox
+  - uw-propagation-protocols
+  note: A short-lived perennial with a deep root near the coast and where winters are mild. An annual in dry or cold places. It seeds itself, so a group stays.
+height_in:
+  value:
+    min: 12
+    max: 24
+  sources:
+  - ncsu-plant-toolbox
+  disagreements:
+  - value:
+      min: 6
+      max: 24
+    sources:
+    - usda-plants
+  - value:
+      min: 12
+      max: 18
+    sources:
+    - uw-propagation-protocols
+spread_in:
+  value:
+    min: 12
+    max: 24
+  sources:
+  - ncsu-plant-toolbox
+spacing_in:
+  value:
+    min: 12
+    max: 36
+  sources:
+  - ncsu-plant-toolbox
+  disagreements:
+  - value:
+      min: 6
+      max: 8
+    sources:
+    - uw-propagation-protocols
+bloom_months:
+  value:
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  sources:
+  - ncsu-plant-toolbox
+  note: Spring through July, in North Carolina. In the Sacramento Valley, plants can flower from early March to the middle of October with a little water in summer (USDA). The flowers close at night and on dull days.
+bloom_colors:
+  value:
+  - orange
+  - yellow
+  sources:
+  - usda-plants
+  note: Satin orange, or yellow with a deep orange spot at the base of each petal.
+sun:
+  value:
+  - full
+  sources:
+  - usda-plants
+  - ncsu-plant-toolbox
+soil:
+  value:
+  - sand
+  - loam
+  sources:
+  - ncsu-plant-toolbox
+  - usda-plants
+  note: Good drainage. USDA says from sand to clay loam. Poor soil is fine.
+moisture:
+  value:
+  - dry
+  sources:
+  - ncsu-plant-toolbox
+  note: NC State recommends it for hot, dry places. It does not grow in soil that stays wet (USDA).
+wildlife:
+  pollinators:
+    value:
+    - bees
+    sources:
+    - usda-plants
+    note: Bumble bees, sweat bees, mining bees and honey bees. Beetles, hover flies and butterflies visit, but USDA says that they carry little pollen.
+    disagreements:
+    - value:
+      - bees
+      - beetles
+      sources:
+      - uw-propagation-protocols
+  specialists: null
+  notes:
+    value: Poisonous if eaten, for people and possibly for livestock. It seeds itself so easily that it can become a weed, mostly outside its home range. Up to five kinds of small specialist bees (Perdita) may take pollen from this poppy and few other plants.
+    sources:
+    - usda-plants
+season:
+  emergence_months:
+    value:
+    - 1
+    - 2
+    sources:
+    - usda-plants
+    note: 'It says that the seed comes up with the winter rains, which is read here as January and February. In California the first rains can bring it up earlier: art reference 36601911 shows a seedling on December 12.'
+  fruit_months:
+    value:
+    - 6
+    - 7
+    sources:
+    - usda-plants
+    - uw-propagation-protocols
+    note: Summer (USDA) and midsummer (University of Washington). The long pods burst and throw the seed up to 6 ft.
+  fall_color: null
+  winter_form: null
+  years_to_first_bloom:
+    value:
+      min: 1
+      max: 1
+    sources:
+    - usda-plants
+    note: Perennial plants can also flower in their first year.
+simulation:
+  clonal:
+    value: false
+    sources:
+    - usda-plants
+    note: It has a taproot, and USDA lists no vegetative spread.
+  spread_methods:
+    value:
+    - seed_explosive
+    sources:
+    - usda-plants
+  aggressiveness:
+    value: 3
+    estimate: true
+    sources:
+    - usda-plants
+    note: Both say that it can become weedy, by seed only.
+  seed_production:
+    value: high
+    sources:
+    - usda-plants
+    note: A pod holds from a few seeds to more than 100.
+  self_seeding:
+    value: 5
+    estimate: true
+    sources:
+    - usda-plants
+    - ncsu-plant-toolbox
+    note: It reseeds so readily that it can become a weed.
+  ease_from_seed:
+    value: 5
+    estimate: true
+    sources:
+    - usda-plants
+    - uw-propagation-protocols
+    note: Sow it in fall where it will grow, with no treatment. It does not like to be moved. Seed from wild plants can wait longer.
+references:
+  kew-wcvp: https://www.gbif.org/species/207457414
+  usda-plants: https://plants.usda.gov/DocumentLibrary/plantguide/pdf/pg_esca2.pdf
+  ncsu-plant-toolbox: https://plants.ces.ncsu.edu/plants/eschscholzia-californica/
+  uw-propagation-protocols: https://courses.washington.edu/esrm412/protocols/2011/ESCA2.pdf
+art_references:
+- url: https://www.inaturalist.org/observations/149935768
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/258443870/large.jpg
+  author: Patricia Simpson
+  license: CC BY-NC
+  notes: An open plant with a few orange flowers. February 28, 2023, Cabrillo National Monument, San Diego, CA
+  stage:
+  - spring
+  - bloom
+- url: https://www.inaturalist.org/observations/213926181
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/378084799/large.jpeg
+  author: cyberpunksatyr
+  license: CC BY-NC
+  notes: 'Two whole plants in mulch: blue-green mounds with flowers on bare stalks. May 5, 2024, California'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/215346769
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/380718417/large.jpg
+  author: zspyk007
+  license: CC BY-NC
+  notes: Many flowers above fine leaves, from above. May 12, 2024, California
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/21372454
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/33043656/large.jpeg
+  author: Eric Koberle
+  license: CC BY-NC
+  notes: A hillside that is a sheet of orange. March 16, 2019, Lake Elsinore, CA
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/40787239
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/67227218/large.jpg
+  author: pronghornranch67
+  license: CC BY-NC
+  notes: 'Flowers and leaves close by: four satin petals that make a cup. March 26, 2020, Cotati, CA'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/78898886
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/129172396/large.jpg
+  author: rgsorensen
+  license: CC BY-NC
+  notes: 'A whole plant of the yellow coast form: a gray-green cushion of fine leaves. May 15, 2021, Bolsa Chica Conservancy, Huntington Beach, CA'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/121545379
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/205690151/large.jpeg
+  author: Joel Ferree
+  license: CC BY-NC
+  notes: A drying plant with red stems and long pods. June 12, 2022, Altadena, CA
+  stage:
+  - fruit
+- url: https://www.inaturalist.org/observations/26286100
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/40803006/large.jpeg
+  author: aartvark
+  license: CC BY-NC
+  notes: Dry, straw-brown plants with a few last flowers. June 2, 2019, Los Angeles County, CA
+  stage:
+  - fruit
+  - summer
+- url: https://www.inaturalist.org/observations/35620335
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/56185486/large.jpeg
+  author: Merrik Bush
+  license: CC BY-NC
+  notes: A new blue-green rosette among dry stems. November 11, 2019, Walnut Creek, CA
+  stage:
+  - fall
+  - young
+- url: https://www.inaturalist.org/observations/36601911
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/57879175/large.jpeg
+  author: Alexis Garretson
+  license: CC0
+  notes: A seedling with fan-shaped leaves. December 12, 2019, San Francisco, CA
+  stage:
+  - young

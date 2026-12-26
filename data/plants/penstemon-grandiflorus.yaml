@@ -1,0 +1,231 @@
+id: penstemon-grandiflorus
+scientific_name: Penstemon grandiflorus
+dnr_taxon: Penstemon grandiflorus
+family: Plantaginaceae
+common_names:
+- large-flowered beard tongue
+- large beardtongue
+state_native:
+  MN:
+    value: true
+    sources:
+    - mn-dnr-checklist
+native_states:
+  value:
+  - CO
+  - IA
+  - IL
+  - KS
+  - MN
+  - MO
+  - MT
+  - ND
+  - NE
+  - NM
+  - OK
+  - SD
+  - TX
+  - WI
+  - WY
+  sources:
+  - kew-wcvp
+  note: Kew lists this plant as Penstemon bradburyi.
+introduced_states:
+  value:
+  - CT
+  - IN
+  - MA
+  - MI
+  - OH
+  sources:
+  - kew-wcvp
+  note: Kew lists this plant as Penstemon bradburyi.
+type:
+  value: forb
+  sources:
+  - mn-dnr-checklist
+lifespan:
+  value:
+  - perennial
+  sources:
+  - mn-dnr-checklist
+height_in:
+  value:
+    min: 12
+    max: 40
+  sources:
+  - minnesota-wildflowers
+spread_in: null
+spacing_in: null
+bloom_months:
+  value:
+  - 5
+  - 6
+  - 7
+  sources:
+  - minnesota-wildflowers
+bloom_colors:
+  value:
+  - purple
+  - pink
+  sources:
+  - minnesota-wildflowers
+  disagreements:
+  - value:
+    - purple
+    - pink
+    - blue
+    sources:
+    - minnesota-wildflowers
+    note: occasionally blue
+sun:
+  value:
+  - full
+  sources:
+  - minnesota-wildflowers
+soil:
+  value:
+  - sand
+  - rocky
+  sources:
+  - minnesota-wildflowers
+moisture:
+  value:
+  - dry
+  sources:
+  - minnesota-wildflowers
+season:
+  emergence_months: null
+  fruit_months:
+    value:
+    - 7
+    - 8
+    - 9
+    - 10
+    sources:
+    - mn-bwsr
+    note: 'Inference: flowers end in June-July, and BWSR says seed is easiest to collect in fall and winter, when the dry capsules crack open.'
+  fall_color: null
+  winter_form:
+    value: standing
+    sources:
+    - mn-bwsr
+    note: BWSR says the dried seed stalk is attractive all winter. The schema has one value, so this is the taller part.
+  years_to_first_bloom: null
+wildlife:
+  pollinators: null
+  specialists:
+    value:
+    - Osmia distincta
+    - Osmia cyaneonitens
+    sources:
+    - mn-dnr-pollination-guide
+  notes: null
+simulation:
+  clonal:
+    value: true
+    sources:
+    - mn-dnr-pollination-guide
+  spread_methods: null
+  aggressiveness: null
+  seed_production:
+    value: medium
+    estimate: true
+    sources:
+    - minnesota-wildflowers
+    note: No source gives a yield.
+  self_seeding: null
+  ease_from_seed: null
+references:
+  kew-wcvp: https://www.gbif.org/species/207502008
+  mn-dnr-checklist: https://files.dnr.state.mn.us/natural_resources/plants/2026-mn-vascular-plant-checklist.xlsx
+  mn-dnr-pollination-guide: https://files.dnr.state.mn.us/eco/mcbs/pollinators/pollination-guide.xlsx
+  minnesota-wildflowers: https://www.minnesotawildflowers.info/flower/large-beardtongue
+  mn-bwsr: https://bwsr.state.mn.us/sites/default/files/2025-10/featured_plant_november_2025_large_beardtongue.pdf
+art_references:
+- url: https://www.inaturalist.org/observations/212463726
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/375463882/large.jpg
+  author: Grant Fessler
+  license: CC BY-NC
+  notes: A stout young shoot with blue-green, waxy leaves in pairs. April 30, Illinois
+  stage:
+  - spring
+- url: https://www.inaturalist.org/observations/208377533
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/368676624/large.jpeg
+  author: Bryce
+  license: CC BY
+  notes: New rosettes at the foot of old stems. April 20, Wisconsin
+  stage:
+  - spring
+- url: https://www.inaturalist.org/observations/284681877
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/511643756/large.jpg
+  author: comocello
+  license: CC BY-NC
+  notes: Three stout stems with pale pink-lavender flowers in tiers over clasping, blue-green leaves. May 27, Iowa
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/164689558
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/284979364/large.jpg
+  author: Clara Barton
+  license: CC BY-NC
+  notes: Flowers in tiers that face mostly one way, with purple lobes and pale buds. May 30, Illinois
+  stage:
+  - bud
+  - bloom
+- url: https://www.inaturalist.org/observations/557884
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/711126/large.jpg
+  author: aarongunnar
+  license: CC BY
+  notes: 'A group in full flower: lavender trumpets along upright stems. June 15, Wisconsin'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/263084777
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/472560847/large.jpeg
+  author: Dave Crawford
+  license: CC BY-NC
+  notes: One stem with large trumpets in tiers and rounded, clasping leaves. June 12, Minnesota
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/13160935
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/19207598/large.jpg
+  author: aarongunnar
+  license: CC BY
+  notes: 'The mouth of one flower from the front: broad, rounded lobes and dark lines in the throat. June 4, Wisconsin'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/94978762
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/157618146/large.jpg
+  author: Tom Fahey
+  license: CC BY-NC
+  notes: Dark capsules above blue-green leaves. September 14, Minnesota
+  stage:
+  - fruit
+  - fall
+- url: https://www.inaturalist.org/observations/134310752
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/228914373/large.jpg
+  author: Nina Hill
+  license: CC BY-NC
+  notes: Brown stems with capsules and pink-red leaves. September 9, South Dakota
+  stage:
+  - fall
+- url: https://www.inaturalist.org/observations/103998899
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/174192549/large.jpeg
+  author: Paul Marcum
+  license: CC BY-NC
+  notes: Woody, pointed, open capsules on a stiff stem. December 18, Minnesota
+  stage:
+  - winter
+- url: https://www.inaturalist.org/observations/101791234
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/170035897/large.jpg
+  author: Marilynn Miller
+  license: CC BY
+  notes: A whole dry stem that stands in dead grass. November 23, Minnesota
+  stage:
+  - winter
+- url: https://www.inaturalist.org/observations/306463805
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/552673908/large.jpg
+  author: hlshelene
+  license: CC BY-NC
+  notes: A rosette of smooth, spoon-shaped leaves. August 14, Minnesota
+  stage:
+  - summer

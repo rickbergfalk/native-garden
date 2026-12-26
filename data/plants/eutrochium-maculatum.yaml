@@ -1,0 +1,291 @@
+id: eutrochium-maculatum
+scientific_name: Eutrochium maculatum
+dnr_taxon: Eutrochium maculatum
+synonyms:
+- Eupatorium maculatum
+- Eupatoriadelphus maculatus
+- Eupatorium purpureum var. maculatum
+family: Asteraceae
+common_names:
+- spotted Joe pye weed
+- spotted trumpetweed
+state_native:
+  MN:
+    value: true
+    sources:
+    - mn-dnr-checklist
+native_states:
+  value:
+  - AZ
+  - CO
+  - CT
+  - IA
+  - ID
+  - IL
+  - IN
+  - KS
+  - MA
+  - MD
+  - ME
+  - MI
+  - MN
+  - MO
+  - NC
+  - ND
+  - NE
+  - NH
+  - NJ
+  - NM
+  - NY
+  - OH
+  - PA
+  - SD
+  - UT
+  - VA
+  - VT
+  - WA
+  - WI
+  - WV
+  - WY
+  sources:
+  - kew-wcvp
+introduced_states:
+  value: []
+  sources:
+  - kew-wcvp
+type:
+  value: forb
+  sources:
+  - mn-dnr-checklist
+lifespan:
+  value:
+  - perennial
+  sources:
+  - mn-dnr-checklist
+height_in:
+  value:
+    min: 24
+    max: 120
+  sources:
+  - minnesota-wildflowers
+spread_in:
+  value:
+    min: 36
+    max: 48
+  sources:
+  - ncsu-plant-toolbox
+spacing_in: null
+bloom_months:
+  value:
+  - 7
+  - 8
+  - 9
+  sources:
+  - minnesota-wildflowers
+bloom_colors:
+  value:
+  - pink
+  - purple
+  sources:
+  - minnesota-wildflowers
+  note: Dusty pink to purplish pink heads.
+sun:
+  value:
+  - full
+  - part
+  sources:
+  - minnesota-wildflowers
+  disagreements:
+  - value:
+    - full
+    sources:
+    - minnesota-wildflowers
+soil: null
+moisture:
+  value:
+  - wet
+  - medium
+  sources:
+  - minnesota-wildflowers
+  note: Moist to wet; tolerates waterlogged ground better than most plants (IL).
+season:
+  emergence_months: null
+  fruit_months:
+    value:
+    - 8
+    - 9
+    - 10
+    sources:
+    - tallgrass-prairie-center
+    - ncsu-plant-toolbox
+    note: Combined. In northeast Iowa the fluff opens from late August through September, and harvests ran from August 26 to October 3 (Tallgrass Prairie Center). Most seed blows away soon after it is ripe.
+    disagreements:
+    - value:
+      - 8
+      - 9
+      sources:
+      - tallgrass-prairie-center
+      note: when the fluff opens; peak harvest is the second to third week of September
+    - value:
+      - 8
+      - 9
+      - 10
+      - 11
+      sources:
+      - ncsu-plant-toolbox
+      note: North Carolina
+  fall_color: null
+  winter_form: null
+  years_to_first_bloom:
+    value:
+      min: 1
+      max: 1
+    sources:
+    - tallgrass-prairie-center
+    note: 'For greenhouse plugs set out in spring in Iowa: they flower a little in their first year. Seed sown outdoors likely takes longer, but no source gives a number.'
+wildlife:
+  pollinators:
+    value:
+    - bees
+    - butterflies
+    - moths
+    - flies
+    - hummingbirds
+    sources:
+    - minnesota-wildflowers
+    note: Hummingbirds appear only in an MNW reader comment.
+  specialists:
+    value:
+    - Schinia trifascia
+    - Phragmatobia fulginosa
+    - Oidaematophorus eupatorii
+    sources:
+    - mn-dnr-pollination-guide
+  notes: null
+simulation:
+  clonal:
+    value: true
+    sources:
+    - mn-dnr-pollination-guide
+  spread_methods:
+    value:
+    - rhizome
+    - seed_wind
+    sources:
+    - minnesota-wildflowers
+    note: Rhizomes form small clonal colonies (IL); bristle-tufted seeds ride the wind.
+  aggressiveness:
+    value: 3
+    sources:
+    - minnesota-wildflowers
+    estimate: true
+  seed_production:
+    value: high
+    sources:
+    - minnesota-wildflowers
+    estimate: true
+    note: Large clusters of many small florets, each making a wind-dispersed seed.
+  self_seeding: null
+  ease_from_seed: null
+references:
+  kew-wcvp: https://www.gbif.org/species/206735324
+  mn-dnr-checklist: https://files.dnr.state.mn.us/natural_resources/plants/2026-mn-vascular-plant-checklist.xlsx
+  mn-dnr-pollination-guide: https://files.dnr.state.mn.us/eco/mcbs/pollinators/pollination-guide.xlsx
+  minnesota-wildflowers: https://www.minnesotawildflowers.info/flower/spotted-joe-pye-weed
+  tallgrass-prairie-center: https://tallgrassprairiecenter.org/native-seed-production-manual/species-production-guides/forbs/spotted-joe-pye-weed
+  ncsu-plant-toolbox: https://plants.ces.ncsu.edu/plants/eutrochium-maculatum/
+art_references:
+- url: https://www.inaturalist.org/observations/49268506
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/79002878/large.jpg
+  author: mishiwaka89
+  license: CC BY-NC
+  notes: 'A young stem from above: whorls of large, toothed, puckered leaves with a purple center. June 11, Wisconsin'
+  stage:
+  - spring
+- url: https://www.inaturalist.org/observations/81376439
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/133469452/large.jpeg
+  author: Josh
+  license: CC BY-NC
+  notes: A young purple stem with leaves in tiers. June 2, Michigan
+  stage:
+  - spring
+- url: https://www.inaturalist.org/observations/228415651
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/405330148/large.jpg
+  author: Tom Scavo
+  license: CC BY
+  notes: Purple stems with whorls of long, toothed leaves in regular tiers, and flat mauve clusters in bud. July 7, Vermont
+  stage:
+  - bud
+  - bloom
+- url: https://www.inaturalist.org/observations/384675342
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/704177971/large.jpg
+  author: Mike Leveille
+  license: CC BY-NC
+  notes: A domed cluster of pink buds in rounded groups on a purple stem. July 24, Ontario
+  stage:
+  - bud
+  - bloom
+- url: https://www.inaturalist.org/observations/388027415
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/710610235/large.jpg
+  author: jeremyinglis
+  license: CC0
+  notes: 'A large stand: mauve, flat-topped clusters over dark purple stems and whorled leaves. August 3, Ontario'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/178218836
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/310074313/large.jpg
+  author: Andrew Murray
+  license: CC BY
+  notes: 'Tall plants in flower by water: a dusty pink cluster on each stem, with smaller ones below it. August 13, Ontario'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/24679384
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/38162107/large.jpeg
+  author: Adam Kranz
+  license: CC0
+  notes: 'Fuzzy flowers close up: dusty pink, with long pale threads and dark purple branches. August 12, Michigan'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/398684766
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/731389628/large.jpg
+  author: gilbert_n
+  license: CC BY-NC
+  notes: One broad, flat-topped cluster on a branched head, about a foot wide. September 4, Quebec
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/94153898
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/156152685/large.jpeg
+  author: Amy Rager
+  license: CC BY-NC
+  notes: 'A spent head: tan-pink fluff. September 8, Minnesota'
+  stage:
+  - fruit
+- url: https://www.inaturalist.org/observations/186471421
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/325882051/large.jpeg
+  author: Carter Dorscht
+  license: CC0
+  notes: Tan fluff over yellow leaves with brown edges. October 6, Ontario
+  stage:
+  - fruit
+  - fall
+- url: https://www.inaturalist.org/observations/186162127
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/325267181/large.jpeg
+  author: Carter Dorscht
+  license: CC0
+  notes: Dark stems with gray-brown heads and yellow-green to dark brown hanging leaves. October 4, Ontario
+  stage:
+  - fall
+- url: https://www.inaturalist.org/observations/70032985
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/113774395/large.jpg
+  author: Matthew Thompson
+  license: CC BY-NC
+  notes: A bare, branched, tan head on a tall stem in snow. February 22, Minnesota
+  stage:
+  - winter
+- url: https://www.inaturalist.org/observations/259835877
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/466511348/large.jpg
+  author: Jakob Mueller
+  license: CC BY-NC
+  notes: Curled, dark brown leaves that hang on the stems in whorls, under bare heads. January 26, Ontario
+  stage:
+  - winter

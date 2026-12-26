@@ -1,0 +1,288 @@
+id: eriogonum-umbellatum
+scientific_name: Eriogonum umbellatum
+family: Polygonaceae
+common_names:
+- sulphur buckwheat
+- sulphur-flower buckwheat
+- sulfur flower
+- buckwheat bush
+- slender buckwheat
+native_states:
+  value:
+  - AZ
+  - CA
+  - CO
+  - ID
+  - MT
+  - NM
+  - NV
+  - OR
+  - UT
+  - WA
+  - WY
+  sources:
+  - kew-wcvp
+introduced_states:
+  value: []
+  sources:
+  - kew-wcvp
+type:
+  value: forb
+  sources:
+  - ncsu-plant-toolbox
+  note: Its base is woody, so USDA calls it a low, woody perennial, and others call it a subshrub.
+lifespan:
+  value:
+  - perennial
+  sources:
+  - usda-plants
+  - ncsu-plant-toolbox
+  note: It can live more than 20 years (University of Washington).
+height_in:
+  value:
+    min: 6
+    max: 12
+  sources:
+  - ncsu-plant-toolbox
+  - conservation-garden-park
+  note: With the flowers. The mat of leaves is lower. There are many varieties, from flat mats to small shrubs.
+  disagreements:
+  - value:
+      min: 4
+      max: 24
+    sources:
+    - usda-plants
+    note: The range of all varieties. Some reach 4 ft
+  - value:
+      min: 4
+      max: 18
+    sources:
+    - uw-propagation-protocols
+spread_in:
+  value:
+    min: 12
+    max: 36
+  sources:
+  - ncsu-plant-toolbox
+  - conservation-garden-park
+  disagreements:
+  - value:
+      min: 4
+      max: 24
+    sources:
+    - usda-plants
+spacing_in:
+  value:
+    min: 12
+    max: 36
+  sources:
+  - ncsu-plant-toolbox
+bloom_months:
+  value:
+  - 6
+  - 7
+  - 8
+  sources:
+  - usda-plants
+  - conservation-garden-park
+  - uw-propagation-protocols
+  note: 'Plants at high elevation can bloom into October (USDA). Low, warm places start in May: art reference 360483774.'
+bloom_colors:
+  value:
+  - yellow
+  - orange
+  sources:
+  - conservation-garden-park
+  - usda-plants
+  note: Bright sulfur-yellow. The flowers stay on the plant and turn orange and copper-red with age.
+sun:
+  value:
+  - full
+  sources:
+  - usda-plants
+  - ncsu-plant-toolbox
+  - conservation-garden-park
+soil:
+  value:
+  - sand
+  - rocky
+  sources:
+  - usda-plants
+  note: Sandy to gravelly soil with fast drainage. Roots and crowns rot in wet soil.
+  disagreements:
+  - value:
+    - loam
+    - sand
+    sources:
+    - ncsu-plant-toolbox
+moisture:
+  value:
+  - dry
+  sources:
+  - usda-plants
+wildlife:
+  pollinators:
+    value:
+    - bees
+    - butterflies
+    - moths
+    sources:
+    - ncsu-plant-toolbox
+  specialists:
+    value:
+    - Euphilotes ancilla
+    - Plebejus lupini
+    sources:
+    - usda-plants
+    note: 'Two small blue butterflies. The caterpillars of Plebejus lupini eat this plant. USDA says that Euphilotes ancilla lives with a few of its varieties. USDA facts are in its fact sheet: https://plants.usda.gov/DocumentLibrary/factsheet/pdf/fs_erum.pdf'
+  notes:
+    value: Birds and small mammals eat the seeds. Quail, sage-grouse, deer and mountain sheep eat the leaves. There are many varieties, and some butterflies need the local one, so choose a local variety if you can.
+    sources:
+    - usda-plants
+season:
+  emergence_months: null
+  fruit_months:
+    value:
+    - 8
+    - 9
+    sources:
+    - uw-propagation-protocols
+    disagreements:
+    - value:
+      - 6
+      - 7
+      sources:
+      - usda-plants
+      note: In California and Oregon
+  fall_color:
+    value:
+    - red
+    - purple
+    sources:
+    - conservation-garden-park
+    - ncsu-plant-toolbox
+    note: The leaves turn burgundy and stay through winter. Some stay gray-green.
+  winter_form:
+    value: evergreen
+    sources:
+    - conservation-garden-park
+    note: NC State says semi-evergreen.
+  years_to_first_bloom:
+    value:
+      min: 2
+      max: 2
+    sources:
+    - usda-plants
+simulation:
+  clonal:
+    value: false
+    sources:
+    - usda-plants
+    note: One taproot holds the whole mat. It is almost impossible to divide.
+  spread_methods:
+    value:
+    - seed_gravity
+    estimate: true
+    sources:
+    - usda-plants
+    note: USDA says that the seed does not fall easily. No source says how it travels.
+  aggressiveness:
+    value: 1
+    estimate: true
+    sources:
+    - usda-plants
+    note: USDA knows of no environmental problems.
+  seed_production: null
+  self_seeding:
+    value: 2
+    estimate: true
+    sources:
+    - usda-plants
+    note: No source says how freely it seeds itself. Few of its seeds come up.
+  ease_from_seed:
+    value: 2
+    estimate: true
+    sources:
+    - usda-plants
+    note: USDA says that most seed needs 8 to 12 weeks of cold.
+references:
+  kew-wcvp: https://www.gbif.org/species/207528189
+  usda-plants: https://plants.usda.gov/DocumentLibrary/plantguide/pdf/pg_erum.pdf
+  ncsu-plant-toolbox: https://plants.ces.ncsu.edu/plants/eriogonum-umbellatum/
+  conservation-garden-park: https://conservationgardenpark.jvwcd.gov/plants/81/sulfur-flower-buckwheat/
+  uw-propagation-protocols: https://courses.washington.edu/esrm412/protocols/2006/ERUM.pdf
+art_references:
+- url: https://www.inaturalist.org/observations/360483774
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/657785850/large.jpg
+  author: h0ppergrass1139
+  license: CC BY-NC
+  notes: 'A whole plant: yellow balls on bare stalks above gray leaves. May 10, 2026, Reno, NV'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/360483774
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/657785877/large.jpg
+  author: h0ppergrass1139
+  license: CC BY-NC
+  notes: Yellow balls close by, with old dry heads. May 10, 2026, Reno, NV
+  stage:
+  - bloom
+  - bud
+- url: https://www.inaturalist.org/observations/251846938
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/450713264/large.jpeg
+  author: tgroo
+  license: CC BY-NC
+  notes: A plant that is a dome of yellow. June 16, 2017, Paulina, OR
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/87601036
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/144450960/large.jpg
+  author: Reid Hardin
+  license: CC BY
+  notes: A dense mound in bloom on bare rock, from the side. July 15, 2021, Mesa Verde National Park, CO
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/231147615
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/410504107/large.jpg
+  author: Adam Schneider
+  license: CC BY-NC
+  notes: Umbels and leaves from the side. July 17, 2024, Forest Road 39, Wallowa County, OR
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/387562393
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/709701807/large.jpg
+  author: Bellamy J. Beltramea
+  license: CC BY-NC
+  notes: Old flowers in rust-orange above green leaves. August 2, 2026, Laramie, WY
+  stage:
+  - fruit
+  - summer
+- url: https://www.inaturalist.org/observations/181802056
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/316859596/large.jpeg
+  author: mhorner
+  license: CC BY-NC
+  notes: Old flowers in red and orange. September 3, 2023, Baker, NV
+  stage:
+  - fruit
+  - summer
+- url: https://www.inaturalist.org/observations/7812521
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/10277808/large.jpg
+  author: Courtney Kelly Jett
+  license: CC BY-NC
+  notes: A silver-gray mat with a ruler. September 4, 2017, La Pine, OR
+  stage:
+  - summer
+- url: https://www.inaturalist.org/observations/330855750
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/600058148/large.jpg
+  author: Braydon Lake
+  license: CC BY-NC
+  notes: Dry, rust-brown heads that stand, above dark red leaves. December 14, 2025, Orangeville, UT
+  stage:
+  - winter
+  - fruit
+- url: https://www.inaturalist.org/observations/332747762
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/603942361/large.jpg
+  author: larvalfishguy
+  license: CC BY-NC
+  notes: Dark red and gray leaves close by. December 29, 2025, Grand Lake, CO
+  stage:
+  - winter

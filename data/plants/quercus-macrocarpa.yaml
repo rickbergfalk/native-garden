@@ -1,0 +1,315 @@
+id: quercus-macrocarpa
+scientific_name: Quercus macrocarpa
+dnr_taxon: Quercus macrocarpa
+family: Fagaceae
+common_names:
+- bur oak
+state_native:
+  MN:
+    value: true
+    sources:
+    - mn-dnr-checklist
+native_states:
+  value:
+  - AL
+  - AR
+  - CT
+  - IA
+  - IL
+  - IN
+  - KS
+  - KY
+  - LA
+  - MA
+  - MD
+  - ME
+  - MI
+  - MN
+  - MO
+  - MT
+  - ND
+  - NE
+  - NY
+  - OH
+  - OK
+  - PA
+  - SD
+  - TN
+  - TX
+  - VA
+  - VT
+  - WI
+  - WV
+  - WY
+  sources:
+  - kew-wcvp
+introduced_states:
+  value: []
+  sources:
+  - kew-wcvp
+type:
+  value: tree
+  sources:
+  - usfs-feis
+  disagreements:
+  - value: shrub
+    sources:
+    - usfs-feis
+    note: lists both tree and tree-shrub; on dry, exposed sites in the west and north of its range it may grow as a shrub under 16 ft
+lifespan:
+  value:
+  - perennial
+  sources:
+  - mn-dnr-checklist
+height_in:
+  value:
+    min: 840
+    max: 1200
+  sources:
+  - ncsu-plant-toolbox
+  - minnesota-wildflowers
+  note: Minnesota Wildflowers gives only a maximum (to 100 ft); the minimum is from NC State, which gives 70 to 80 ft. FEIS notes much shorter, shrubby trees on dry sites.
+spread_in:
+  value:
+    min: 840
+    max: 960
+  sources:
+  - ncsu-plant-toolbox
+  note: Minnesota Wildflowers says the crown of an open-grown tree can be wider than the tree is tall.
+spacing_in: null
+bloom_months:
+  value:
+  - 4
+  - 5
+  sources:
+  - usfs-feis
+  note: Minnesota Wildflowers says early spring, with no months.
+  disagreements:
+  - value:
+    - 4
+    - 5
+    - 6
+    sources:
+    - usfs-feis
+    note: April to early June
+bloom_colors:
+  value:
+  - green
+  - yellow
+  sources:
+  - ncsu-plant-toolbox
+  note: Catkins.
+  disagreements:
+  - value:
+    - green
+    sources:
+    - minnesota-wildflowers
+    note: greenish catkins
+sun:
+  value:
+  - full
+  - part
+  sources:
+  - ncsu-plant-toolbox
+  note: NC State says that it prefers full sun. Minnesota Wildflowers and FEIS call it shade-intolerant.
+  disagreements:
+  - value:
+    - full
+    sources:
+    - minnesota-wildflowers
+soil: null
+moisture:
+  value:
+  - dry
+  - medium
+  sources:
+  - ncsu-plant-toolbox
+  note: NC State says that rich bottomland is best, and that it tolerates dry soil.
+season:
+  emergence_months:
+    value:
+    - 4
+    - 5
+    sources:
+    - season-watch
+    - minnesota-wildflowers
+    note: Leaf-out. In Ramsey County the buds break on April 24 on average (April 5 to May 31). A Season Watch photo shows leaves still growing on May 16 (Stearns County). Minnesota Wildflowers also says late April to early May.
+  fruit_months:
+    value:
+    - 7
+    - 8
+    - 9
+    - 10
+    sources:
+    - season-watch
+    - usda-plants
+    note: Combined. Season Watch shows green acorns on July 25 (Carver County) and ripening ones on August 11 (Hennepin County). Many acorns fell on August 13, 1998 and August 23, 1999 in the St. The USDA fact sheet says they fall from August to as late as November. Only trees old enough to bear have acorns, and big crops come every 2-3 years (USDA).
+  fall_color:
+    value:
+    - yellow
+    - brown
+    sources:
+    - usda-plants
+    - minnesota-wildflowers
+    note: USDA says yellow or brown; Minnesota Wildflowers says golden brown.
+    disagreements:
+    - value:
+      - yellow
+      - orange
+      sources:
+      - season-watch
+      note: a Minnesota source
+  winter_form:
+    value: standing
+    sources:
+    - season-watch
+    note: The tree stands.
+  years_to_first_bloom:
+    value:
+      min: 30
+      max: 35
+    sources:
+    - usda-plants
+    note: Combined. Years to the first acorns, not flowers, which no source gives.
+    disagreements:
+    - value:
+        min: 10
+        max: 10
+      sources:
+      - usda-plants
+      note: trees planted in open, weed-free ground in Montana bore many acorns by age 10 (USDA fact sheet)
+wildlife:
+  pollinators: null
+  specialists:
+    value:
+    - Satyrium edwardsii
+    - Erynnis juvenalis
+    - Erynnis brizo
+    - Erynnis horatius
+    - Cameraria hamadryadella
+    sources:
+    - mn-dnr-pollination-guide
+  notes: null
+simulation:
+  clonal:
+    value: true
+    sources:
+    - mn-dnr-pollination-guide
+  spread_methods:
+    value:
+    - seed_animal
+    sources:
+    - usfs-feis
+    note: FEIS says rodents such as squirrels carry and cache the acorns, sometimes 150 m or more; birds rarely move them.
+  aggressiveness:
+    value: 2
+    estimate: true
+    sources:
+    - usfs-feis
+  seed_production:
+    value: medium
+    estimate: true
+    sources:
+    - usfs-feis
+  self_seeding:
+    value: 2
+    estimate: true
+    sources:
+    - minnesota-wildflowers
+    note: 'Weak hint: a comment on Minnesota Wildflowers says many acorns sprout, but the seedlings die young.'
+  ease_from_seed: null
+references:
+  kew-wcvp: https://www.gbif.org/species/207131704
+  mn-dnr-checklist: https://files.dnr.state.mn.us/natural_resources/plants/2026-mn-vascular-plant-checklist.xlsx
+  mn-dnr-pollination-guide: https://files.dnr.state.mn.us/eco/mcbs/pollinators/pollination-guide.xlsx
+  minnesota-wildflowers: https://www.minnesotawildflowers.info/tree/bur-oak
+  usfs-feis: https://www.fs.usda.gov/database/feis/plants/tree/quemac/all.html
+  season-watch: https://seasonwatch.umn.edu/bur-oak
+  usda-plants: https://plants.usda.gov/DocumentLibrary/factsheet/pdf/fs_quma2.pdf
+  ncsu-plant-toolbox: https://plants.ces.ncsu.edu/plants/quercus-macrocarpa/
+art_references:
+- url: https://www.inaturalist.org/observations/352834495
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/643873257/large.jpg
+  author: mahpin
+  license: CC BY-NC
+  notes: Folded, pale green leaves that come out of a thick bud. April 24, Saint Paul, Minnesota
+  stage:
+  - spring
+- url: https://www.inaturalist.org/observations/130387472
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/221735214/large.jpeg
+  author: Jeff Hansen
+  license: CC BY
+  notes: A seedling with four leaves that have shallow lobes. August 11, Union Township, South Dakota. The main photo for year 1
+  stage:
+  - young
+  - summer
+- url: https://www.inaturalist.org/observations/162419752
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/280840691/large.jpg
+  author: Alex Binck
+  license: CC BY-NC
+  notes: A low, bushy seedling, called wild by its observer, with broad, lobed leaves. May 18, Sacramento, California
+  stage:
+  - young
+  - spring
+- url: https://www.inaturalist.org/observations/908960
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/1158552/large.JPG
+  author: aseglias
+  license: CC BY-NC
+  notes: A sapling with one thin stem and leaves in groups at the shoot tips. October 2, Evanston, Illinois
+  stage:
+  - young
+  - fall
+- url: https://www.inaturalist.org/observations/314205794
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/567494026/large.jpg
+  author: farmerschueler
+  license: CC BY-NC
+  notes: A young tree with one dark, slender trunk, an open crown and bright green leaves. August 18, Brainerd, Minnesota. The main photo for year 8
+  stage:
+  - young
+  - summer
+- url: https://www.inaturalist.org/observations/88686070
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/146359271/large.jpeg
+  author: Craig Martin
+  license: CC0
+  notes: 'The lower side of a leaf: pale gray-green, narrow in the middle and broad toward the tip. July 26, Albert Lea Township, Minnesota'
+  stage:
+  - summer
+- url: https://www.inaturalist.org/observations/264601945
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/475139228/large.jpeg
+  author: Eric Schmidt
+  license: CC BY
+  notes: A small tree with green, yellow and brown leaves together. October 11, Minneapolis, Minnesota. It can be planted
+  stage:
+  - young
+  - fall
+- url: https://www.inaturalist.org/observations/324939085
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/588232234/large.jpg
+  author: greyduck63
+  license: CC BY-NC
+  notes: A seedling with orange-brown leaves. November 4, Oronoco, Minnesota
+  stage:
+  - young
+  - fall
+- url: https://www.inaturalist.org/observations/19607196
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/30182003/large.jpeg
+  author: Eric Koberle
+  license: CC BY-NC
+  notes: A young, bare tree with one trunk and short, thick, crooked twigs. December 29, Marquette County, Wisconsin. The main photo for the winter
+  stage:
+  - young
+  - winter
+- url: https://www.inaturalist.org/observations/69859628
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/113453409/large.jpeg
+  author: Angus Mossman
+  license: CC BY-NC
+  notes: A young, bare tree with ridged bark and many short twigs. February 17, Wisconsin
+  stage:
+  - young
+  - winter
+- url: https://www.inaturalist.org/observations/43416008
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/68888697/large.jpeg
+  author: Angie Gupta
+  license: CC BY-NC
+  notes: Pale gray, corky twigs. April 25, Olmsted County, Minnesota
+  stage:
+  - winter

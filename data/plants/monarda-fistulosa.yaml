@@ -1,0 +1,253 @@
+id: monarda-fistulosa
+scientific_name: Monarda fistulosa
+dnr_taxon: Monarda fistulosa
+family: Lamiaceae
+common_names:
+- wild bergamot
+state_native:
+  MN:
+    value: true
+    sources:
+    - mn-dnr-checklist
+native_states:
+  value:
+  - AL
+  - AR
+  - AZ
+  - CO
+  - CT
+  - DC
+  - FL
+  - GA
+  - IA
+  - ID
+  - IL
+  - IN
+  - KS
+  - KY
+  - LA
+  - MA
+  - MD
+  - ME
+  - MI
+  - MN
+  - MO
+  - MS
+  - MT
+  - NC
+  - ND
+  - NE
+  - NH
+  - NJ
+  - NM
+  - NY
+  - OH
+  - OK
+  - OR
+  - PA
+  - RI
+  - SD
+  - TN
+  - TX
+  - VA
+  - VT
+  - WA
+  - WI
+  - WV
+  - WY
+  sources:
+  - kew-wcvp
+introduced_states:
+  value: []
+  sources:
+  - kew-wcvp
+type:
+  value: forb
+  sources:
+  - mn-dnr-checklist
+lifespan:
+  value:
+  - perennial
+  sources:
+  - mn-dnr-checklist
+height_in:
+  value:
+    min: 24
+    max: 48
+  sources:
+  - minnesota-wildflowers
+spread_in:
+  value:
+    min: 24
+    max: 36
+  sources:
+  - ncsu-plant-toolbox
+spacing_in: null
+bloom_months:
+  value:
+  - 6
+  - 7
+  - 8
+  sources:
+  - minnesota-wildflowers
+bloom_colors:
+  value:
+  - purple
+  - pink
+  sources:
+  - minnesota-wildflowers
+  disagreements:
+  - value:
+    - purple
+    - pink
+    - white
+    sources:
+    - minnesota-wildflowers
+    note: white flowers occur rarely
+sun:
+  value:
+  - full
+  - part
+  sources:
+  - ncsu-plant-toolbox
+  disagreements:
+  - value:
+    - full
+    sources:
+    - minnesota-wildflowers
+soil: null
+moisture:
+  value:
+  - dry
+  - medium
+  sources:
+  - ncsu-plant-toolbox
+season:
+  emergence_months:
+    value:
+    - 4
+    sources:
+    - season-watch
+    note: 'From one dated Season Watch photo: new shoots with leaves on April 18, 2021, Washington County, Minnesota. No source gives a range of months.'
+  fruit_months:
+    value:
+    - 8
+    - 9
+    - 10
+    sources:
+    - season-watch
+    - minnesota-wildflowers
+    note: Inference. Season Watch photos show the seed head turning from green to brown on August 18 and dry and brown on August 30 (Minnesota).
+  fall_color:
+    value:
+    - brown
+    sources:
+    - season-watch
+    note: 'A Season Watch photo from October 24 (Ramsey County) shows every part above ground dead, dry and dark brown. No cited source describes leaf color before that. Unverified: one art reference photo (iNaturalist 97032650, October 3, Minnesota) shows a low leafy shoot with purple-red leaves.'
+  winter_form:
+    value: standing
+    sources:
+    - season-watch
+    - minnesota-wildflowers
+    note: Inference. A Season Watch photo from January 30 (Stearns County) shows the dried stems of the previous year, which mark where new growth comes up in spring. In Minnesota Wildflowers comments, the site author says to leave the stems for birds that eat the seed and insects that winter in the stems.
+  years_to_first_bloom: null
+wildlife:
+  pollinators: null
+  specialists:
+    value:
+    - Dufourea monardae
+    - Lintneria eremitus
+    - Pyrausta generosa
+    - Pyrausta signatalis
+    sources:
+    - mn-dnr-pollination-guide
+  notes: null
+simulation:
+  clonal:
+    value: true
+    sources:
+    - mn-dnr-pollination-guide
+  spread_methods:
+    value:
+    - rhizome
+    - seed_gravity
+    estimate: true
+    sources:
+    - minnesota-wildflowers
+    note: 'The seed mode is an estimate: seed ripens inside the dry calyx and has no plume (Minnesota Wildflowers).'
+  aggressiveness: null
+  seed_production: null
+  self_seeding: null
+  ease_from_seed: null
+references:
+  kew-wcvp: https://www.gbif.org/species/207236966
+  mn-dnr-checklist: https://files.dnr.state.mn.us/natural_resources/plants/2026-mn-vascular-plant-checklist.xlsx
+  mn-dnr-pollination-guide: https://files.dnr.state.mn.us/eco/mcbs/pollinators/pollination-guide.xlsx
+  minnesota-wildflowers: https://www.minnesotawildflowers.info/flower/wild-bergamot
+  season-watch: https://seasonwatch.umn.edu/wild-bergamot
+  ncsu-plant-toolbox: https://plants.ces.ncsu.edu/plants/monarda-fistulosa/
+art_references:
+- url: https://www.inaturalist.org/observations/229955390
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/408244781/large.jpeg
+  author: eomizo
+  license: CC BY-NC
+  notes: 'Whole stand in bloom: many branched stems with lavender heads against the sky. July 17, St. Anthony, Minnesota'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/14588630
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/21742319/large.jpg
+  author: Alex Abair
+  license: CC BY
+  notes: 'Flower head from the side: ring of green calyx tubes under lavender two-lipped flowers, pale bracts. July 21, Winona County, Minnesota'
+  stage:
+  - bloom
+- url: https://www.inaturalist.org/observations/296687263
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/534248069/large.jpg
+  author: ms_le
+  license: CC BY-NC
+  notes: 'Flower buds: green heads wrapped in pale yellow-green bracts, among leaves. July 9, Prior Lake, Minnesota'
+  stage:
+  - bud
+- url: https://www.inaturalist.org/observations/217750054
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/385246784/large.jpg
+  author: mpleasants53
+  license: CC BY-NC
+  notes: 'Leaves close up on young leafy stems, before buds: opposite, toothed, lance-shaped. May 23, Minneapolis'
+  stage:
+  - spring
+- url: https://www.inaturalist.org/observations/240401918
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/428300471/large.jpeg
+  author: Jonathan Sellman
+  license: CC BY-NC
+  notes: 'Ripe seed head close up in a hand: a dark brown ball of dry calyx tubes. September 7, Inver Grove Heights, Minnesota'
+  stage:
+  - fruit
+- url: https://www.inaturalist.org/observations/261651337
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/470108502/large.jpeg
+  author: sls42
+  license: CC BY-NC
+  notes: Dry brown seed heads standing on bare stems in a tan prairie. November 26, Afton, Minnesota
+  stage:
+  - fall
+  - fruit
+- url: https://www.inaturalist.org/observations/97032650
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/161290638/large.jpg
+  author: kamonsen
+  license: CC BY-NC
+  notes: 'Fall: a low leafy shoot (no flower head) with opposite leaves turned purple-red, in green and tan grass. October 3, Hastings, Minnesota'
+  stage:
+  - fall
+- url: https://www.inaturalist.org/observations/343466604
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/625664195/large.jpg
+  author: sls42
+  license: CC BY-NC
+  notes: 'Winter: many dead stems standing, each seed head capped with snow. February 4, Roseville, Minnesota'
+  stage:
+  - winter
+- url: https://www.inaturalist.org/observations/276412433
+  image_url: https://inaturalist-open-data.s3.amazonaws.com/photos/496393016/large.jpeg
+  author: Klstaley
+  license: CC BY-NC
+  notes: 'Spring emergence: a small new shoot in last year''s dead grass, next to a ruler. April 26, Washington County, Minnesota'
+  stage:
+  - spring
