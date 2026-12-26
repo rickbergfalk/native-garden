@@ -1,5 +1,5 @@
 // The place a garden is in: the ground, and (if the yard file has one) the house, the driveway,
-// the sidewalk, the street and the guessed neighbor houses. A yard file with no `house` is open land.
+// the sidewalk and the street. A yard file with no `house` is open land.
 import * as THREE from 'three';
 
 export const FT = 12; // Scene units are inches.
@@ -12,11 +12,10 @@ export function box(w, h, d, color, x, y, z, { shadow = true } = {}) {
   return m;
 }
 
-// Returns the site group, the meshes that block the sun, and a switch for the neighbor houses.
+// Returns the site group and the meshes that block the sun.
 export function buildSite(scene, Y) {
   const facing = Y.house?.facing_deg ?? 180;
   const obstacles = [];
-  let neighborGroups = [], neighborObstacles = [];
   // The site group holds everything in the house's own frame: +z out the front door, +x to the right
   // of a person who faces the front door. It turns so the front faces house.facing_deg.
   const site = new THREE.Group();
@@ -41,9 +40,8 @@ export function buildSite(scene, Y) {
     flat(-120, 120, S.sidewalk_ft, S.sidewalk_ft + S.sidewalk_width_ft, '#c9c6bd', 0.6);
     flat(-120, 120, S.sidewalk_ft + S.sidewalk_width_ft + (S.boulevard_ft ?? 6), S.sidewalk_ft + S.sidewalk_width_ft + (S.boulevard_ft ?? 6) + 30, '#3f4042', 0.3);
     // The house: a box with a gable roof whose ridge runs front to back.
-    function makeHouse(dx) {
+    function makeHouse() {
       const g = new THREE.Group();
-      g.position.x = dx;
       const h = Y.house, w = h.width_ft * FT, d = h.depth_ft * FT, eave = h.eave_ft * FT, rise = (h.ridge_ft - h.eave_ft) * FT;
       const siding = mat('#cfc3a8'), roofMat = mat('#5d524b');
       const body = box(w, eave, d, siding, 0, eave / 2, 0);
@@ -62,7 +60,7 @@ export function buildSite(scene, Y) {
       obstacles.push(body, gable, ...roofs);
       return g;
     }
-    const house = makeHouse(0);
+    const house = makeHouse();
     site.add(house);
     {
       // Details on the front wall, to match the street photo: garage door, front door, windows, porch.
@@ -92,13 +90,6 @@ export function buildSite(scene, Y) {
       site.add(porchRoof);
       obstacles.push(porchRoof);
     }
-    const houseObstacles = obstacles.length;
-    neighborGroups = [-1, 1].map((s) => {
-      const n = makeHouse(s * (Y.house.width_ft + Y.neighbors.gap_ft) * FT);
-      site.add(n);
-      return n;
-    });
-    neighborObstacles = obstacles.splice(houseObstacles);
   }
 
   // Compass: an arrow on the lawn that points north, outside the house's turn.
@@ -115,6 +106,5 @@ export function buildSite(scene, Y) {
     label.position.set(at.x, 30, at.z - 90);
     scene.add(arrow, label);
   }
-  const setNeighbors = (on) => { for (const n of neighborGroups) n.visible = on; };
-  return { site, obstacles, neighborObstacles, setNeighbors };
+  return { site, obstacles };
 }

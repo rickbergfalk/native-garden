@@ -23,7 +23,6 @@
     cam=NAME        garden (default) | sidewalk | orbit | street | top | plan | iso
     az=DIR          for cam=iso: the compass side the camera looks from (N, NE, E, SE, S, SW, W, NW)
     sunmap=1        show the hours of direct sun on the ground for the whole day
-    neighbors=1     add the guessed neighbor houses
     age=N           the plants' year: 1 is the year they grow from seed (default: planting.age_years in the yard file)
     sizes=MODE      exaggerated (default: some parts larger than life, so they show at yard distance) | realistic (life size)
     lives=MODE      return (default: every plant comes back each year) | dieoff (annuals and short-lived plants die at the end of their life)
@@ -309,7 +308,6 @@
   <div class="views" id="views"></div>
   <h3>Sun</h3>
   <label><input id="sunmap" type="checkbox"> Hours of direct sun on the ground</label>
-  <label><input id="neighbors" type="checkbox"> Neighbor houses (guessed size and distance)</label>
   <div id="beds"></div>
   <p class="muted" id="notes"></p>
 </div>

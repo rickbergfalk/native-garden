@@ -91,7 +91,6 @@ const state = {
   date: q.get('date') || '2026-06-21',
   time: Number(q.get('time') || LIGHT_HOUR),
   sunmap: q.get('sunmap') === '1',
-  neighbors: q.get('neighbors') === '1',
   age: Number(q.get('age') || Y.planting.age_years || 3),
   ...loadView(localStorage, q), // sizes and lives
 };
@@ -256,7 +255,7 @@ function refreshSunMap() {
   $('legend').style.display = state.sunmap ? 'block' : 'none';
   $('legend').innerHTML = `Direct sun, ${fmtDate()}:` + ['full', 'part', 'shade'].map((k) =>
     `<span style="background:rgb(${classColor[k]})"></span>${{ full: `full (${C.full_h}+ h)`, part: `part (${C.part_h}–${C.full_h} h)`, shade: `shade (under ${C.part_h} h)` }[k]}`).join('');
-  const plants = living(), hours = sunMap.compute(state.date, state.neighbors, plants);
+  const plants = living(), hours = sunMap.compute(state.date, plants);
   if (!plants.length) { $('beds').innerHTML = ''; return; }
   const rows = [...G.beds, null].map((b) => {
     const mine = plants.map((s, i) => ({ s, h: hours[i] })).filter(({ s }) => bedAt(s.x, s.z) === (b ?? undefined));
@@ -285,14 +284,13 @@ function addYearOption(n) {
 addYearOption(state.age);
 showDate();
 $('sunmap').checked = state.sunmap;
-$('neighbors').checked = state.neighbors;
 for (const [key, options] of Object.entries(CHOICES)) {
   $(key).replaceChildren(...options.map(([v, t]) => new Option(t, v)));
   $(key).value = state[key];
   $(key).onchange = () => { saveView(localStorage, key, $(key).value); applyView({ ...state, [key]: $(key).value }); };
 }
 $('age').value = state.age;
-const showNotes = () => { $('notes').textContent = [G.note, Y.note, Y.location.note, Y.neighbors?.note].filter(Boolean).join(' '); };
+const showNotes = () => { $('notes').textContent = [G.note, Y.note, Y.location.note].filter(Boolean).join(' '); };
 showNotes();
 for (const [label, kind, az] of [...cameras.views.map((v) => [v[0].toUpperCase() + v.slice(1), v]), ...Object.keys(AZ).map((a) => [a, 'iso', a])]) {
   const b = document.createElement('button');
@@ -333,7 +331,6 @@ $('week').oninput = () => goToDay(Number($('week').value) * 7);
 $('week').onchange = () => refreshSunMap();
 $('age').onchange = () => { state.age = Number($('age').value); updatePlants(); updateLabel(); countLost(); showStrip(); };
 $('sunmap').onchange = () => { state.sunmap = $('sunmap').checked; refreshSunMap(); };
-$('neighbors').onchange = () => { state.neighbors = $('neighbors').checked; place.setNeighbors(state.neighbors); shadowsOld = true; refreshSunMap(); };
 
 // Play the season: move the date one day at a time, and rebuild the plants for each day.
 let dayCarry = 0, buildMs = 0;
@@ -395,7 +392,6 @@ const LOOK = { garden: 'Stand at the garden', sidewalk: 'From the sidewalk', str
 $('look').replaceChildren(...Object.entries(LOOK).filter(([k]) => cameras.views.includes(k)).map(([k, t]) => Object.assign(document.createElement('button'), { textContent: t, onclick: () => { $('look').hidden = true; setCamera(k); } })),
   Object.assign(document.createElement('button'), { textContent: 'Year of color, plant by plant', onclick: () => { $('look').hidden = true; $('strip').querySelector('.fold')?.click(); } }));
 
-place.setNeighbors(state.neighbors);
 updatePlants();
 for (const p of scenePlants) spots.set(p.seed, field.add(p));
 // With no date in the address, open on the day with the most flowers.
@@ -472,7 +468,7 @@ $('guide').onclick = () => pick();
 const editor = new Editor({
   site, cameras, dom: renderer.domElement, panel: $('editor'), index, ensure, pick, changed,
   // The sun of the growing season, not of the date on show.
-  bedSun: (b) => sunMap.bedSun(b, ['05-15', '07-01', '08-15'].map((d) => `${YEAR}-${d}`), state.neighbors),
+  bedSun: (b) => sunMap.bedSun(b, ['05-15', '07-01', '08-15'].map((d) => `${YEAR}-${d}`)),
   dataOf: (id) => species[id]?.plant, garden: () => G, undo: () => jump(history.undo()), redo: () => jump(history.redo()), finish: () => menu.setEdit(false),
 });
 const grid = new Grid(site, cameras, $('grid'));
