@@ -53,7 +53,7 @@ export class Picker {
     this.dialog?.showModal();
     try {
       if (!this.entries) {
-        this.box.replaceChildren(el('p', { className: 'wait', textContent: 'Loading the plants…' }));
+        this.box.replaceChildren(el('p', { className: 'wait', textContent: 'Loading…' }));
         [this.entries, this.sources] = await Promise.all([Promise.all(Object.entries(this.index).map(async ([key, card]) => {
           const sp = await loadSpecies(key);
           return { id: key, name: card.name, card, sp, plant: sp.plant };

@@ -11,7 +11,7 @@
 <link rel="icon" href="icon.svg">
 <link rel="apple-touch-icon" href="icon-180.png">
 <!--
-  A house with planted beds, lit by the real sun for a place, date and time.
+  A house with planted beds, lit by the real sun for a place and a date, always at the same solar hour.
   Needs the local server: experiments/serve.sh, then open http://127.0.0.1:8765/app/
   URL options (all optional; the panel changes most of them too):
     yard=NAME       yard file in yards/, with beds that fill at random (with no yard, garden or saved, the first example in site.json opens)
@@ -19,7 +19,7 @@
     state=MN        the state of the garden (two letters)
     saved=ID        garden saved in this browser; edit=1 opens it in the editor
     date=YYYY-MM-DD the day (default: the day with the most flowers; in a render 2026-06-21)
-    time=H          the clock hour, decimal (default: 15 = 3 p.m.)
+    time=H          the solar hour of the light, for checks (12 is noon; default: 10, mid-morning)
     cam=NAME        garden (default) | sidewalk | orbit | street | top | plan | iso
     az=DIR          for cam=iso: the compass side the camera looks from (N, NE, E, SE, S, SW, W, NW)
     sunmap=1        show the hours of direct sun on the ground for the whole day
@@ -273,7 +273,7 @@
 <div id="look" hidden></div>
 <div id="shared" hidden><span id="sharedText">A shared garden. Save a copy to keep it and change it.</span><button id="keep">Save a copy</button><button id="notNow" aria-label="Close">✕</button></div>
 <div id="dock"></div>
-<div id="loading"><div><b>The garden grows…</b><span>It loads the plants. This can take a few seconds.</span></div></div>
+<div id="loading"><div><b>Loading…</b></div></div>
 <div id="panel">
   <button id="closeMenu">Close</button>
   <button id="guide" class="indock">Plant guide</button>
@@ -285,10 +285,7 @@
   <span class="ondock">Speed of the season</span> <select id="speed" title="How fast the days go by">
     <option value="3">3 days a second</option><option value="7" selected>1 week a second</option><option value="14">2 weeks a second</option><option value="30">1 month a second</option>
   </select>
-  <span class="muted indock">(the clock stays at the time below; after December, the next year starts)</span>
-  <label>Time <b id="clock"></b> <span id="sunText" class="muted"></span>
-    <input id="time" type="range" min="4" max="22" step="0.25"></label>
-  <button id="play">Play the day</button>
+  <span class="muted indock">(after December, the next year starts)</span>
   <h3>How plants look and live</h3>
   <label>Sizes <select id="sizes"></select></label>
   <label>Annuals and short-lived plants <select id="lives"></select></label>

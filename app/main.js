@@ -6,13 +6,13 @@ import * as THREE from 'three';
 import { loadJson as getJson } from './load.js';
 import { loadSpecies } from './species.js';
 import { dayOfYear, plantState } from './season.js';
-import { sunPosition, clockToDate, sunVector } from './sun.js';
+import { sunPosition, solarToDate, sunVector } from './sun.js';
 import { outlineOf } from './shape.js';
 import { buildSite, box, mat, FT } from './yard/site.js';
 import { fillYard, spacingOf } from './yard/planting.js';
 import { newPlants } from './reseed.js';
 import { PlantField } from './yard/field.js';
-import { SunMap, classColor, compass } from './yard/sunlight.js';
+import { SunMap, classColor } from './yard/sunlight.js';
 import { Cameras, AZ } from './yard/cameras.js';
 import { Editor } from './yard/editor.js';
 import { Grid } from './yard/grid.js';
@@ -82,16 +82,20 @@ const render = q.get('render') === '1';
 if (render) document.body.classList.add('render');
 const W = render ? Number(q.get('w') || 1400) : innerWidth, H = render ? Number(q.get('h') || 900) : innerHeight;
 
+const LIGHT = { sky: '#e6eef5', ground: '#a89c7c', sky_intensity: 1.9, sun: '#fff2dc', sun_intensity: 2.6 };
+// The solar hour of the light (12 is noon), and the lowest sun in degrees. The owner wanted one light with no dark hours.
+// Mid-morning: on open land it looks the same as mid-afternoon, and it lights the beds of the example house better.
+const LIGHT_HOUR = 10, LOW_SUN = 12;
+
 const state = {
   date: q.get('date') || '2026-06-21',
-  time: Number(q.get('time') || 15),
+  time: Number(q.get('time') || LIGHT_HOUR),
   sunmap: q.get('sunmap') === '1',
   neighbors: q.get('neighbors') === '1',
   age: Number(q.get('age') || Y.planting.age_years || 3),
   ...loadView(localStorage, q), // sizes and lives
 };
 
-const LIGHT = { sky: '#e6eef5', ground: '#a89c7c', sky_intensity: 1.9, sun: '#fff2dc', sun_intensity: 2.6 };
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: render });
 // More than 2 pixels per point shows no difference here, and costs a phone much time.
 let sharpness = render ? 1 : Math.min(devicePixelRatio, 2);
@@ -103,10 +107,10 @@ renderer.toneMapping = THREE.NeutralToneMapping;
 document.body.appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
-const skyDay = new THREE.Color('#dfe9f0'), skyDusk = new THREE.Color('#5b6478');
-scene.background = skyDay.clone();
+const sky = new THREE.Color('#dfe9f0');
+scene.background = sky.clone();
 // The horizon fades into the sky. Views from above are far away and need no haze, so the haze starts behind them.
-const haze = scene.fog = new THREE.Fog(skyDay.clone(), 1, 2);
+const haze = scene.fog = new THREE.Fog(sky.clone(), 1, 2);
 const hemi = new THREE.HemisphereLight(LIGHT.sky, LIGHT.ground, LIGHT.sky_intensity);
 scene.add(hemi);
 const sun = new THREE.DirectionalLight(LIGHT.sun, LIGHT.sun_intensity);
@@ -128,7 +132,7 @@ let shadowsOld = true; // the sun or a shadow caster changed since the last shad
 fitShadows();
 scene.add(sun, sun.target);
 
-let strip = null, playing = false, seasonPlaying = false;
+let strip = null, seasonPlaying = false;
 const place = buildSite(scene, Y);
 const { site } = place;
 const BED_TOP = 3; // Inches of soil above the lawn.
@@ -221,32 +225,21 @@ const cameras = new Cameras(site, Y, renderer.domElement, W / H, focus, freeArea
 const YEAR = Number(state.date.slice(0, 4));
 const dateOfDay = (d) => new Date(Date.UTC(YEAR, 0, 1 + d)).toISOString().slice(0, 10);
 const fmtDate = () => new Date(`${state.date}T12:00:00`).toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
-function fmtClock(h) {
-  const hh = Math.floor(h), mm = Math.round((h - hh) * 60);
-  return `${((hh + 11) % 12) + 1}:${String(mm).padStart(2, '0')} ${hh < 12 ? 'a.m.' : 'p.m.'}`;
-}
 const updatePlants = () => { showNewPlants(); field.setTime(dayOfYear(state.date), state.age); strip?.setDay(field.day); };
 
-// Sun light for the chosen moment.
+// The light: the real sun of the date, always at the same solar hour, so its height and the shadows follow
+// the season. It never goes under LOW_SUN, so a winter day in the far north is not dark.
 function applySun() {
-  const p = sunPosition(clockToDate(state.date, state.time, Y.location.std_offset_h, Y.location.dst), Y.location.lat, Y.location.lon);
-  const clamp = THREE.MathUtils.clamp;
-  sun.position.copy(new THREE.Vector3(...sunVector(p)).multiplyScalar(3000));
-  sun.intensity = LIGHT.sun_intensity * clamp(p.elevation / 12, 0, 1);
-  hemi.intensity = LIGHT.sky_intensity * (0.25 + 0.75 * clamp((p.elevation + 6) / 18, 0, 1));
-  scene.background.copy(skyDusk).lerp(skyDay, clamp((p.elevation + 6) / 16, 0, 1));
-  haze.color.copy(scene.background);
+  const p = sunPosition(solarToDate(state.date, state.time, Y.location.lon), Y.location.lat, Y.location.lon);
+  sun.position.copy(new THREE.Vector3(...sunVector({ ...p, elevation: Math.max(p.elevation, LOW_SUN) })).multiplyScalar(3000));
   shadowsOld = true;
-  $('clock').textContent = fmtClock(state.time);
-  $('sunText').textContent = p.elevation > 0
-    ? `sun ${p.elevation.toFixed(0)}° up, in the ${compass(p.azimuth)}` : 'sun below the horizon';
 }
 
 function updateLabel() {
   dock.set({ day: Math.round(dayOfYear(state.date)), date: fmtDate(), year: state.age, playing: seasonPlaying });
   // The bar of a phone shows the date, so the label has room for the garden's name.
   if (isPhone() && !render) { $('label').textContent = G.name; return; }
-  $('label').textContent = `${cameras.name} · Year ${state.age}, ${fmtDate()}, ${fmtClock(state.time)}${state.sizes === 'realistic' ? ' · life-size parts' : ''}${state.lives === 'dieoff' ? ' · plants die off' : state.lives === 'reseed' ? ' · plants die off and reseed' : ''}`;
+  $('label').textContent = `${cameras.name} · Year ${state.age}, ${fmtDate()}${state.sizes === 'realistic' ? ' · life-size parts' : ''}${state.lives === 'dieoff' ? ' · plants die off' : state.lives === 'reseed' ? ' · plants die off and reseed' : ''}`;
 }
 function setCamera(kind, az) {
   cameras.set(kind, az);
@@ -290,7 +283,6 @@ function addYearOption(n) {
 }
 addYearOption(state.age);
 showDate();
-$('time').value = state.time;
 $('sunmap').checked = state.sunmap;
 $('neighbors').checked = state.neighbors;
 for (const [key, options] of Object.entries(CHOICES)) {
@@ -331,7 +323,7 @@ function countLost() {
 // Scrubbing moves the sun at once; the plants catch up over the next frames (see field.js).
 // The sun map and the bed table update when the slider is let go.
 function goToDay(day, done) {
-  if (seasonPlaying) setPlay(false, false);
+  if (seasonPlaying) setPlay(false);
   state.date = dateOfDay(day);
   showDate(); updatePlants(); applySun(); updateLabel();
   if (done) refreshSunMap();
@@ -339,28 +331,24 @@ function goToDay(day, done) {
 $('week').oninput = () => goToDay(Number($('week').value) * 7);
 $('week').onchange = () => refreshSunMap();
 $('age').onchange = () => { state.age = Number($('age').value); updatePlants(); updateLabel(); countLost(); showStrip(); };
-$('time').oninput = () => { state.time = Number($('time').value); applySun(); updateLabel(); };
 $('sunmap').onchange = () => { state.sunmap = $('sunmap').checked; refreshSunMap(); };
 $('neighbors').onchange = () => { state.neighbors = $('neighbors').checked; place.setNeighbors(state.neighbors); shadowsOld = true; refreshSunMap(); };
 
-// Two kinds of play: "the day" moves the clock; "the season" moves the date one day at a time
-// at a fixed time of day, and rebuilds the plants for each day.
+// Play the season: move the date one day at a time, and rebuild the plants for each day.
 let dayCarry = 0, buildMs = 0;
 // Plant rebuild time per frame: half of the time between frames, so a slow display does not slow the season.
 let frameMs = 1000 / 60;
 const buildBudget = () => THREE.MathUtils.clamp(frameMs / 2, 6, 16);
-function setPlay(day, season) {
-  playing = day; seasonPlaying = season; dayCarry = 0;
-  $('play').textContent = playing ? 'Stop' : 'Play the day';
+function setPlay(on) {
+  seasonPlaying = on; dayCarry = 0;
   $('season').textContent = seasonPlaying ? 'Stop' : 'Play the season';
   field.step = seasonPlaying ? 0.2 : 0.1;
   updatePlants();
   updateLabel();
   // The sun map and the bed table take time to compute, so they update when the season stops.
-  if (!season) refreshSunMap();
+  if (!on) refreshSunMap();
 }
-$('play').onclick = () => setPlay(!playing, false);
-$('season').onclick = () => setPlay(false, !seasonPlaying);
+$('season').onclick = () => setPlay(!seasonPlaying);
 function advanceDays(n) {
   let day = dayOfYear(state.date) + n;
   if (day >= 365) {
@@ -465,7 +453,7 @@ function setHome(change) {
   placeSun(); applySun(); showNotes(); refreshSunMap(); menu.showState();
 }
 const picker = new Picker({ index, home: () => home, onHome: setHome, choice: () => state, onChoice: (key, value) => { saveView(localStorage, key, value); applyView({ ...state, [key]: value }); } });
-const pick = (options) => { if (seasonPlaying || playing) setPlay(false, false); return picker.open(options); };
+const pick = (options) => { if (seasonPlaying) setPlay(false); return picker.open(options); };
 $('guide').onclick = () => pick();
 const editor = new Editor({
   site, cameras, dom: renderer.domElement, panel: $('editor'), index, ensure, pick, changed,
@@ -481,7 +469,7 @@ const gardens = new Gardens({
   store, index, siteInfo, savedId, load: getJson, now: savedId || shared !== null ? '' : asked.get('garden') ? `garden=${asked.get('garden')}` : `yard=${asked.get('yard')}`,
   does: { open: openGarden, fresh: () => { showMenu(true); menu.newGarden(); }, rename: (name) => { G.name = name; changed(true); editor.refresh(); nameTab(); menu.draw(); updateLabel(); } },
 });
-const showGardens = (message) => { if (seasonPlaying || playing) setPlay(false, false); showMenu(false); gardens.open(message); };
+const showGardens = (message) => { if (seasonPlaying) setPlay(false); showMenu(false); gardens.open(message); };
 $('label').onclick = () => { if (isPhone() && !editor.on) showGardens(); };
 const menu = gardenMenu($('garden'), {
   G: () => G, editable, store, siteInfo, open: openGarden, gardens: () => showGardens(), share: (g) => shareGarden(g, touch), state: () => home.state, setState: (code) => setHome({ state: code }),
@@ -577,7 +565,7 @@ if (render) {
   let last = performance.now(), frames = 0, since = last, ready = false;
   renderer.setAnimationLoop((now) => {
     if (picker.isOpen) { last = now; resting = true; return; } // The guide covers the yard, so the yard rests.
-    if (now > awakeUntil && !seasonPlaying && !playing && !field.busy && !shadowsOld && field.merges === shadowMerges) {
+    if (now > awakeUntil && !seasonPlaying && !field.busy && !shadowsOld && field.merges === shadowMerges) {
       if (!resting) $('perf').textContent = 'resting';
       resting = true; last = now;
       return;
@@ -603,14 +591,6 @@ if (render) {
     // Rebuild the plants whose stage changed, a few each frame.
     frameMs += (Math.min(50, now - last) - frameMs) * 0.05;
     buildMs = field.work(buildBudget(), cameras.current);
-    if (playing) {
-      // One day in about 20 seconds.
-      state.time += ((now - last) / 1000) * 0.9;
-      if (state.time > 22) state.time = 4;
-      $('time').value = state.time;
-      applySun();
-      updateLabel();
-    }
     last = now;
     cameras.update();
     grid.update();
@@ -644,7 +624,7 @@ function begin() {
   if (savedId || loadError || !isFirstVisit(localStorage)) return;
   welcome(localStorage, known.length, home.state, {
     state: (code) => setHome({ state: code }),
-    season: () => { goToDay(91); setPlay(false, true); },
+    season: () => { goToDay(91); setPlay(true); },
     garden: () => { showMenu(true); menu.newGarden(); },
     plants: () => pick(),
   });

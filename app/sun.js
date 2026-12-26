@@ -41,6 +41,9 @@ export function clockToDate(date, hours, stdOffset = -6, dst = true) {
   return new Date(Date.UTC(y, m - 1, d) + (hours - offset) * 3600000);
 }
 
+// Solar time at a longitude to a Date: 12 is when the sun is highest (within about 16 minutes), in every season.
+export const solarToDate = (date, hours, lon) => new Date(Date.parse(`${date}T00:00:00Z`) + (hours - lon / 15) * 3600000);
+
 // Unit vector toward the sun in the scene: +x east, +y up, -z north.
 export function sunVector({ elevation, azimuth }) {
   const e = rad(elevation), a = rad(azimuth);
