@@ -214,6 +214,7 @@ function freeArea() {
   const w = render ? W : innerWidth, h = render ? H : innerHeight, wide = !isPhone();
   if (!wide && !render) {
     // The editor covers the lower part of a phone, or the right part when the phone lies on its side.
+    // The editor covers the lower part of a phone, or the right part when the phone lies on its side.
     const e = box('left'), side = e.width < w * 0.7, open = $('editor').style.display === 'block';
     return { w, h, left: 0, right: open && side ? e.width : 0, top: 40, bottom: open ? (side ? 0 : h * 0.44) : box('dock').height };
   }
@@ -341,14 +342,27 @@ let frameMs = 1000 / 60;
 const buildBudget = () => THREE.MathUtils.clamp(frameMs / 2, 6, 16);
 function setPlay(on) {
   seasonPlaying = on; dayCarry = 0;
-  $('season').textContent = seasonPlaying ? 'Stop' : 'Play the season';
   field.step = seasonPlaying ? 0.2 : 0.1;
   updatePlants();
   updateLabel();
   // The sun map and the bed table take time to compute, so they update when the season stops.
   if (!on) refreshSunMap();
 }
-$('season').onclick = () => setPlay(!seasonPlaying);
+// Season play has its own clean view. A pause stays in it; Close goes back to the garden on the day of the pause.
+function openPlay() {
+  showMenu(false);
+  hideName();
+  $('look').hidden = true;
+  document.body.classList.add('playing');
+  setPlay(true);
+}
+function closePlay() {
+  setPlay(false);
+  hideName();
+  document.body.classList.remove('playing');
+}
+$('season').onclick = openPlay;
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.body.classList.contains('playing') && !document.querySelector('dialog[open]')) closePlay(); });
 function advanceDays(n) {
   let day = dayOfYear(state.date) + n;
   if (day >= 365) {
@@ -365,11 +379,11 @@ function advanceDays(n) {
   updatePlants(); applySun(); updateLabel();
 }
 
-// The bar at the bottom of a phone.
+// The bar at the bottom (see dock.js).
 const dock = new Dock($('dock'), {
   editText: editable ? 'Edit' : 'Edit a copy',
   does: {
-    day: goToDay, play: () => $('season').click(),
+    day: goToDay, play: () => (seasonPlaying ? setPlay(false) : openPlay()), close: closePlay,
     year: (n) => { addYearOption(n); $('age').value = n; $('age').onchange(); },
     view: () => { showMenu(false); hideName(); $('look').hidden = !$('look').hidden; },
     plants: () => $('guide').click(),
@@ -581,7 +595,7 @@ if (render) {
     }
     if (seasonPlaying) {
       // A slow rebuild makes the next frame late, so that frame moves more days: the season keeps its speed.
-      dayCarry += Math.min(2, (now - last) / 1000) * Number($('speed').value);
+      dayCarry += Math.min(2, (now - last) / 1000) * dock.speed;
       if (dayCarry >= 1) {
         const n = Math.floor(dayCarry);
         dayCarry -= n;
@@ -624,7 +638,7 @@ function begin() {
   if (savedId || loadError || !isFirstVisit(localStorage)) return;
   welcome(localStorage, known.length, home.state, {
     state: (code) => setHome({ state: code }),
-    season: () => { goToDay(91); setPlay(true); },
+    season: () => { goToDay(91); openPlay(); },
     garden: () => { showMenu(true); menu.newGarden(); },
     plants: () => pick(),
   });

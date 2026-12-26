@@ -91,8 +91,49 @@
   #editor .bar { display: flex; align-items: center; gap: 4px; }
   #editor .bar { flex-wrap: wrap; }
   #editor .bar h3 { flex: 1 0 100%; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  #dock, #closeMenu, .ondock { display: none; }
+  #dock, #closeMenu, body.editing #season { display: none; }
   [hidden] { display: none !important; }
+
+  /* The bar at the bottom: on a phone always, on a computer only while the season plays. */
+  #dock { position: fixed; left: 0; right: 0; bottom: 0; box-sizing: border-box; padding: 10px calc(14px + env(safe-area-inset-right)) calc(4px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left)); background: #fbfaf5f5; border-radius: 18px 18px 0 0; box-shadow: 0 -2px 14px #0003; user-select: none; -webkit-user-select: none; }
+  #dock > * { max-width: 620px; margin-inline: auto; }
+  #dock button { border: 0; background: none; color: #26302a; font: 500 12px system-ui, sans-serif; cursor: pointer; }
+  #dock .when { display: flex; align-items: center; gap: 12px; }
+  #dock .when > b { flex: 1; font-size: 20px; letter-spacing: -0.01em; }
+  #dock .play { width: 46px; height: 46px; border-radius: 50%; background: #2f5d3a; display: grid; place-items: center; }
+  #dock .play::before { content: ''; border-left: 15px solid #fff; border-block: 9px solid transparent; margin-left: 4px; }
+  #dock .play.on::before { width: 5px; height: 16px; border: solid #fff; border-width: 0 5px; margin: 0; }
+  #dock .year { display: flex; align-items: center; background: #ebece0; border-radius: 11px; font-size: 14px; font-weight: 600; }
+  #dock .year button { width: 40px; height: 44px; font-size: 22px; line-height: 1; }
+  #dock .year button:disabled { opacity: 0.3; }
+  #dock .track { position: relative; margin-top: 8px; padding: 0 13px; }
+  #dock canvas { display: block; width: 100%; height: 26px; background: linear-gradient(#0000 calc(100% - 2px), #b9c4a5 0); }
+  #dock .letters { display: flex; margin-top: 2px; font-size: 11px; color: #5f695f; }
+  #dock .letters span { flex: 1; text-align: center; }
+  /* The slider lies over the ribbon: its handle is a line with a knob, and a press anywhere on the ribbon moves it. */
+  #dock .track input { -webkit-appearance: none; appearance: none; position: absolute; left: 0; right: 0; top: -4px; width: 100%; height: 48px; margin: 0; background: none; touch-action: none; }
+  #dock .track input::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 48px; background: radial-gradient(circle at 13px 39px, #2f5d3a 8px, #fff 8.5px 10px, #0000 10.5px), linear-gradient(90deg, #0000 12px, #2f5d3a 12px 14px, #0000 14px); }
+  #dock .track input::-moz-range-thumb { width: 26px; height: 48px; border: 0; border-radius: 0; background: radial-gradient(circle at 13px 39px, #2f5d3a 8px, #fff 8.5px 10px, #0000 10.5px), linear-gradient(90deg, #0000 12px, #2f5d3a 12px 14px, #0000 14px); }
+  #dock .tabs { display: flex; margin-top: 6px; }
+  #dock .tabs button { flex: 1; min-height: 50px; padding: 4px 0; }
+  #dock .icon { display: block; height: 25px; }
+  #dock svg { width: 23px; height: 23px; fill: none; stroke: #2f5d3a; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  #dock .playing { display: none; }
+  /* Season play: the garden, the bar, and nothing else. A tap on a plant still shows its name. */
+  body.playing :is(#panel, #left, #strip, #label, #grid, #look, #shared, #perf), body.playing #dock .tabs { display: none !important; }
+  body.playing #dock { display: block; max-width: 660px; margin-inline: auto; }
+  body.playing #dock .playing { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 0; }
+  #dock .speeds { display: flex; background: #ebece0; border-radius: 11px; }
+  #dock .speeds button { min-height: 40px; padding: 0 15px; border-radius: 11px; font-size: 14px; }
+  #dock .speeds button[aria-pressed=true] { background: #2f5d3a; color: #fff; }
+  #dock .close { min-height: 40px; padding: 0 16px; border-radius: 11px; background: #ebece0; font-size: 14px; font-weight: 600; }
+  @media (min-width: 901px) {
+    body.playing #dock { display: flex; align-items: center; gap: 18px; max-width: 960px; padding-top: 6px; }
+    #dock > * { margin: 0; }
+    #dock .when > b { min-width: 142px; }
+    #dock .track { flex: 1; }
+  }
+  body.playing #name { bottom: calc(var(--dock, 190px) + 10px); }
 
   /* The name of the plant that the user clicked. */
   #grid { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); font: 600 13px system-ui, sans-serif; color: #26302a; background: #fffd; border: 0; border-radius: 6px; padding: 6px 11px; cursor: pointer; }
@@ -158,33 +199,9 @@
     #label { left: calc(12px + env(safe-area-inset-left)); top: calc(10px + env(safe-area-inset-top)); max-width: 70vw; padding: 5px 11px; border-radius: 9px; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;  }
     body.editing #label { pointer-events: none; }
     #perf, .indock { display: none !important; }
-    .ondock { display: inline; }
 
-    #dock { display: block; position: fixed; left: 0; right: 0; bottom: 0; box-sizing: border-box; padding: 10px calc(14px + env(safe-area-inset-right)) calc(4px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left)); background: #fbfaf5f5; border-radius: 18px 18px 0 0; box-shadow: 0 -2px 14px #0003; user-select: none; -webkit-user-select: none; }
+    #dock { display: block; }
     body.editing #dock { display: none; }
-    #dock > * { max-width: 620px; margin-inline: auto; }
-    #dock button { border: 0; background: none; color: #26302a; font: 500 12px system-ui, sans-serif; cursor: pointer; }
-    #dock .when { display: flex; align-items: center; gap: 12px; }
-    #dock .when > b { flex: 1; font-size: 20px; letter-spacing: -0.01em; }
-    #dock .play { width: 46px; height: 46px; border-radius: 50%; background: #2f5d3a; display: grid; place-items: center; }
-    #dock .play::before { content: ''; border-left: 15px solid #fff; border-block: 9px solid transparent; margin-left: 4px; }
-    #dock .play.on::before { width: 5px; height: 16px; border: solid #fff; border-width: 0 5px; margin: 0; }
-    #dock .year { display: flex; align-items: center; background: #ebece0; border-radius: 11px; font-size: 14px; font-weight: 600; }
-    #dock .year button { width: 40px; height: 44px; font-size: 22px; line-height: 1; }
-    #dock .year button:disabled { opacity: 0.3; }
-    #dock .track { position: relative; margin-top: 8px; padding: 0 13px; }
-    #dock canvas { display: block; width: 100%; height: 26px; background: linear-gradient(#0000 calc(100% - 2px), #b9c4a5 0); }
-    #dock .letters { display: flex; margin-top: 2px; font-size: 11px; color: #5f695f; }
-    #dock .letters span { flex: 1; text-align: center; }
-    /* The slider lies over the ribbon: its handle is a line with a knob, and a press anywhere on the ribbon moves it. */
-    #dock .track input { -webkit-appearance: none; appearance: none; position: absolute; left: 0; right: 0; top: -4px; width: 100%; height: 48px; margin: 0; background: none; touch-action: none; }
-    #dock .track input::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 48px; background: radial-gradient(circle at 13px 39px, #2f5d3a 8px, #fff 8.5px 10px, #0000 10.5px), linear-gradient(90deg, #0000 12px, #2f5d3a 12px 14px, #0000 14px); }
-    #dock .track input::-moz-range-thumb { width: 26px; height: 48px; border: 0; border-radius: 0; background: radial-gradient(circle at 13px 39px, #2f5d3a 8px, #fff 8.5px 10px, #0000 10.5px), linear-gradient(90deg, #0000 12px, #2f5d3a 12px 14px, #0000 14px); }
-    #dock .tabs { display: flex; margin-top: 6px; }
-    #dock .tabs button { flex: 1; min-height: 50px; padding: 4px 0; }
-    #dock .icon { display: block; height: 25px; }
-    #dock svg { width: 23px; height: 23px; fill: none; stroke: #2f5d3a; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-
     #look { position: fixed; left: 12px; bottom: calc(var(--dock, 190px) + 10px); background: #fbfaf5; border-radius: 14px; box-shadow: 0 2px 14px #0004; overflow: hidden; z-index: 2; }
     #look button { display: block; width: 100%; padding: 14px 18px; border: 0; border-bottom: 1px solid #e6e6da; background: none; text-align: left; font: 16px system-ui, sans-serif; color: #26302a; }
     #grid { left: calc(12px + env(safe-area-inset-left)); top: calc(48px + env(safe-area-inset-top)); bottom: auto; transform: none; min-height: 36px; border-radius: 9px; }
@@ -238,7 +255,7 @@
   }
   /* A phone on its side: the bar is low and wide, and the editor stands at the right. */
   @media (max-height: 500px) and (orientation: landscape) and (pointer: coarse) {
-    #dock { display: flex; align-items: center; gap: 14px; padding-top: 4px; }
+    #dock, body.playing #dock { display: flex; align-items: center; gap: 14px; max-width: none; padding-top: 4px; }
     #dock > * { margin: 0; max-width: none; }
     #dock .when { gap: 8px; }
     #dock .when > b { font-size: 16px; min-width: 104px; }
@@ -246,6 +263,7 @@
     #dock .track { flex: 1; }
     #dock .tabs button { padding: 4px 7px; }
     body.editing #left { inset: 0 0 0 auto; width: 320px; }
+    #dock .speeds button, #dock .close { padding: 0 10px; font-size: 13px; }
     #editor { height: 100dvh; border-radius: 0; }
   }
 </style>
@@ -282,10 +300,6 @@
   <label class="indock">Week of <b id="dateText"></b> <span class="muted">(moves the sun and the plants' stage)</span>
     <input id="week" type="range" min="0" max="52" step="1"></label>
   <button id="season" class="indock">Play the season</button>
-  <span class="ondock">Speed of the season</span> <select id="speed" title="How fast the days go by">
-    <option value="3">3 days a second</option><option value="7" selected>1 week a second</option><option value="14">2 weeks a second</option><option value="30">1 month a second</option>
-  </select>
-  <span class="muted indock">(after December, the next year starts)</span>
   <h3>How plants look and live</h3>
   <label>Sizes <select id="sizes"></select></label>
   <label>Annuals and short-lived plants <select id="lives"></select></label>

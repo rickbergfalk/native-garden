@@ -1,4 +1,5 @@
-// The bar at the bottom of a phone: play the season, move through the year, and open the other parts.
+// The bar at the bottom. On a phone: play the season, move through the year, and open the other parts.
+// In season play (also on a computer): pause, the year, the speed, and Close.
 // The ribbon over the slider shows the garden's flower colors through the year.
 import { COLUMNS } from '../bloom.js';
 
@@ -11,10 +12,12 @@ const ICONS = {
 };
 const icon = (d) => { const s = el('span', { className: 'icon' }); s.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`; return s; };
 
+const SPEEDS = [['Slow', 3], ['Normal', 7], ['Fast', 21]]; // days in a second
+
 export class Dock {
-  // does: { day(d), play(), year(n), view(), plants(), edit(), menu() }. editText: the words on the edit button.
+  // does: { day(d), play(), close(), year(n), view(), plants(), edit(), menu() }. editText: the words on the edit button.
   constructor(root, { does, editText }) {
-    Object.assign(this, { root, year: 1 });
+    Object.assign(this, { root, year: 1, speed: 7 });
     this.play = el('button', { className: 'play', onclick: does.play });
     this.date = el('b');
     this.yearText = el('span');
@@ -22,11 +25,16 @@ export class Dock {
     this.ribbon = el('canvas', { width: 720, height: 60 });
     this.slider = el('input', { type: 'range', min: 0, max: 364, step: 1, ariaLabel: 'Day of the year', oninput: () => does.day(Number(this.slider.value), false), onchange: () => does.day(Number(this.slider.value), true) });
     this.tabs = Object.fromEntries([['view', 'View'], ['plants', 'Plants'], ['edit', editText], ['menu', 'Menu']].map(([k, t]) => [k, el('button', { onclick: does[k] }, icon(ICONS[k]), t)]));
+    this.speeds = SPEEDS.map(([textContent, n]) => el('button', { textContent, ariaPressed: String(n === this.speed), onclick: () => {
+      this.speed = n;
+      this.speeds.forEach((b, i) => { b.ariaPressed = String(SPEEDS[i][1] === n); });
+    } }));
     root.replaceChildren(
       el('div', { className: 'when' }, this.play, this.date,
         el('div', { className: 'year', role: 'group', ariaLabel: 'Year' }, this.back, this.yearText, el('button', { textContent: '›', ariaLabel: 'Next year', onclick: () => does.year(this.year + 1) }))),
       el('div', { className: 'track' }, this.ribbon, el('div', { className: 'letters' }, ...'JFMAMJJASOND'.split('').map((t) => el('span', { textContent: t }))), this.slider),
-      el('div', { className: 'tabs' }, ...Object.values(this.tabs)));
+      el('div', { className: 'tabs' }, ...Object.values(this.tabs)),
+      el('div', { className: 'playing' }, el('div', { className: 'speeds', role: 'group', ariaLabel: 'Speed' }, ...this.speeds), el('button', { className: 'close', textContent: 'Close', onclick: does.close })));
     // The page keeps other parts clear of this bar.
     new ResizeObserver(() => document.documentElement.style.setProperty('--dock', `${root.offsetHeight}px`)).observe(root);
   }
@@ -38,7 +46,7 @@ export class Dock {
     this.yearText.textContent = `Year ${year}`;
     this.back.disabled = year <= 1;
     this.play.classList.toggle('on', playing);
-    this.play.ariaLabel = playing ? 'Stop' : 'Play the season';
+    this.play.ariaLabel = playing ? 'Pause' : 'Play the season';
   }
 
   // rows: from yearOfColor. The height of a color is the number of plants in bloom.
