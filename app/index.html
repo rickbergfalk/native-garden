@@ -66,7 +66,7 @@
   #shared #notNow { background: none; color: #5f695f; padding: 8px; }
   body.render #shared, body.editing #shared:not(.always) { display: none; }
   #strip { position: fixed; left: 10px; bottom: 10px; background: #fffe; padding: 6px 9px 8px; border-radius: 6px; box-shadow: 0 1px 4px #0003; font-size: 11px; max-height: 38vh; overflow-y: auto; }
-  #strip .grid { display: grid; clear: both; min-width: max-content; --names: 128px; grid-template-columns: var(--names) repeat(36, 9px); position: relative; }
+  #strip .grid { display: grid; clear: both; width: max-content; --names: 128px; grid-template-columns: var(--names) repeat(36, 9px); position: relative; }
   #strip .month { grid-column: span 3; text-align: center; color: #666; }
   #strip .cell { height: 13px; cursor: pointer; border-top: 1px solid #0000000d; position: relative; }
   #strip .cell.first { border-left: 1px solid #00000012; box-sizing: border-box; }
@@ -267,7 +267,7 @@
 
     #strip { left: 8px; right: 8px; bottom: calc(var(--dock, 190px) + 8px); max-height: 50dvh; overflow: auto; border-radius: 12px; font-size: 12px; z-index: 2; }
     #strip.folded, body.editing #strip { display: none; }
-    #strip .grid { min-width: 0; --names: 118px; grid-template-columns: var(--names) repeat(36, minmax(0, 1fr)); }
+    #strip .grid { width: auto; --names: 118px; grid-template-columns: var(--names) repeat(36, minmax(0, 1fr)); }
     #strip .cell { height: 17px; }
     #strip .fold { min-height: 38px; padding: 0 14px; margin-bottom: 6px; border: 1px solid #c8cbbd; border-radius: 10px; background: #fff; color: #26302a; font-size: 14px; }
   }
