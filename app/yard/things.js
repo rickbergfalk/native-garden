@@ -11,7 +11,7 @@ const shade = (mesh) => { mesh.castShadow = mesh.receiveShadow = true; return me
 
 // Small pictures that repeat. The geometry's texture coordinates are inches, and each picture is w × h inches.
 const pictures = new Map();
-function picture(name) {
+export function picture(name) {
   if (pictures.has(name)) return pictures.get(name);
   const [w, h, draw] = PICTURES[name], c = document.createElement('canvas'), g = c.getContext('2d'), rng = makeRng(7).next;
   c.width = c.height = 256;
@@ -37,6 +37,15 @@ function rows(g, rng, w, h, long, high, gap, joint, colors) {
   }
 }
 const PICTURES = {
+  // The two kinds of bed.
+  soil: [40, 40, (g, rng, w, h) => { fill(g, '#6e5a43', 0, 0, w, h); speckle(g, rng, w, h, 900, 0.35, ['#66523c', '#77634b', '#6a563f', '#5f4c38']); }],
+  mulch: [36, 36, (g, rng, w, h) => {
+    fill(g, '#40342a', 0, 0, w, h);
+    for (let i = 0; i < 620; i++) { // chips of bark, drawn again on the other side where they cross an edge
+      const x = rng() * w, y = rng() * h, a = rng() * 3.14, long = 1 + rng() * 2.6, wide = 0.35 + rng() * 0.7, color = ['#5f4e3e', '#6e5b48', '#524436', '#7d6952', '#4a3d31', '#66533f'][Math.floor(rng() * 6)];
+      for (const dx of [0, -w, w]) for (const dy of [0, -h, h]) { g.save(); g.translate(x + dx, y + dy); g.rotate(a); fill(g, color, -long / 2, -wide / 2, long, wide); g.restore(); }
+    }
+  }],
   concrete: [60, 60, (g, rng, w, h) => { fill(g, '#c4c1b8', 0, 0, w, h); speckle(g, rng, w, h, 500, 0.4, ['#bab7ae', '#cdcac2']); fill(g, '#9f9c94', 0, 0, w, 0.5); fill(g, '#9f9c94', 0, 0, 0.5, h); }],
   asphalt: [36, 36, (g, rng, w, h) => { fill(g, '#4b4b4d', 0, 0, w, h); speckle(g, rng, w, h, 1500, 0.22, ['#5a5a5c', '#424244', '#66655f']); }],
   gravel: [30, 30, (g, rng, w, h) => { fill(g, '#8f8778', 0, 0, w, h); speckle(g, rng, w, h, 1600, 0.5, ['#b3aa99', '#a19888', '#c6beaf', '#7d7567', '#948d83']); }],

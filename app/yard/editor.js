@@ -666,9 +666,11 @@ export class Editor {
       const mix = this.mix();
       const name = el('input', { value: b.name, ariaLabel: 'Bed name' });
       name.onchange = () => { b.name = name.value.trim() || b.name; this.commit(); };
+      const cover = (v, text) => button(text, () => { if (v) b.cover = v; else delete b.cover; this.commit(); this.hint.textContent = v ? 'Mulch keeps seeds from coming up. Plants spread only by their roots.' : 'Seeds of your plants come up on bare soil.'; }, { className: b.cover === v ? 'active' : '' });
       const open = this.hasHandles(), edges = b.points?.every((x) => x[2]) ? 'round' : b.points?.some((x) => x[2]) ? 'both' : 'straight';
       if (open) kids.push(...pointTools(b));
       kids.push(this.title = el('h3', { textContent: `Bed, ${sizeOf(b)}, ${mine.length} plants` }), ...(open ? [shapes(b.points ? null : 'rectangle', (k) => this.setBed(reshape(b, k)))] : []), name,
+        el('div', { className: 'tools shapes', role: 'group', ariaLabel: 'Surface' }, cover(undefined, 'Bare soil'), cover('mulch', 'Mulch')),
         button('Suggest plants…', () => this.suggest(), { className: 'main', title: 'Plants that fit this bed and bloom when its other plants do not' }),
         button('Choose a mix…', () => this.chooseMix(), { className: 'main' }),
         el('div', { className: 'mix' }, ...[...mix].map((id) => el('span', {}, this.dot(id), this.index[id].name))));

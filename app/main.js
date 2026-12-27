@@ -8,11 +8,11 @@ import { loadSpecies } from './species.js';
 import { dayOfYear } from './season.js';
 import { sunPosition, solarToDate, sunVector } from './sun.js';
 import { outlineOf } from './shape.js';
-import { buildSite, box, mat, FT } from './yard/site.js';
+import { buildSite, mat, FT } from './yard/site.js';
 import { fillYard } from './yard/planting.js';
 import { growth } from './growth.js';
 import { PlantField } from './yard/field.js';
-import { Things } from './yard/things.js';
+import { Things, picture } from './yard/things.js';
 import { boxOf, highOf, clear, thingAt } from './things.js';
 import { SunMap, classColor } from './yard/sunlight.js';
 import { Cameras } from './yard/cameras.js';
@@ -144,15 +144,11 @@ function showBeds() {
   bedsShown = JSON.stringify(G.beds);
   for (const m of bedMeshes) { site.remove(m); m.geometry.dispose(); m.material.dispose(); }
   bedMeshes = G.beds.map((b) => {
-    if (b.points) {
-      // A slab with the shape of the bed. A Shape stands upright, so its y is -z, and the turn lays it down.
-      const slab = new THREE.ExtrudeGeometry(new THREE.Shape(outlineOf(b).map(([x, z]) => new THREE.Vector2(x * FT, -z * FT))), { depth: BED_TOP, bevelEnabled: false }).rotateX(-Math.PI / 2);
-      const m = new THREE.Mesh(slab, mat('#6e5a43'));
-      m.receiveShadow = true;
-      return m;
-    }
-    const w = (b.x1_ft - b.x0_ft) * FT, d = (b.z1_ft - b.z0_ft) * FT;
-    return box(w, BED_TOP, d, '#6e5a43', b.x0_ft * FT + w / 2, BED_TOP / 2, b.z0_ft * FT + d / 2, { shadow: false });
+    // A slab with the shape of the bed. A Shape stands upright, so its y is -z, and the turn lays it down.
+    const slab = new THREE.ExtrudeGeometry(new THREE.Shape(outlineOf(b).map(([x, z]) => new THREE.Vector2(x * FT, -z * FT))), { depth: BED_TOP, bevelEnabled: false }).rotateX(-Math.PI / 2);
+    const m = new THREE.Mesh(slab, mat('#ffffff', { map: picture(b.cover ?? 'soil') }));
+    m.receiveShadow = true;
+    return m;
   });
   if (bedMeshes.length) site.add(...bedMeshes);
   return true;
@@ -182,8 +178,8 @@ function showGarden() {
 // The seedlings and root shoots up to this year (see growth.js). They are not part of the garden file: they follow from it.
 // They leave the field one year after their last year, when their old stems are gone.
 let plan = null; // { key, years, list }
-// Bare soil: in a bed, and not under paving, a building, a fence or a tree trunk.
-const isOpen = (x, z) => !!bedAt(x, z) && [true, false].every((thin) => thingAt(G.things ?? [], x / FT, z / FT, 0.5, thin) < 0);
+// The surface of a bed ('soil' or 'mulch') at a point. False outside the beds, and under paving, a building, a fence or a tree trunk.
+const isOpen = (x, z) => { const b = bedAt(x, z); return !!b && [true, false].every((thin) => thingAt(G.things ?? [], x / FT, z / FT, 0.5, thin) < 0) && (b.cover ?? 'soil'); };
 function showNewPlants() {
   if (grows()) {
     const first = [...spots.values()], key = JSON.stringify([G.beds, G.things, first.map((s) => [s.plant, s.seed, s.x, s.z])]);

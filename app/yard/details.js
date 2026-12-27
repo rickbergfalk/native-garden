@@ -66,7 +66,7 @@ export class Details {
     this.name.onkeydown = (e) => { if (e.key === 'Enter') this.name.blur(); };
     this.body.replaceChildren(field('Name', this.name), field('State', this.states((code) => this.does.state(code)), 'For the sun and the list of native plants.'),
       // A house yard has its own direction.
-      ...(g.place === 'open-land' ? [el('h3', { textContent: 'North' }), el('small', { textContent: 'Turn the N to where north is in your garden, seen from above. The sun follows it.' }), northDial(g, this.index, (deg) => this.does.north(deg))] : []),
+      ...(g.place === 'open-land' ? [el('h3', { textContent: 'North' }), el('small', { textContent: 'Turn the garden until it lies as on a map. North is up, and the sun follows.' }), northDial(g, this.index, (deg) => this.does.north(deg))] : []),
       el('div', { className: 'do' }, share, button('Export a file', () => exportFile(this.garden())), button('Delete', () => { this.box.close(); this.does.remove(); })), all);
   }
 

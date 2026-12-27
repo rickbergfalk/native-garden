@@ -30,8 +30,7 @@ export function drawPlan(canvas, g, index, part = 1) {
   const k = part * Math.min(W / (size(xs) + 3), H / (size(zs) + 3), W / 9), at = (x, z) => [W / 2 + (x - mid(xs)) * k, H / 2 + (z - mid(zs)) * k];
   const trace = (t) => { c.beginPath(); for (const p of edgeOf(t)) c.lineTo(...at(...p)); };
   for (const t of things) if (groupOf(t.kind) === 'ground') { c.fillStyle = FLAT[t.kind]; trace(t); c.fill(); }
-  c.fillStyle = '#6e5a43';
-  for (const b of g.beds) { c.beginPath(); for (const p of outlineOf(b)) c.lineTo(...at(...p)); c.fill(); }
+  for (const b of g.beds) { c.fillStyle = b.cover ? '#4f4135' : '#6e5a43'; c.beginPath(); for (const p of outlineOf(b)) c.lineTo(...at(...p)); c.fill(); }
   for (const [r, color] of [[0.75, () => '#4f7a3f'], [0.45, (p) => index[p.plant]?.bloom ?? '#888']]) for (const p of g.plants) {
     c.fillStyle = color(p);
     c.beginPath();

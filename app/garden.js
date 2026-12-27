@@ -3,6 +3,7 @@
 //
 // Positions are feet in the place's own frame: +x to the right and +z toward the viewer who faces
 // the front of the house (or, on open land, who looks from the bottom of the plan to its top).
+// A bed is bare soil, or `cover: 'mulch'`: then no seed comes up in it, and plants spread only by their roots (see growth.js).
 // north_deg (open land only): where north is, in degrees clockwise from the top of the plan. 0 when it is missing.
 
 import { isState } from './states.js';
@@ -35,6 +36,7 @@ export function parseGarden(g, known) {
     const out = { name: String(b.name || `Bed ${i + 1}`) };
     for (const k of ['x0_ft', 'x1_ft', 'z0_ft', 'z1_ft']) out[k] = num(b[k], `Bed ${i + 1}, ${k}`);
     if (out.x1_ft <= out.x0_ft || out.z1_ft <= out.z0_ft) throw new Error(`Bed ${i + 1} has no area.`);
+    if (b.cover === 'mulch') out.cover = 'mulch';
     if (!b.points) return out;
     if (!Array.isArray(b.points) || b.points.length > 60) throw new Error(`Bed ${i + 1} has no list of points.`);
     const shaped = fitBed(out, b.points.map((p) => [num(p?.[0], `Bed ${i + 1}, a point`), num(p?.[1], `Bed ${i + 1}, a point`), p[2]]));
