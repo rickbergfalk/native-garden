@@ -8,7 +8,7 @@ const AZ = { N: 0, NE: 45, E: 90, SE: 135, S: 180, SW: 225, W: 270, NW: 315 };
 const EYE_FT = 5.5;
 const ROOM_FT = 15; // how far a finger moves the view past the garden
 // Fingers, outside the plan: 1 = the picture moves as far as the fingers. A choice by feel, on the owner's phone.
-const FAST = { move: 1.4, turn: 1.5, zoom: 1.4 };
+const FAST = { move: 1.15, turn: 1.5, zoom: 1.4 };
 const HOW = touch ? 'drag to move, two fingers to turn and zoom' : 'drag to turn, scroll to zoom';
 const NAMES = { garden: `Standing at the garden (${HOW})`, sidewalk: 'Standing on the sidewalk', street: 'From the street', top: 'From above (north is up)', plan: 'Plan (drag to move, ' + zoomWord + ' to zoom)' };
 
@@ -142,14 +142,6 @@ export class Cameras {
     const c = this.controls[this.current === this.persp ? 'persp' : 'ortho'], camera = c.object, was = [c.target.clone(), camera.position.clone()];
     const all = this.focus('plan'), before = this.sees(c, all);
     c.pan(x, y);
-    // From a low angle, the ground moves less than the finger on the screen. The view goes up or down for the rest, so a
-    // drag also reaches the tops of the plants.
-    if (camera.isPerspectiveCamera) {
-      const low = Math.cos(c.getPolarAngle()), perPx = (2 * c.getDistance() * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))) / c.domElement.clientHeight;
-      const high = Math.max(all.high_in ?? 0, c.target.y), to = THREE.MathUtils.clamp(c.target.y + (y * perPx * (1 - low)) / Math.sqrt(1 - low * low), 0, high);
-      camera.position.y += to - c.target.y;
-      c.target.y = to;
-    }
     const after = this.sees(c, all);
     // A turn can hide the garden. Then a drag toward it is good.
     if (after === 0 || after < before) return true;

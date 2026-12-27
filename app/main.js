@@ -204,8 +204,7 @@ const sunMap = new SunMap(site, Y, place);
 function wholeGarden() {
   const at = [...G.beds, ...G.plants.map((p) => ({ x0_ft: p.x_ft - 1, x1_ft: p.x_ft + 1, z0_ft: p.z_ft - 1, z1_ft: p.z_ft + 1 }))];
   if (!at.length) return Y.house ? { x0_ft: 1, x1_ft: 19, z0_ft: 25, z1_ft: 30 } : { x0_ft: -8, x1_ft: 8, z0_ft: -5, z1_ft: 5 };
-  const high_in = Math.max(0, ...G.plants.map((p) => species[p.plant]?.plant.height_in?.value?.max ?? 0));
-  return { high_in, x0_ft: Math.min(...at.map((b) => b.x0_ft)), x1_ft: Math.max(...at.map((b) => b.x1_ft)), z0_ft: Math.min(...at.map((b) => b.z0_ft)), z1_ft: Math.max(...at.map((b) => b.z1_ft)) };
+  return { x0_ft: Math.min(...at.map((b) => b.x0_ft)), x1_ft: Math.max(...at.map((b) => b.x1_ft)), z0_ft: Math.min(...at.map((b) => b.z0_ft)), z1_ft: Math.max(...at.map((b) => b.z1_ft)) };
 }
 const focus = (kind) => (Y.house && G.beds.length && kind !== 'plan' ? G.beds.reduce((a, b) => (b.z0_ft + b.z1_ft > a.z0_ft + a.z1_ft ? b : a)) : wholeGarden());
 function freeArea() {
