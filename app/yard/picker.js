@@ -26,7 +26,7 @@ function link(href, text) {
 
 export class Picker {
   // index: the species cards (species/index.json). root: where the guide goes (default: a dialog over the page).
-  // choice(): the current size and lifespan choices (see view.js). onChoice(key, value): the user changed one here.
+  // choice(): the current lifespan choice (see view.js). onChoice(key, value): the user changed one here.
   // home(): { state, nativeOnly } (see states.js). onHome(change): the user changed one of the two here.
   constructor({ index, root = null, choice, onChoice, home, onHome }) {
     Object.assign(this, { index, root, choice, onChoice, home, onHome, chosen: {}, text: '', sort: 'name', mode: 'guide', picked: new Set(), year: 5, day: 0, playing: false });
@@ -232,10 +232,9 @@ export class Picker {
     return this.pictures.get(id);
   }
 
-  model(entry, sizes = 'exaggerated') {
-    const key = `${entry.id} ${sizes}`;
-    if (!this.models.has(key)) this.models.set(key, new PlantModel(entry.sp, sizes));
-    return this.models.get(key);
+  model(entry) {
+    if (!this.models.has(entry.id)) this.models.set(entry.id, new PlantModel(entry.sp));
+    return this.models.get(entry.id);
   }
 
   // Draw one small picture. When the drawing does not arrive, wait a little and try again. wanted(): false stops.
@@ -259,7 +258,7 @@ export class Picker {
         const c = this.picture(e.id);
         await pause();
         const m = new PlantModel(e.sp);
-        if (!this.models.has(`${e.id} exaggerated`)) this.models.set(`${e.id} exaggerated`, m);
+        if (!this.models.has(e.id)) this.models.set(e.id, m);
         if (await this.still(() => this.isOpen, m, m.fullYear, m.showDay, c)) c.dataset.done = '1'; else failed.add(e.id);
       }
     })().finally(() => { this.drawing = null; });
@@ -306,7 +305,7 @@ export class Picker {
       el('div', { className: 'time' }, this.years, this.play),
       el('div', { className: 'line' }, this.band, this.slider, letters, this.key),
       el('div', { className: 'below' },
-        el('div', { className: 'row' }, el('label', {}, 'Sizes ', this.choices[0].box), this.livesLabel = el('label', {}, 'Lifespan ', this.choices[1].box)),
+        el('div', { className: 'row' }, this.livesLabel = el('label', {}, 'Lifespan ', this.choices[0].box)),
         this.grid, this.facts));
     new ResizeObserver(() => this.resize()).observe(this.stage);
   }
@@ -328,9 +327,9 @@ export class Picker {
     this.detail.querySelector('.below').scrollTop = 0;
   }
 
-  // After a change of the plant or its sizes. Each species always shows the same plant (the seed in preview.js). keep: stay at the same day and year.
+  // After a change of the plant or its lifespan. Each species always shows the same plant (the seed in preview.js). keep: stay at the same day and year.
   reload(keep = this.currentModel?.sp.id === this.current.id) {
-    const m = this.currentModel = this.model(this.current, this.choice().sizes);
+    const m = this.currentModel = this.model(this.current);
     m.dieOff = this.choice().lives !== 'return';
     for (const { key, box } of this.choices) box.value = this.choice()[key];
     this.shownState = null;
@@ -420,7 +419,7 @@ export class Picker {
 
   // How long the plant lives. The number of years for a short-lived perennial is in its look file, with its source.
   lifeFact(fact) {
-    const { plant, sp } = this.current, life = (sp.baseP ?? sp.P).season.life_years;
+    const { plant, sp } = this.current, life = sp.P.season.life_years;
     const text = (v) => [v].flat().join(' or ');
     if (!life) return fact('Lifespan', plant.lifespan, text);
     return fact('Lifespan', { ...plant.lifespan, note: [plant.lifespan.note, `In the model: ${life.min === life.max ? life.min : `${life.min} to ${life.max}`} years${life.estimate ? ' (estimate)' : ''}. ${life.note}`].filter(Boolean).join(' ') }, (v) => `${text(v)}, short-lived`);
@@ -462,6 +461,6 @@ export class Picker {
       fact('Flower visitors', w.pollinators, words), fact('Insects that depend on it', w.specialists, words), fact('Wildlife', w.notes, words),
       ...this.nativeFacts(fact), fact('Plant family', { value: p.family, sources: ['mn-dnr-checklist'] }, words),
       ...(photos.length ? [el('details', { className: 'fact' }, el('summary', {}, el('span', { textContent: 'Photos of real plants' }), el('span', { textContent: String(photos.length) })), el('ul', {}, ...photos))] : []),
-      el('p', { className: 'muted', textContent: 'The 3D plant is an artist\'s model from these facts and photos. Some parts are larger than life, so that they show in a garden view. First-year plants are guesses. The months come mostly from sources in the upper Midwest: in a warmer state, a plant can start and bloom earlier.' }));
+      el('p', { className: 'muted', textContent: 'The 3D plant is an artist\'s model from these facts and photos. Sizes that no source gives are estimates. First-year plants are guesses. The months come mostly from sources in the upper Midwest: in a warmer state, a plant can start and bloom earlier.' }));
   }
 }

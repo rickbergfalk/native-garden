@@ -7,7 +7,7 @@
 //
 // Color comes from vertex colors, so every stage of every plant shares the same 3 materials:
 // leaves, stems, and "smoke" (flowers and plumes). Each has one builder, so a plant needs no merge.
-// The plumes get an artistic treatment so they read at yard distance: they are larger than life,
+// The plumes get an artistic treatment so they read at yard distance:
 // a shell of painted hairs fills the space between the modeled styles, and sunlight that comes
 // through them glows (see smokeMaterial).
 

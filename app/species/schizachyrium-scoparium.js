@@ -225,7 +225,7 @@ function plumeGeo(base, dir, len, width, color, outward, seedHalf) {
 
 // The raceme at a stage (see plantState in season.js). For a grass:
 // 1 racemes come out of the leaf sheath, 2-3 flowering, 4 seeds forming, 5 dry fluffy seed tufts.
-function plumeLook(P, S, phase, exaggerate = 1) {
+function plumeLook(P, S, phase) {
   const k = [ // phase, length share, width (in), spread from the stem (deg)
     [1, 0.35, 0.2, 4], [2, 0.9, 0.3, 10], [3, 1, 0.32, 14], [4, 1, P.plume_width_in * 0.8, 20], [5, 1, P.plume_width_in, 26]];
   const i = Math.min(k.length - 2, Math.max(0, Math.floor(phase) - 1)), f = clamp01(phase - k[i][0]);
@@ -234,11 +234,8 @@ function plumeLook(P, S, phase, exaggerate = 1) {
   if (phase < 2) color = col(S.bud_color).lerp(col(S.flower_color), phase - 1);
   else if (phase < 3) color = col(S.flower_color);
   else color = col(S.flower_color).lerp(col(S.seed_color), clamp01((phase - 3) / 1.2));
-  // Artistic: this year's seed tufts grow larger than life, so the fall fluff reads at yard
-  // distance. Through the winter they wear down to their life size.
-  const big = exaggerate * clamp01((phase - 3.3) / 1.2);
   return {
-    length: at(1) * lerp(1, P.plume_seed_length_scale, big), width: at(2) * lerp(1, P.plume_seed_width_scale, big),
+    length: at(1), width: at(2),
     spreadDeg: at(3), color, seed: phase >= 3.3,
   };
 }
@@ -357,7 +354,7 @@ export function buildPlant(P, plant, seed, looks = null, state = BLOOM) {
     // Racemes: along the upper part of the stem, each on a short stalk that angles out.
     const phase = dead ? 5 : st.head;
     if (phase < 1) return;
-    const look = plumeLook(P, S, phase, 1 - worn);
+    const look = plumeLook(P, S, phase);
     const nR = Math.round(rng.uniform(...P.racemes_per_culm));
     // Winter weather breaks off some of the fluff.
     const keep = dead ? lerp(S.dead_plume_keep, S.winter_plume_keep, worn) * (old ? 1 - st.oldDecay : 1) : 1;

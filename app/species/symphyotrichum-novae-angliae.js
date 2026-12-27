@@ -8,8 +8,7 @@
 //
 // Color comes from vertex colors, so every stage of every plant shares the same 3 materials: leaves,
 // stems, and "bloom" (heads, seed fluff and stem hairs). Each has one builder, so a plant needs no
-// merge. The heads get an artistic treatment so they read at yard distance: they are larger than
-// life, and sunlight that comes through the rays and the fluff glows (bloomMaterial).
+// merge. Sunlight that comes through the rays and the fluff glows (artistic, see bloomMaterial).
 
 import * as THREE from 'three';
 import { makeRng, bell, rad, stemMaterial, lerp } from '../parts.js';

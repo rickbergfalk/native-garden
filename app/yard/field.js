@@ -5,7 +5,6 @@
 // chunk. While the season plays, this work spreads over frames, so the camera stays smooth.
 import * as THREE from 'three';
 import { makeRng } from '../parts.js';
-import { withSizes } from '../species.js';
 import { plantCalendar, plantState } from '../season.js';
 import { mergeByMaterial, disposeMerged } from './merge.js';
 
@@ -22,23 +21,16 @@ export function stageOf(cal, day, age, step = 0.1) {
 
 export class PlantField {
   // species: id -> { mod, P, plant } from loadSpecies. soilAt(x, z): the ground height at a point.
-  constructor(parent, { species, sizes, dieOff = false, seed = 1, soilAt = () => 0 }) {
+  constructor(parent, { species, dieOff = false, seed = 1, soilAt = () => 0 }) {
     Object.assign(this, { parent, species, dieOff, seed, soilAt, day: 0, age: 1, step: 0.1 });
     this.spots = new Set();
     this.chunks = new Map();
     this.pending = new Set();
-    this.retiredLooks = [];
     this.merges = 0; // Counts scene changes, so the caller knows when to redraw shadows.
-    this.sizes = sizes;
     for (const sp of Object.values(species)) this.prepare(sp);
   }
 
-  // sp.baseP is the look file; sp.P is the look for the size mode (see withSizes in species.js).
-  prepare(sp) {
-    sp.baseP ??= sp.P;
-    sp.P = withSizes(sp.baseP, this.sizes);
-    sp.looks = sp.mod.sharedLooks(sp.P, this.seed);
-  }
+  prepare(sp) { sp.looks = sp.mod.sharedLooks(sp.P, this.seed); }
 
   addSpecies(id, sp) {
     if (this.species[id]) return;
@@ -99,17 +91,6 @@ export class PlantField {
   place(s) {
     s.group.position.set(s.x, this.soilAt(s.x, s.z), s.z);
     s.group.rotation.y = s.yaw;
-  }
-
-  setSizes(sizes) {
-    this.sizes = sizes;
-    // The old looks stay until no plant uses them, then they are disposed.
-    for (const sp of Object.values(this.species)) {
-      this.retiredLooks.push(sp.looks);
-      this.prepare(sp);
-    }
-    for (const s of this.spots) s.key = null;
-    this.setTime(this.day, this.age);
   }
 
   // Whether plants die at the end of their life (see lifeYears in season.js).
@@ -213,15 +194,6 @@ export class PlantField {
       if (c.dirty) this.merge(c);
       c.wait = 0;
     }
-    if (!this.busy) { this.retiredLooks.forEach(disposeLooks); this.retiredLooks = []; }
     return performance.now() - t0;
-  }
-}
-
-function disposeLooks(looks) {
-  for (const v of Object.values(looks)) {
-    if (!v || typeof v !== 'object') continue;
-    if (v.isMaterial) { for (const t of Object.values(v)) if (t && t.isTexture) t.dispose(); v.dispose(); }
-    else if (v.isTexture || v.isBufferGeometry) v.dispose();
   }
 }

@@ -7,7 +7,7 @@
 //
 // A plant has at most 2 meshes: blades with stems (bladeMat), and heads (headMat). There are no
 // textures. Color comes from vertex colors, so every plant at every stage shares the 2 materials.
-// The heads are larger than life, and they glow when the sun hits them (artistic).
+// The heads glow when the sun hits them (artistic).
 
 import * as THREE from 'three';
 import { makeRng, bell, rad, lerp } from '../parts.js';

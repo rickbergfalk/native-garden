@@ -3,7 +3,7 @@
 // green to tan. It is an iris relative, not a grass. The leaves are gone in winter.
 // The module exports sharedLooks(P, seed) and buildPlant(P, plant, seed, looks, state), like the other species.
 //
-// A plant is one mesh (see ../carpet.js). The flowers are larger than life, because the real ones do not show in the garden view.
+// A plant is one mesh (see ../carpet.js).
 //
 // sisyrinchium-bellum.js uses this code too. It sets these optional look values: star (the colors and the shape of the petals),
 // and in the season block winter_growth and green_from (new leaves come up in winter, before the calendar's spring), dead_flat

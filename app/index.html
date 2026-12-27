@@ -24,7 +24,6 @@
     az=DIR          for cam=iso: the compass side the camera looks from (N, NE, E, SE, S, SW, W, NW)
     sunmap=1        show the hours of direct sun on the ground for the whole day
     age=N           the plants' year: 1 is the year they grow from seed (default: planting.age_years in the yard file)
-    sizes=MODE      exaggerated (default: some parts larger than life, so they show at yard distance) | realistic (life size)
     lives=MODE      return (default: every plant comes back each year) | dieoff (annuals and short-lived plants die at the end of their life)
                     | reseed (they die off, and seedlings and root shoots fill some of the empty spots)
     render=1        draw one frame for a screenshot (fixed size w × h, default 1400 × 900), no panel
@@ -323,8 +322,7 @@
   <button id="season" class="indock">Play the season</button>
   <h3 class="indock">View</h3>
   <div class="views" id="views"></div>
-  <h3>How plants look and live</h3>
-  <label>Sizes <select id="sizes"></select></label>
+  <h3>How plants live</h3>
   <label>Annuals and short-lived plants <select id="lives"></select></label>
   <p class="muted" id="lost"></p>
 

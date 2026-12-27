@@ -9,8 +9,7 @@
 // other species.
 //
 // Color comes from vertex colors, so every stage of every plant shares the same 3 materials: leaves,
-// stems, and "bloom" (flowers and pods). Each has one builder, so a plant needs no merge. The flowers
-// are larger than life, so the red and yellow drops read at yard distance.
+// stems, and "bloom" (flowers and pods). Each has one builder, so a plant needs no merge.
 
 import * as THREE from 'three';
 import { makeRng, bell, rad, stemMaterial, lerp } from '../parts.js';

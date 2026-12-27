@@ -93,7 +93,7 @@ const state = {
   time: Number(q.get('time') || LIGHT_HOUR),
   sunmap: q.get('sunmap') === '1',
   age: Number(q.get('age') || Y.planting.age_years || 3),
-  ...loadView(localStorage, q), // sizes and lives
+  ...loadView(localStorage, q), // lives
 };
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: render });
@@ -160,7 +160,7 @@ function showBeds() {
 showBeds();
 const things = new Things(site);
 things.show(G.things ?? []);
-field = new PlantField(site, { species, sizes: state.sizes, dieOff: state.lives !== 'return', seed: Y.planting.seed, soilAt: (x, z) => (bedAt(x, z) ? BED_TOP : 0) });
+field = new PlantField(site, { species, dieOff: state.lives !== 'return', seed: Y.planting.seed, soilAt: (x, z) => (bedAt(x, z) ? BED_TOP : 0) });
 const spots = new Map(); // seed -> the plant in the field
 const young = new Map(); // the same, for the new plants in empty spots
 
@@ -249,7 +249,7 @@ function updateLabel() {
   dock.set({ day: Math.round(dayOfYear(state.date)), date: fmtDate(), year: state.age, playing: seasonPlaying });
   // The bar of a phone shows the date, so the label has room for the garden's name.
   if (isPhone() && !render) { $('label').textContent = G.name; return; }
-  $('label').textContent = `${cameras.name} · Year ${state.age}, ${fmtDate()}${state.sizes === 'realistic' ? ' · life-size parts' : ''}${state.lives === 'dieoff' ? ' · plants die off' : state.lives === 'reseed' ? ' · plants die off and reseed' : ''}`;
+  $('label').textContent = `${cameras.name} · Year ${state.age}, ${fmtDate()}${state.lives === 'dieoff' ? ' · plants die off' : state.lives === 'reseed' ? ' · plants die off and reseed' : ''}`;
 }
 // The haze starts behind the garden, also when the view is far away.
 function fitHaze() {
@@ -308,13 +308,11 @@ for (const [key, options] of Object.entries(CHOICES)) {
   $(key).onchange = () => { saveView(localStorage, key, $(key).value); applyView({ ...state, [key]: $(key).value }); };
 }
 $('age').value = state.age;
-// The size and lifespan choices, from this panel or from the plant guide.
-function applyView({ sizes, lives }) {
-  if (sizes !== state.sizes) field.setSizes(sizes);
-  Object.assign(state, { sizes, lives });
+// The lifespan choice, from this panel or from the plant guide.
+function applyView({ lives }) {
+  state.lives = lives;
   field.setDieOff(lives !== 'return');
   updatePlants();
-  $('sizes').value = sizes;
   $('lives').value = lives;
   showStrip();
   updateLabel(); countLost();

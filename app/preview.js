@@ -3,19 +3,17 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { makeRng } from './parts.js';
-import { withSizes } from './species.js';
 import { plantCalendar, plantState } from './season.js';
 import { mergeByMaterial, disposeMerged } from './yard/merge.js';
 
 const FOV = 30, TILT = 0.17; // the view looks down a little, radians
 
-// A species ready to draw. sizes: see withSizes in species.js. The yard may hold the same species
-// with other sizes, so this starts from the look file itself (baseP).
+// A species ready to draw.
 export class PlantModel {
-  constructor(sp, sizes = 'exaggerated') {
+  constructor(sp) {
     this.sp = sp;
     this.dieOff = false;
-    this.P = withSizes(sp.baseP ?? sp.P, sizes);
+    this.P = sp.P;
     this.looks = sp.mod.sharedLooks(this.P, 1);
     // Most species are full-grown after 5 years. One with an age limit (a tree) grows longer.
     this.fullYear = this.P.season.age_limit ? this.P.season.age_limit - 1 : 5;

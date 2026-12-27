@@ -6,7 +6,7 @@
 //
 // A plant has 2 meshes: blades with stems (bladeMat, no texture), and heads (headMat). A head is a spiral of
 // solid spikelets inside 3 crossed strips. The strips carry the bristles, painted with soft edges, because
-// thin geometry disappears at yard distance. The heads are larger than life (artistic).
+// thin geometry disappears at yard distance.
 // The blades come from bouteloua-curtipendula.js; the light code, the mipmaps and the geometry builder come
 // from amorpha-canescens.js. Those files do not export them.
 

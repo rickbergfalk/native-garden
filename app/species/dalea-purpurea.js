@@ -7,8 +7,7 @@
 //
 // Color comes from vertex colors, so every stage of every plant shares the same 3 materials: leaves,
 // stems and heads. Each has one builder, so a plant needs no merge. The method follows
-// liatris-aspera.js. The ring gets an artistic treatment so it reads at yard distance: larger than
-// life, with extra light where the sun or the sky reaches it.
+// liatris-aspera.js. The ring gets extra light where the sun or the sky reaches it (artistic).
 //
 // dalea-candida.js (white prairie clover) uses this file with its own look values. The values that only
 // it sets have a default here: broad_leaflets, leaf_pairs, cone_taper, low_leaf_size and ring_start.

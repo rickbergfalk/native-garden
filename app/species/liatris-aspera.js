@@ -7,8 +7,8 @@
 //
 // Color comes from vertex colors, so every stage of every plant shares the same 3 materials: leaves,
 // stems and heads. Each has one builder, so a plant needs no merge. The method follows
-// asclepias-syriaca.js. Flowers and fluff get an artistic treatment so they read at yard distance:
-// larger than life, with extra light where the sun or the sky reaches them.
+// asclepias-syriaca.js. Flowers and fluff get extra light where the sun or the sky reaches them
+// (artistic).
 
 import * as THREE from 'three';
 import { makeRng, bell, rad, stemMaterial, lerp } from '../parts.js';

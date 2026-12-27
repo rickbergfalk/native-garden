@@ -8,8 +8,8 @@
 //
 // Color comes from vertex colors, so every stage of every plant shares the same 3 materials:
 // leaves, stems, and "bloom" (flowers, pods, seeds and floss). Each has one builder, so a plant
-// needs no merge. The method follows asclepias-tuberosa.js. Flowers, pods and floss get an artistic
-// treatment so they read at yard distance: larger than life, with a glow where sun comes through.
+// needs no merge. The method follows asclepias-tuberosa.js. Flowers, pods and floss glow where
+// sun comes through (artistic).
 
 import * as THREE from 'three';
 import { makeRng, bell, rad, stemMaterial, lerp } from '../parts.js';
