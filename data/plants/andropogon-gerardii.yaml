@@ -77,22 +77,23 @@ lifespan:
   - mn-dnr-checklist
 height_in:
   value:
-    min: 24
-    max: 84
+    min: 48
+    max: 96
   sources:
-  - minnesota-wildflowers
+  - mn-bwsr
+  - umn-native-grasses
+  note: 'With the flower stems. It grows taller in rich, moist soil: the Forest Service gives flower stems of 3 ft on slopes and 7 to 12 ft on rich bottomland. The leaves reach only about 2.5 to 3 ft by midsummer.'
   disagreements:
+  - value:
+      min: 24
+      max: 84
+    sources:
+    - minnesota-wildflowers
   - value:
       min: 36
       max: 96
     sources:
     - umn-extension
-  - value:
-      min: 48
-      max: 96
-    sources:
-    - mn-bwsr
-    - umn-native-grasses
 spread_in: null
 spacing_in: null
 bloom_months:

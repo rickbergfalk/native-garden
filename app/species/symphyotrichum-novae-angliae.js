@@ -488,8 +488,10 @@ export function buildPlant(P, plant, seed, looks = null, state = BLOOM) {
   const [lo, hi] = [plant.height_in.value.min, plant.height_in.value.max];
   const spread = plant.spread_in?.value || P.spread_in;
   const prng = makeRng(seed * 13 + 5);
-  const plantH = bell(prng, lo, hi), R = bell(prng, spread.min, spread.max) / 2;
+  const plantH = bell(prng, lo, hi), R = bell(prng, lerp(spread.min, spread.max, P.clump_from), spread.max) / 2;
   const turned = prng.uniform(0, TAU), windward = yawDir(prng.uniform(0, TAU));
+  // How much the outer stems flop out under the flowers: little in most plants, a lot in some.
+  const flop = P.flop_deg * lerp(0.25, 1, makeRng(seed * 13 + 6).next());
   // Each plant has its own purple: most are violet, some lean to pink or to blue-violet (bloom_colors).
   const h = bell(prng, -1, 1), toward = rgb(h > 0 ? P.ray_pink_color : P.ray_blue_color), am = Math.abs(h) ** 1.5;
   const ray = mix(rgb(P.ray_color), toward, am);
@@ -521,7 +523,7 @@ export function buildPlant(P, plant, seed, looks = null, state = BLOOM) {
     const flowering = kind === 'flower', low0 = kind === 'shoot';
     const rng = makeRng(seed * 101 + i + (low0 ? 5000 : 0)), dead = last || st.dead ? 1 : 0, autumn = dead ? 1 : st.fall;
     const r = R * P.crown_share * (low0 ? 1.1 : 1) * Math.sqrt((i + rng.uniform(0.1, 0.9)) / (low0 ? P.shoots : P.stems)), yaw = turned + i * GOLDEN + rng.uniform(-0.5, 0.5) + (low0 ? 1 : 0);
-    const full0 = THREE.MathUtils.clamp(plantH * (i ? rng.uniform(...P.stem_height_vary) : 1), lo * 0.85, hi), lean0 = rng.uniform(...P.stem_lean_deg), sway = rng.uniform(-1, 1), falls = rng.next(), red = rng.next();
+    const full0 = THREE.MathUtils.clamp(plantH * (i ? rng.uniform(...P.stem_height_vary) : 1), lo * 0.85, hi), lean0 = rng.uniform(...P.stem_lean_deg) + (low0 ? 0 : (Math.atan((r / P.crown_share) * (P.top_share - P.crown_share) / full0) * 180) / Math.PI), sway = rng.uniform(-1, 1), falls = rng.next(), red = rng.next();
     const wild = rng.next(), bend = rng.uniform(-1, 1), wave = rng.uniform(0, TAU), astray = rng.uniform(-1, 1), tall = rng.uniform(...P.shoot_height_in), splay = rng.uniform(...P.shoot_lean_deg);
     if (decay > 0.2 + 0.6 * falls) return; // The old stems break off one by one in spring.
     const firstTime = flowering && year === 1, size = low0 ? tall / full0 : !flowering ? lerp(S.seedling_height, S.young_height, ramp(0.36, 0.75, grown)) : firstTime ? S.first_bloom_height : 1;
@@ -530,7 +532,7 @@ export function buildPlant(P, plant, seed, looks = null, state = BLOOM) {
     const full = full0 * size, hNow = full * g;
     if (hNow < 0.3) return;
     // Stems lean out low down and turn up, then bend in or out. Most lean to one side; a few lean far out.
-    const lean = rad(low0 ? splay : lean0 + (wild < P.far_lean_share ? P.far_lean_deg : 0) + (flowering ? autumn * falls * falls * S.old_stem_lean_deg : 0) + 10 * decay * falls);
+    const lean = rad(low0 ? splay : lean0 + (wild < P.far_lean_share ? P.far_lean_deg : 0) + (flowering ? flop * (r / (R * P.crown_share)) ** 2 * lerp(0.4, 1, falls) * ramp(0.6, 1, dead ? 1 : st.stemGrow) : 0) + (flowering ? autumn * falls * falls * S.old_stem_lean_deg : 0) + 10 * decay * falls);
     const out = yawDir(yaw + astray * P.lean_astray), side = V(-out.z, 0, out.x), k = low0 ? 4 : P.stem_segments, pts = [yawDir(yaw).multiplyScalar(r)];
     for (let j = 1; j <= k; j++) {
       const s = (j - 0.5) / k, a = lean * (1.8 - 1.4 * s) + rad(P.stem_bend_deg) * bend * (s - 0.35), v = (sway * P.stem_sway_in * Math.cos(wave + s * 5)) / full0;

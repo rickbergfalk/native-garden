@@ -72,9 +72,21 @@ lifespan:
 height_in:
   value:
     min: 36
-    max: 84
+    max: 72
   sources:
-  - minnesota-wildflowers
+  - ncsu-plant-toolbox
+  note: Most sources stop at 5 or 6 ft. BWSR says up to 5 ft.
+  disagreements:
+  - value:
+      min: 30
+      max: 72
+    sources:
+    - usda-plants
+  - value:
+      min: 36
+      max: 84
+    sources:
+    - minnesota-wildflowers
 spread_in:
   value:
     min: 12
