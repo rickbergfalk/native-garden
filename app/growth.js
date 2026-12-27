@@ -11,9 +11,11 @@
 //   * Seed: a plant that has bloomed drops seedlings, most of them close. Seed of a dead plant still comes up for a few years.
 //   * Short-lived plants die at the end of their life (lifeYears in season.js), and their soil is open again.
 //     They live only by seed, so many more of their seedlings live.
-//   * Soil: a species comes up less often next to plants of the garden that like another moisture. The garden
-//     file does not know its soil, so the owner's choice of plants stands for it.
+//   * Soil: a bed can have a soil type and a moisture (soil.js). A plant that does not suit them stays smaller, gives way
+//     sooner and has fewer seedlings. If the bed has no moisture, the owner's choice of plants stands for it: a species
+//     comes up less often next to plants of the garden that like another moisture.
 import { makeRng } from './rng.js';
+import { soilFit } from './soil.js';
 import { sizeAt, lightAt, overlap, smooth } from './footprint.js';
 
 // Index: the score in the data file, 1 to 5. A score that nobody has researched counts as 3.
@@ -34,6 +36,7 @@ const OWN_ROOM = { roots: 0.25, seed: 0.35, short: 0.6, annual: 0.9 };
 // Many plants of its own kind this close make a seedling live less often. So one good seeder does not take the whole bed.
 const KIN_NEAR_IN = 30, KIN_LOSS = 0.5;
 // Crowding. PRESS: how much the pressure of the neighbors counts. The strength (vigor, 0..1) goes this share of the way to its new value in a year.
+const SUITS = 1.2; // a plant that suits the soil better presses this much more on one that does not suit it
 const FREE = 1.4, PRESS = 2.1, PACE = 0.3, GIVES_WAY = 0.3, KIN = 0.5; // KIN: plants of one species share the ground
 export const MOST_PLANTS = 400; // no new plants above this number, so that a phone can draw the garden
 const value = (fact) => fact?.value ?? null;
@@ -68,17 +71,18 @@ function shadeLoss(plant) {
 // first: the garden's plants, [{ plant: species id, x, z (inches), seed }]. years: how many years to run.
 // dataOf(id): the data file. sizeOf(id): its rows in footprints.json. calOf(id, seed): the plant's calendar.
 // isOpen(x, z): whether a plant can come up there: 'soil' (or true), 'mulch' (only from roots), or false.
+// groundAt(x, z): the bed there, with its soil and moisture if the user gave them (see soil.js).
 // Returns { plants, fates }. plants: the new plants, [{ plant, x, z, seed, yaw, born, by }]. born: the garden year of the
 // first spring. by: 'seed' or 'roots'. fates: seed -> { last, vigor, crowded } for every plant. last: the last garden year of a plant that
-// gives way or gets old. vigor: its strength in each garden year. crowded: its neighbors pushed it out.
-export function growth(first, years, { dataOf, sizeOf, calOf, isOpen = () => true }) {
+// gives way or gets old. vigor: its strength in each garden year. crowded: true when its neighbors pushed it out, 'soil' when it died because the soil does not suit it.
+export function growth(first, years, { dataOf, sizeOf, calOf, isOpen = () => true, groundAt = () => null }) {
   const seeds = new Set(first.map((p) => p.seed)), out = [], fates = new Map();
   const start = (p, born) => {
     const cal = calOf(p.plant, p.seed), data = dataOf(p.plant), seed = seedOf(data), short = cal.lifeYears !== Infinity;
     const fate = { last: born + cal.lifeYears - 1, vigor: [], crowded: false };
     fate.vigor[born] = 1;
     fates.set(p.seed, fate);
-    return { ...p, born, data, rows: sizeOf(p.plant), full: sizeAt(sizeOf(p.plant), 5).wide, fate, strength: 1, blooms: born + cal.firstBloomYear - 1, push: score(data, 'aggressiveness'), loss: shadeLoss(data),
+    return { ...p, born, data, rows: sizeOf(p.plant), full: sizeAt(sizeOf(p.plant), 5).wide, fate, strength: 1, blooms: born + cal.firstBloomYear - 1, push: score(data, 'aggressiveness'), loss: shadeLoss(data), fit: soilFit(data, groundAt(p.x, p.z)),
       annual: !!cal.annual, short, seedlings: { ...seed, count: seed.count * (cal.annual ? ANNUAL : short ? SHORT_LIVED : 1) }, shoots: shootsOf(data) };
   };
   const placed = first.map((p) => start(p, 1));
@@ -88,11 +92,11 @@ export function growth(first, years, { dataOf, sizeOf, calOf, isOpen = () => tru
     const standing = ever.filter((p) => p.fate.last >= year), tries = [];
     for (const p of standing) p.size = sizeAt(p.rows, p.annual ? 1 : year - p.born + 1, p.strength);
     const near = new Near(standing);
-    for (const p of standing) p.next = Math.max(0, Math.min(1, FREE - PRESS * p.loss * pressure(p, near.at(p.x, p.z))));
+    for (const p of standing) { p.most = p.fit ** 0.5; p.next = Math.max(0, Math.min(p.most, FREE - PRESS * p.loss * pressure(p, near.at(p.x, p.z)))); }
     for (const p of standing) {
       p.strength += (p.next - p.strength) * PACE;
       p.fate.vigor[year] = p.strength;
-      if (p.strength < GIVES_WAY) Object.assign(p.fate, { last: year, crowded: true });
+      if (p.strength < GIVES_WAY) Object.assign(p.fate, { last: year, crowded: p.most < GIVES_WAY ? 'soil' : true });
     }
     // Each plant has its own random numbers in each year, so a change in one corner of the garden changes little in another.
     for (const p of ever) {
@@ -121,8 +125,10 @@ export function growth(first, years, { dataOf, sizeOf, calOf, isOpen = () => tru
       }
       const [none, all] = LIGHT[way];
       if (light <= none) continue;
+      const bed = groundAt(t.x, t.z), fit = soilFit(of.data, bed);
       const home = placed.reduce((a, b) => (Math.hypot(b.x - t.x, b.z - t.z) < Math.hypot(a.x - t.x, a.z - t.z) ? b : a));
-      if (luck >= sameSoil(of.data, home.data) * smooth(none, all, light) / (t.by === 'seed' ? 1 + KIN_LOSS * Math.max(0, kin - 1) : 1)) continue;
+      const soil = (t.by === 'roots' ? fit : fit ** 3) * (bed?.moisture ? 1 : sameSoil(of.data, home.data)); // a shoot gets help from its parent, but a seedling is on its own
+      if (luck >= soil * smooth(none, all, light) / (t.by === 'seed' ? 1 + KIN_LOSS * Math.max(0, kin - 1) : 1)) continue;
       let seed = 1e8 + Math.floor(turn * 9e8);
       while (seeds.has(seed)) seed++;
       seeds.add(seed);
@@ -156,7 +162,7 @@ function pressure(p, others) {
     const b = q.size, dx = q.x - p.x, dz = q.z - p.z, reach = a.wide + b.wide;
     if (q === p || Math.abs(dx) >= reach || Math.abs(dz) >= reach) continue;
     const over = overlap(a.wide, b.wide, Math.hypot(dx, dz));
-    if (over) sum += over * b.cover * smooth(-0.8, 0.8, (b.high - a.high) / (b.high + a.high)) * (1 + 0.12 * (q.push - p.push)) * (q.plant === p.plant ? KIN : 1);
+    if (over) sum += over * b.cover * smooth(-0.8, 0.8, (b.high - a.high) / (b.high + a.high)) * (1 + 0.12 * (q.push - p.push)) * (1 + SUITS * (q.fit - p.fit)) * (q.plant === p.plant ? KIN : 1);
   }
   return sum * held;
 }

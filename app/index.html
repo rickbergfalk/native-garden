@@ -52,6 +52,8 @@
   #editor .paint { gap: 9px; padding: 3px; }
   #editor .size { display: flex; flex-wrap: wrap; gap: 6px 10px; margin: 4px 0; }
   #editor .size input { width: 70px; margin-left: 6px; }
+  #editor .size select { margin-left: 6px; }
+  #editor .poor { margin: 4px 0; color: #8a3b1e; }
   #editor .palette button, #editor .palette label { display: block; width: 100%; text-align: left; margin: 2px 0; }
   #editor button { padding: 4px 7px; margin: 2px 2px 2px 0; }
   #editor button.main { font-weight: 600; }
@@ -262,7 +264,8 @@
     #editor .shapes button { flex: none; margin: 0; }
     #editor .size { flex-wrap: nowrap; }
     #editor .size label { flex: 0 1 130px; min-width: 0; display: flex; flex-direction: column; font-size: 13px; }
-    #editor .size input { width: 100%; box-sizing: border-box; margin: 2px 0 4px; font-size: 16px; }
+    #editor .size select { min-height: 40px; }
+    #editor .size :is(input, select) { width: 100%; box-sizing: border-box; margin: 2px 0 4px; font-size: 16px; }
     #editor .palette { display: flex; overflow-x: auto; gap: 6px; margin: 8px -14px; padding: 0 14px; }
     #editor .palette button { width: auto; flex: none; margin: 0; }
 

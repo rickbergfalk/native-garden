@@ -1,6 +1,7 @@
 // Plant suggestions for a bed: which plants fit its sun and its size, and which of them bloom in the
 // months when nothing else in the bed does. Pure functions, no three.js and no page.
 // A plant is a data file (data/plants/<id>.yaml) as an object. The limits here are our own choices.
+import { unsuited } from './soil.js';
 export const SEASON = [4, 5, 6, 7, 8, 9, 10]; // April to October
 const SUN_SHARE = 0.6; // A plant fits if this share of the bed has a sun class that the plant takes.
 const value = (fact) => fact?.value ?? null;
@@ -14,14 +15,15 @@ export function bloomCount(plants) {
   return new Map(SEASON.map((m) => [m, plants.filter((p) => showy(p) && value(p.bloom_months)?.includes(m)).length]));
 }
 
-// bed: { sun: { full, part, shade } as shares of its area, room_in: its shorter side }.
-// Returns { ok, why ('sun', 'room' or 'unknown'), share (of the bed with enough sun) }.
+// bed: { sun: { full, part, shade } as shares of its area, room_in: its shorter side, soil, moisture (optional, see soil.js) }.
+// Returns { ok, why ('sun', 'room', 'soil' or 'unknown'), share (of the bed with enough sun) }.
 export function fitsBed(plant, bed) {
   const sun = value(plant.sun), gap = value(plant.spacing_in);
   if (!sun || !gap) return { ok: false, why: 'unknown', share: 0 };
   const share = sun.reduce((n, s) => n + (bed.sun[s] || 0), 0);
   if (share < SUN_SHARE) return { ok: false, why: 'sun', share };
   if (middle(gap) > bed.room_in) return { ok: false, why: 'room', share };
+  if (unsuited(plant, bed).length) return { ok: false, why: 'soil', share };
   return { ok: true, share };
 }
 

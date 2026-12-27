@@ -4,6 +4,7 @@ import yaml from 'js-yaml';
 import { GROUPS, scoreText, spreadText, SORTS, MONTHS, search, monthText, sizeText, stageOfYear } from '../catalog.js';
 import { SEASON as MONTHS_OF_BLOOM, bloomCount, fitsBed, fills, chooseSet } from '../suggest.js';
 import { statusIn, stateName, stateOptions } from '../states.js';
+import { groundText } from '../soil.js';
 import { loadText } from '../load.js';
 import { loadSpecies } from '../species.js';
 import { PlantModel, PlantView } from '../preview.js';
@@ -44,10 +45,13 @@ export class Picker {
 
   // mode: 'guide' (only look), 'one' (choose one plant) or 'many' (choose a set). id: the plant to show first.
   // bed: suggest plants for this bed ({ sun, room_in, area_in2, see suggest.js; have: the ids of its species }).
+  // chosen: filters that are on at the start ({ group key: Set of values }).
   // Resolves to the chosen id, to a Set of ids, or to null if the user closes the guide.
-  async open({ mode = 'guide', id = null, picked = [], title = 'Plant guide', bed = null } = {}) {
+  async open({ mode = 'guide', id = null, picked = [], title = 'Plant guide', bed = null, chosen = null } = {}) {
     Object.assign(this, { mode, title, bed, picked: new Set(picked) });
-    const result = new Promise((r) => { this.done = r; });
+    const before = this.chosen;
+    if (chosen) this.chosen = chosen; // only for this time
+    const result = new Promise((r) => { this.done = r; }).finally(() => { if (chosen) this.chosen = before; });
     this.dialog?.showModal();
     try {
       if (!this.entries) {
@@ -180,17 +184,17 @@ export class Picker {
   drawAdvice() {
     this.advice.style.display = this.bed ? '' : 'none';
     if (!this.bed) return;
-    const { sun, have } = this.bed, out = (why) => this.entries.filter((e) => this.fit.get(e.id).why === why);
+    const { sun, have, soil, moisture } = this.bed, out = (why) => this.entries.filter((e) => this.fit.get(e.id).why === why);
     const shares = [['full', 'full sun'], ['part', 'part sun'], ['shade', 'shade']].filter(([k]) => sun[k] > 0.005).map(([k, t]) => `${Math.round(sun[k] * 100)}% ${t}`).join(', ');
     const names = (list) => list.map((e) => e.name).join(', ');
     const count = bloomCount(this.plantsOf([...new Set([...have, ...this.picked])]));
-    const hidden = [['sun', 'for its sun'], ['room', 'for its size'], ['unknown', 'because a fact is missing']].filter(([w]) => out(w).length).map(([w, t]) => el('span', { textContent: `${out(w).length} ${t}`, title: names(out(w)) }));
+    const hidden = [['sun', 'for its sun'], ['room', 'for its size'], ['soil', 'for its soil'], ['unknown', 'because a fact is missing']].filter(([w]) => out(w).length).map(([w, t]) => el('span', { textContent: `${out(w).length} ${t}`, title: names(out(w)) }));
     this.advice.replaceChildren(
-      el('p', {}, el('b', { textContent: `This bed: ${shares}. ` }), 'Only plants that fit are here. ', ...(hidden.length ? ['Not shown: ', ...hidden.flatMap((h, i) => (i ? [', ', h] : [h])), '. '] : []),
-        el('span', { className: 'muted', textContent: 'The page does not know your soil: choose its moisture in the filters.' })),
+      el('p', {}, el('b', { textContent: `This bed: ${[shares, groundText(this.bed)].filter(Boolean).join(', ')}. ` }), 'Only plants that fit are here. ', ...(hidden.length ? ['Not shown: ', ...hidden.flatMap((h, i) => (i ? [', ', h] : [h])), '. '] : []),
+        ...(moisture && soil ? [] : [el('span', { className: 'muted', textContent: `To also match the ${moisture ? 'soil type' : soil ? 'moisture' : 'soil'}, choose it in the bed's panel.` })])),
       el('div', { className: 'row' }, el('span', { textContent: 'Kinds in flower:' }), ...MONTHS_OF_BLOOM.map((m) => el('span', { className: `month${count.get(m) ? '' : ' empty'}`, title: `${MONTHS[m - 1]}: ${count.get(m) || 'nothing'} in flower`, textContent: `${MONTHS[m - 1].slice(0, 3)} ${count.get(m)}` })),
         button('Choose a set for me', () => {
-          const moisture = this.chosen.moisture?.size ? [...this.chosen.moisture] : null;
+          const moisture = this.bed.moisture ? [this.bed.moisture] : this.chosen.moisture?.size ? [...this.chosen.moisture] : null;
           this.setOf = chooseSet(this.shown, this.bed, { have: this.plantsOf(have), moisture });
           this.picked = new Set(this.setOf);
           this.filter();

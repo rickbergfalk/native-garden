@@ -146,7 +146,7 @@ function showBeds() {
   bedMeshes = G.beds.map((b) => {
     // A slab with the shape of the bed. A Shape stands upright, so its y is -z, and the turn lays it down.
     const slab = new THREE.ExtrudeGeometry(new THREE.Shape(outlineOf(b).map(([x, z]) => new THREE.Vector2(x * FT, -z * FT))), { depth: BED_TOP, bevelEnabled: false }).rotateX(-Math.PI / 2);
-    const m = new THREE.Mesh(slab, mat('#ffffff', { map: picture(b.cover ?? 'soil') }));
+    const m = new THREE.Mesh(slab, mat('#ffffff', { map: picture(b.cover ?? b.soil ?? 'soil') }));
     m.receiveShadow = true;
     return m;
   });
@@ -185,7 +185,7 @@ function showNewPlants() {
     const first = [...spots.values()], key = JSON.stringify([G.beds, G.things, first.map((s) => [s.plant, s.seed, s.x, s.z])]);
     if (plan?.key !== key || plan.years < state.age) {
       const years = state.age + 10;
-      plan = { key, years, ...growth(first, years, { isOpen, dataOf: (id) => species[id].plant, sizeOf: (id) => footprints[id], calOf: (id, seed) => field.calendar(id, seed) }) };
+      plan = { key, years, ...growth(first, years, { isOpen, groundAt: bedAt, dataOf: (id) => species[id].plant, sizeOf: (id) => footprints[id], calOf: (id, seed) => field.calendar(id, seed) }) };
     }
   }
   field.setFates(grows(), grows() ? plan.fates : null);
@@ -321,7 +321,7 @@ function countLost() {
   const count = (list) => [...Map.groupBy(list, (s) => s.plant)].sort((a, b) => b[1].length - a[1].length).map(([id, l]) => `${index[id].name} (${l.length})`);
   const few = (list) => { const all = count(list); return all.slice(0, 4).join(', ') + (all.length > 4 ? ` and ${all.length - 4} more kinds` : ''); };
   const kids = [...young.values()].filter((s) => field.lives(s, state.age)), lost = [...spots.values()].filter((s) => !field.lives(s, state.age));
-  $('lost').textContent = !grows() ? '' : [kids.length ? `New by Year ${state.age}: ${few(kids)}.` : `Nothing new by Year ${state.age}.`, ...[['Died', false], ['Crowded out', true]].map(([word, crowded]) => { const some = lost.filter((s) => (plan?.fates.get(s.seed).crowded ?? false) === crowded); return some.length ? `${word}: ${few(some)}.` : ''; }), 'This is an estimate.'].filter(Boolean).join(' ');
+  $('lost').textContent = !grows() ? '' : [kids.length ? `New by Year ${state.age}: ${few(kids)}.` : `Nothing new by Year ${state.age}.`, ...[['Died', false], ['Crowded out', true], ['Died in unsuitable soil', 'soil']].map(([word, crowded]) => { const some = lost.filter((s) => (plan?.fates.get(s.seed).crowded ?? false) === crowded); return some.length ? `${word}: ${few(some)}.` : ''; }), 'This is an estimate.'].filter(Boolean).join(' ');
 }
 // Scrubbing moves the sun at once; the plants catch up over the next frames (see field.js).
 // The sun map and the bed table update when the slider is let go.

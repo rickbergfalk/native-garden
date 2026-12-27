@@ -2,6 +2,7 @@
 // It changes the garden object (see garden.js) and calls back; main.js puts the change in the scene.
 import * as THREE from 'three';
 import { FT } from './site.js';
+import { SOILS, MOISTURES, unsuited } from '../soil.js';
 import { fillBed, spacingOf } from './planting.js';
 import { paintStroke } from '../layout.js';
 import { Click, click, touch } from '../phone.js';
@@ -136,7 +137,8 @@ export class Editor {
   }
 
   async chooseMix() {
-    const ids = await this.pick({ mode: 'many', picked: this.mix(), title: 'Choose a mix for the bed' });
+    const b = this.garden().beds[this.bed];
+    const ids = await this.pick({ mode: 'many', picked: this.mix(), title: 'Choose a mix for the bed', ...(b?.soil || b?.moisture ? { chosen: Object.fromEntries(['soil', 'moisture'].filter((k) => b[k]).map((k) => [k, new Set([b[k]])])) } : {}) });
     if (ids) this.useMix(ids);
   }
 
@@ -151,7 +153,7 @@ export class Editor {
   async suggest() {
     const b = this.garden().beds[this.bed];
     const have = [...new Set(this.garden().plants.filter((p) => inBed(b, p.x_ft, p.z_ft)).map((p) => p.plant))];
-    const ids = await this.pick({ mode: 'many', title: `Plants for "${b.name}"`, bed: { sun: this.bedSun(b), room_in: roomOf(b) * FT, area_in2: areaOf(b) * FT * FT, have } });
+    const ids = await this.pick({ mode: 'many', title: `Plants for "${b.name}"`, bed: { sun: this.bedSun(b), room_in: roomOf(b) * FT, area_in2: areaOf(b) * FT * FT, have, soil: b.soil, moisture: b.moisture } });
     if (ids) this.useMix(ids);
   }
 
@@ -667,10 +669,18 @@ export class Editor {
       const name = el('input', { value: b.name, ariaLabel: 'Bed name' });
       name.onchange = () => { b.name = name.value.trim() || b.name; this.commit(); };
       const cover = (v, text) => button(text, () => { if (v) b.cover = v; else delete b.cover; this.commit(); this.hint.textContent = v ? 'Mulch keeps seeds from coming up. Plants spread only by their roots.' : 'Seeds of your plants come up on bare soil.'; }, { className: b.cover === v ? 'active' : '' });
+      const ground = (text, k, names) => {
+        const s = el('select', {}, new Option('Not chosen', ''), ...Object.entries(names).map(([v, t]) => new Option(t, v)));
+        s.value = b[k] ?? '';
+        s.onchange = () => { if (s.value) b[k] = s.value; else delete b[k]; this.commit(); };
+        return el('label', {}, text, s);
+      };
+      const poor = [...new Set(mine.map((x) => x.plant))].filter((id) => this.dataOf(id) && unsuited(this.dataOf(id), b).length);
       const open = this.hasHandles(), edges = b.points?.every((x) => x[2]) ? 'round' : b.points?.some((x) => x[2]) ? 'both' : 'straight';
       if (open) kids.push(...pointTools(b));
       kids.push(this.title = el('h3', { textContent: `Bed, ${sizeOf(b)}, ${mine.length} plants` }), ...(open ? [shapes(b.points ? null : 'rectangle', (k) => this.setBed(reshape(b, k)))] : []), name,
         el('div', { className: 'tools shapes', role: 'group', ariaLabel: 'Surface' }, cover(undefined, 'Bare soil'), cover('mulch', 'Mulch')),
+        el('div', { className: 'size' }, ground('Soil type', 'soil', SOILS), ground('Moisture', 'moisture', MOISTURES)), ...(poor.length ? [el('p', { className: 'poor', textContent: `Not suited to this soil: ${poor.map((id) => this.index[id].name).join(', ')}.` })] : []),
         button('Suggest plants…', () => this.suggest(), { className: 'main', title: 'Plants that fit this bed and bloom when its other plants do not' }),
         button('Choose a mix…', () => this.chooseMix(), { className: 'main' }),
         el('div', { className: 'mix' }, ...[...mix].map((id) => el('span', {}, this.dot(id), this.index[id].name))));

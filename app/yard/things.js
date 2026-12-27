@@ -39,6 +39,10 @@ function rows(g, rng, w, h, long, high, gap, joint, colors) {
 const PICTURES = {
   // The two kinds of bed.
   soil: [40, 40, (g, rng, w, h) => { fill(g, '#6e5a43', 0, 0, w, h); speckle(g, rng, w, h, 900, 0.35, ['#66523c', '#77634b', '#6a563f', '#5f4c38']); }],
+  sand: [40, 40, (g, rng, w, h) => { fill(g, '#b59a6c', 0, 0, w, h); speckle(g, rng, w, h, 1100, 0.25, ['#ab9063', '#bfa577', '#c7ae82', '#a38a5e']); }],
+  loam: [40, 40, (g, rng, w, h) => { fill(g, '#54422f', 0, 0, w, h); speckle(g, rng, w, h, 900, 0.4, ['#4a3929', '#5e4a36', '#66523c', '#433324']); }],
+  clay: [40, 40, (g, rng, w, h) => { fill(g, '#8a5f43', 0, 0, w, h); speckle(g, rng, w, h, 500, 0.8, ['#80573d', '#94684a', '#8f6446']); }],
+  rocky: [40, 40, (g, rng, w, h) => { fill(g, '#6e5d49', 0, 0, w, h); speckle(g, rng, w, h, 700, 0.35, ['#625240', '#7a6853']); speckle(g, rng, w, h, 90, 0.9, ['#9a958b', '#87827a', '#aca69b', '#777168']); }],
   mulch: [36, 36, (g, rng, w, h) => {
     fill(g, '#40342a', 0, 0, w, h);
     for (let i = 0; i < 620; i++) { // chips of bark, drawn again on the other side where they cross an edge
