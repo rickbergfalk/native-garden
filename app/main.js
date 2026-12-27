@@ -9,7 +9,7 @@ import { dayOfYear } from './season.js';
 import { sunPosition, solarToDate, sunVector } from './sun.js';
 import { outlineOf } from './shape.js';
 import { buildSite, box, mat, FT } from './yard/site.js';
-import { fillYard, spacingOf } from './yard/planting.js';
+import { fillYard } from './yard/planting.js';
 import { growth } from './growth.js';
 import { PlantField } from './yard/field.js';
 import { Things } from './yard/things.js';
@@ -33,7 +33,7 @@ import { parseGarden, toScene, fromScene, inBed, History, Store } from './garden
 
 const q = new URLSearchParams(location.search);
 const $ = (id) => document.getElementById(id);
-const index = await getJson('species/index.json'); // the species that have models
+const [index, footprints] = await Promise.all(['species/index.json', 'footprints.json'].map(getJson)); // the species that have models, and their sizes (see footprint.js)
 const known = Object.keys(index);
 const store = new Store(localStorage);
 const siteInfo = await getJson('site.json'); // the examples and places that this copy of the app has
@@ -162,7 +162,7 @@ const things = new Things(site);
 things.show(G.things ?? []);
 // The editor always shows the garden as planted.
 const grows = () => state.lives === 'grows' && !document.body.classList.contains('editing');
-field = new PlantField(site, { species, dieOff: grows(), seed: Y.planting.seed, soilAt: (x, z) => (bedAt(x, z) ? BED_TOP : 0) });
+field = new PlantField(site, { species, sizes: footprints, dieOff: grows(), seed: Y.planting.seed, soilAt: (x, z) => (bedAt(x, z) ? BED_TOP : 0) });
 const spots = new Map(); // seed -> the plant in the field
 const young = new Map(); // the same, for the plants that came up by themselves
 
@@ -189,16 +189,18 @@ function showNewPlants() {
     const first = [...spots.values()], key = JSON.stringify([G.beds, G.things, first.map((s) => [s.plant, s.seed, s.x, s.z])]);
     if (plan?.key !== key || plan.years < state.age) {
       const years = state.age + 10;
-      plan = { key, years, list: growth(first, years, { isOpen, dataOf: (id) => species[id].plant, spacingOf: (id) => spacingOf(species[id].plant), calOf: (id, seed) => field.calendar(id, seed) }) };
+      plan = { key, years, ...growth(first, years, { isOpen, dataOf: (id) => species[id].plant, sizeOf: (id) => footprints[id], calOf: (id, seed) => field.calendar(id, seed) }) };
     }
   }
-  const want = new Map((grows() ? plan.list : []).filter((p) => p.born <= state.age).map((p) => [p.seed, p]));
+  field.setFates(grows(), grows() ? plan.fates : null);
+  const lastOf = (seed) => plan.fates.get(seed).last; // the old stems of a dead plant stand for one more winter
+  const want = new Map((grows() ? plan.plants : []).filter((p) => p.born <= state.age).map((p) => [p.seed, p]));
   for (const [seed, s] of young) {
     const p = want.get(seed);
-    if (p && p.plant === s.plant && p.x === s.x && p.z === s.z && state.age <= s.born + s.cal.lifeYears) want.delete(seed);
+    if (p && p.plant === s.plant && p.x === s.x && p.z === s.z && state.age <= lastOf(seed) + 1) want.delete(seed);
     else { field.remove(s); young.delete(seed); }
   }
-  for (const [seed, p] of want) if (state.age <= p.born + field.calendar(p.plant, seed).lifeYears) young.set(seed, field.add(p));
+  for (const [seed, p] of want) if (state.age <= lastOf(seed) + 1) young.set(seed, field.add(p));
 }
 const living = () => [...field.spots].filter((s) => field.lives(s, state.age));
 let rows = []; // what blooms when, in this year
@@ -314,7 +316,6 @@ for (const [key, options] of Object.entries(CHOICES)) {
 $('age').value = state.age;
 // After a change of the choice, and at the start and the end of the editor.
 function showLives() {
-  field.setDieOff(grows());
   updatePlants();
   showStrip();
   updateLabel(); countLost(); refreshSunMap();
@@ -324,7 +325,7 @@ function countLost() {
   const count = (list) => [...Map.groupBy(list, (s) => s.plant)].sort((a, b) => b[1].length - a[1].length).map(([id, l]) => `${index[id].name} (${l.length})`);
   const few = (list) => { const all = count(list); return all.slice(0, 4).join(', ') + (all.length > 4 ? ` and ${all.length - 4} more kinds` : ''); };
   const kids = [...young.values()].filter((s) => field.lives(s, state.age)), lost = [...spots.values()].filter((s) => !field.lives(s, state.age));
-  $('lost').textContent = !grows() ? '' : [kids.length ? `New by Year ${state.age}: ${few(kids)}.` : `Nothing new by Year ${state.age}.`, lost.length ? `Died: ${few(lost)}.` : '', 'This is an estimate.'].filter(Boolean).join(' ');
+  $('lost').textContent = !grows() ? '' : [kids.length ? `New by Year ${state.age}: ${few(kids)}.` : `Nothing new by Year ${state.age}.`, ...[['Died', false], ['Crowded out', true]].map(([word, crowded]) => { const some = lost.filter((s) => (plan?.fates.get(s.seed).crowded ?? false) === crowded); return some.length ? `${word}: ${few(some)}.` : ''; }), 'This is an estimate.'].filter(Boolean).join(' ');
 }
 // Scrubbing moves the sun at once; the plants catch up over the next frames (see field.js).
 // The sun map and the bed table update when the slider is let go.
@@ -421,6 +422,7 @@ function changed(done) {
   showNewPlants();
   countLost();
   if (!done) return;
+  updatePlants(); // the neighbors of a moved plant stand in another way
   history.save(G);
   save();
   showStrip();

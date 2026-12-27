@@ -493,13 +493,15 @@ export function buildPlant(P, plant, seed, looks = null, state = BLOOM) {
     const H = Math.min(hi, Math.max(lo * 0.8, plantH * rng.uniform(...P.stem_height_share))) * (bloomYear === 1 ? S.first_bloom_height : 1);
     const lazy = rng.next() < P.lazy_stem_chance ? P.lazy_stem_lean_deg : 0, tip = rng.uniform(4, 18), go = rng.uniform(0.55, 1);
     if (old && decay > go) return;
-    const lean = rad(rng.uniform(0.5, P.stem_lean_deg) + (r / Math.max(crownR, 0.1)) * P.edge_lean_deg + lazy + (old ? decay * tip : 0));
+    // A stem that flops without neighbors (see habit.js): each one another amount, and its top turns up to the light again.
+    const flop = Math.max(0, lazy - 12) * makeRng(seed * 977 + i).uniform(0.6, 1.3);
+    const lean = rad(rng.uniform(0.5, P.stem_lean_deg) + (r / Math.max(crownR, 0.1)) * P.edge_lean_deg + Math.min(12, lazy) + flop * 1.5 + (old ? decay * tip : 0));
     const sway = rng.uniform(-1, 1) * P.stem_sway, sway2 = rng.uniform(-1, 1) * P.stem_sway;
     const share = rng.uniform(...P.spike_share);
     const g = old || st.dead ? 1 : Math.max(st.stemGrow, S.shoot_height * st.leafGrow);
     // Each stem leans its own way, so some cross, and then bends further over. One or two bend far.
     const br = makeRng(seed * 701 + i), dir = yaw + br.uniform(-1, 1) * P.stem_cross, far = br.next() < P.bent_stem_chance;
-    let arc = rad(far ? br.uniform(...P.bent_stem_deg) : br.uniform(...P.stem_bend_deg));
+    let arc = rad(far ? br.uniform(...P.bent_stem_deg) : br.uniform(...P.stem_bend_deg)) - rad(flop * 1.6);
     if (Math.abs(arc) < 0.01) arc = 0.01;
     const late = i ? br.uniform(...P.stem_lag) : 0, drift = Math.sin(rad(P.windward_deg)) * H, wx = Math.cos(windward) * drift, wz = Math.sin(windward) * drift;
     const cy = Math.cos(dir), sy = Math.sin(dir);
