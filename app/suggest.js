@@ -6,6 +6,8 @@ export const SEASON = [4, 5, 6, 7, 8, 9, 10]; // April to October
 const SUN_SHARE = 0.6; // A plant fits if this share of the bed has a sun class that the plant takes.
 const value = (fact) => fact?.value ?? null;
 const middle = (r) => (r.min + r.max) / 2;
+// The room of a plant, in inches. Without a source: the usual 18 in of a bed fill (yard/planting.js), but nothing for a tree, a shrub or a vine.
+const gapOf = (p) => (value(p.spacing_in) ? middle(value(p.spacing_in)) : ['tree', 'shrub', 'vine', null].includes(value(p.type)) ? null : 18);
 
 // A grass, a sedge and a rush have no showy flowers, so they do not fill a month without bloom.
 export const showy = (p) => !['grass', 'sedge', 'rush'].includes(value(p.type));
@@ -18,11 +20,11 @@ export function bloomCount(plants) {
 // bed: { sun: { full, part, shade } as shares of its area, room_in: its shorter side, soil, moisture (optional, see soil.js) }.
 // Returns { ok, why ('sun', 'room', 'soil' or 'unknown'), share (of the bed with enough sun) }.
 export function fitsBed(plant, bed) {
-  const sun = value(plant.sun), gap = value(plant.spacing_in);
+  const sun = value(plant.sun), gap = gapOf(plant);
   if (!sun || !gap) return { ok: false, why: 'unknown', share: 0 };
   const share = sun.reduce((n, s) => n + (bed.sun[s] || 0), 0);
   if (share < SUN_SHARE) return { ok: false, why: 'sun', share };
-  if (middle(gap) > bed.room_in) return { ok: false, why: 'room', share };
+  if (gap > bed.room_in) return { ok: false, why: 'room', share };
   if (unsuited(plant, bed).length) return { ok: false, why: 'soil', share };
   return { ok: true, share };
 }
@@ -43,7 +45,7 @@ export function chooseSet(entries, bed, { have = [], moisture = null } = {}) {
   let soil = have.reduce((s, p) => both(s, value(p.moisture)), moisture);
   if (!soil?.length) soil = moisture; // the bed's own plants already disagree
   const set = [], all = () => [...have, ...set.map((e) => e.plant)];
-  const area = (e) => middle(value(e.plant.spacing_in)) ** 2;
+  const area = (e) => gapOf(e.plant) ** 2;
   const free = (e) => !set.includes(e) && !have.includes(e.plant)
     && (!soil || !value(e.plant.moisture) || both(soil, value(e.plant.moisture)).length)
     && [...set, e].reduce((n, x) => n + area(x), 0) <= bed.area_in2; // room for one of each
