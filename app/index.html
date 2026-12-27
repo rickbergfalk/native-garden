@@ -24,8 +24,7 @@
     az=DIR          for cam=iso: the compass side the camera looks from (N, NE, E, SE, S, SW, W, NW)
     sunmap=1        show the hours of direct sun on the ground for the whole day
     age=N           the plants' year: 1 is the year they grow from seed (default: planting.age_years in the yard file)
-    lives=MODE      return (default: every plant comes back each year) | dieoff (annuals and short-lived plants die at the end of their life)
-                    | reseed (they die off, and seedlings and root shoots fill some of the empty spots)
+    lives=MODE      planted (default: every plant comes back each year) | grows (plants spread by roots and seed, and short-lived ones die)
     render=1        draw one frame for a screenshot (fixed size w × h, default 1400 × 900), no panel
 -->
 <link rel="stylesheet" href="guide.css">
@@ -316,14 +315,14 @@
   <div class="top onphone"><b>View</b><button id="closeMenu">Close</button></div>
   <button id="guide" class="indock">Plant guide</button>
   <div id="garden" class="indock"></div>
-  <label class="indock">Year <select id="age"><option value="1">Year 1 (planted from seed)</option><option value="2">Year 2</option><option value="3">Year 3</option><option value="4">Year 4</option><option value="5">Year 5</option><option value="6">Year 6</option><option value="7">Year 7</option><option value="8">Year 8</option></select></label>
+  <label class="indock">Year <select id="age"><option value="1">Year 1 (planted from seed)</option><option value="2">Year 2</option><option value="3">Year 3</option><option value="4">Year 4</option><option value="5">Year 5</option><option value="6">Year 6</option><option value="7">Year 7</option><option value="8">Year 8</option><option value="9">Year 9</option><option value="10">Year 10</option><option value="11">Year 11</option><option value="12">Year 12</option></select></label>
   <label class="indock">Week of <b id="dateText"></b> <span class="muted">(moves the sun and the plants' stage)</span>
     <input id="week" type="range" min="0" max="52" step="1"></label>
   <button id="season" class="indock">Play the season</button>
   <h3 class="indock">View</h3>
   <div class="views" id="views"></div>
-  <h3>How plants live</h3>
-  <label>Annuals and short-lived plants <select id="lives"></select></label>
+  <h3>Over the years</h3>
+  <select id="lives" aria-label="Over the years"></select>
   <p class="muted" id="lost"></p>
 
   <h3>Sun</h3>

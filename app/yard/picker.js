@@ -7,7 +7,6 @@ import { statusIn, stateName, stateOptions } from '../states.js';
 import { loadText } from '../load.js';
 import { loadSpecies } from '../species.js';
 import { PlantModel, PlantView } from '../preview.js';
-import { CHOICES } from '../view.js';
 
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
 const button = (textContent, onclick, props = {}) => el('button', { type: 'button', textContent, onclick, ...props });
@@ -26,10 +25,9 @@ function link(href, text) {
 
 export class Picker {
   // index: the species cards (species/index.json). root: where the guide goes (default: a dialog over the page).
-  // choice(): the current lifespan choice (see view.js). onChoice(key, value): the user changed one here.
   // home(): { state, nativeOnly } (see states.js). onHome(change): the user changed one of the two here.
-  constructor({ index, root = null, choice, onChoice, home, onHome }) {
-    Object.assign(this, { index, root, choice, onChoice, home, onHome, chosen: {}, text: '', sort: 'name', mode: 'guide', picked: new Set(), year: 5, day: 0, playing: false });
+  constructor({ index, root = null, home, onHome }) {
+    Object.assign(this, { index, root, home, onHome, chosen: {}, text: '', sort: 'name', mode: 'guide', picked: new Set(), year: 5, day: 0, playing: false });
     this.models = new Map();
     this.pictures = new Map(); // species id -> its card picture, a canvas
     this.box = el('div', { className: 'guide' });
@@ -293,10 +291,6 @@ export class Picker {
     this.band = el('canvas', { width: 365, height: 1, className: 'band' });
     this.slider = el('input', { type: 'range', min: 0, max: 364, step: 1, ariaLabel: 'Day of the year', oninput: () => { this.setPlaying(false); this.setTime(this.year, Number(this.slider.value)); } });
     this.play = button('Play', () => this.setPlaying(!this.playing));
-    this.choices = Object.entries(CHOICES).map(([key, options]) => {
-      const box = el('select', { onchange: () => { this.onChoice(key, box.value); this.reload(); } }, ...options.map(([v, t]) => new Option(t.replace(/ \(.*/, ''), v)));
-      return { key, box };
-    });
     this.key = el('div', { className: 'key' });
     this.grid = el('div', { className: 'grid' });
     this.facts = el('div', { className: 'facts' });
@@ -305,7 +299,6 @@ export class Picker {
       el('div', { className: 'time' }, this.years, this.play),
       el('div', { className: 'line' }, this.band, this.slider, letters, this.key),
       el('div', { className: 'below' },
-        el('div', { className: 'row' }, this.livesLabel = el('label', {}, 'Lifespan ', this.choices[0].box)),
         this.grid, this.facts));
     new ResizeObserver(() => this.resize()).observe(this.stage);
   }
@@ -327,18 +320,15 @@ export class Picker {
     this.detail.querySelector('.below').scrollTop = 0;
   }
 
-  // After a change of the plant or its lifespan. Each species always shows the same plant (the seed in preview.js). keep: stay at the same day and year.
+  // After a change of the plant. Each species always shows the same plant (the seed in preview.js). keep: stay at the same day and year.
   reload(keep = this.currentModel?.sp.id === this.current.id) {
     const m = this.currentModel = this.model(this.current);
-    m.dieOff = this.choice().lives !== 'return';
-    for (const { key, box } of this.choices) box.value = this.choice()[key];
     this.shownState = null;
     this.years.replaceChildren(...Array.from({ length: Math.max(6, m.fullYear) }, (_, i) => button(String(i + 1), () => this.setTime(i + 1, this.day), { title: `Year ${i + 1}` })));
     this.view.aim(m, m.full, { ruler: true });
     this.scale.textContent = `Ruler: each band is ${{ 12: '1 foot', 6: '6 inches', 1: '1 inch' }[this.view.band]}`;
     this.drawHead();
-    this.livesLabel.hidden = m.cal.lifeYears === Infinity; // this plant has no limit
-    if (keep) this.setTime(this.year, this.day); else this.setTime(Math.min(m.fullYear, m.dieOff ? m.cal.lifeYears : Infinity), m.showDay);
+    if (keep) this.setTime(this.year, this.day); else this.setTime(m.fullYear, m.showDay);
     this.gridDone = this.drawGrid();
   }
 
@@ -365,9 +355,8 @@ export class Picker {
   // The year as a color band: growth, bloom, seed, fall color and winter, for this plant in this year.
   drawBand() {
     const g = this.band.getContext('2d'), color = { ...SEASON, bloom: this.current.card.bloom, fall: this.current.card.fall };
-    const gone = this.currentModel.dieOff && this.year > this.currentModel.cal.lifeYears;
     for (let d = 0; d < 365; d++) { g.fillStyle = color[stageOfYear(this.currentModel.state(this.year, d))[0]]; g.fillRect(d, 0, 1, 1); }
-    this.key.replaceChildren(...[['grow', 'growth'], ['bloom', 'bloom'], ['seed', 'seed'], ...(this.currentModel.cal.fallStart < 213 ? [['fall', 'die-back'], ['winter', 'rest']] : [['fall', 'fall color'], ['winter', 'winter']]), ...(gone ? [['gone', 'died out']] : [])].map(([k, t]) => { const i = el('i'); i.style.background = color[k]; return el('span', {}, i, t); }));
+    this.key.replaceChildren(...[['grow', 'growth'], ['bloom', 'bloom'], ['seed', 'seed'], ...(this.currentModel.cal.fallStart < 213 ? [['fall', 'die-back'], ['winter', 'rest']] : [['fall', 'fall color'], ['winter', 'winter']])].map(([k, t]) => { const i = el('i'); i.style.background = color[k]; return el('span', {}, i, t); }));
   }
 
   setPlaying(on) {

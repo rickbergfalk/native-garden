@@ -1,17 +1,17 @@
-// How the plants live: the same in the yard and in the plant guide, and remembered in this
-// browser. A URL option (lives=) wins, but only for that page view.
-//   lives: 'return' (every plant comes back each year, as if it seeded itself), 'dieoff' (see lifeYears in season.js),
-//     or 'reseed' (die off, and seedlings and root shoots fill some of the empty spots; see reseed.js)
+// What happens to a garden over the years. This browser remembers the choice. A URL option (lives=) wins, but only for that page view.
+//   lives: 'planted' (the plants that the user placed, each back every year, as if a short-lived one seeded itself on its spot),
+//     or 'grows' (plants spread by roots and seed over open soil, and short-lived plants die; see growth.js)
 const KEY = 'plant-view';
 export const CHOICES = {
-  lives: [['return', 'Come back each year'], ['dieoff', 'Die off at the end of their life'], ['reseed', 'Die off, and new plants fill some gaps']],
+  lives: [['planted', 'As planted'], ['grows', 'Grows and spreads']],
 };
+const OLD = { return: 'planted', dieoff: 'grows', reseed: 'grows' }; // names from before 2026-12-27, in saved choices and links
 const valid = (k, v) => CHOICES[k].some(([x]) => x === v);
 
 export function loadView(storage, query) {
   let saved = {};
   try { saved = JSON.parse(storage?.getItem(KEY)) || {}; } catch { /* an unreadable value counts as none */ }
-  return Object.fromEntries(Object.keys(CHOICES).map((k) => [k, [query.get(k), saved[k]].find((v) => valid(k, v)) ?? CHOICES[k][0][0]]));
+  return Object.fromEntries(Object.keys(CHOICES).map((k) => [k, [query.get(k), saved[k]].map((v) => OLD[v] ?? v).find((v) => valid(k, v)) ?? CHOICES[k][0][0]]));
 }
 
 // Saves one choice.

@@ -1,6 +1,6 @@
 // The plant catalog: which facts the plant picker can filter by, and how it finds plants.
 // Pure functions, no three.js and no page. A plant here is a data file (data/plants/<id>.yaml) as an object.
-import { BY_ROOTS } from './reseed.js';
+import { BY_ROOTS } from './growth.js';
 
 export const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const value = (fact) => fact?.value ?? null;

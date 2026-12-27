@@ -6,7 +6,7 @@ const h = (ft) => Math.round(ft * 100);
 const steps = (list) => list.map((v, i) => v - (i ? list[i - 1] : 0));
 
 // The same facts side by side in lists, because like values next to each other compress well.
-// The order of the plants stays, because the new plants in empty spots depend on it (reseed.js).
+// The order of the plants stays, because the plants that come up over the years depend on it (growth.js).
 function flat(g) {
   const kinds = [...new Set(g.plants.map((p) => p.plant))], of = (f) => g.plants.map(f);
   return [VERSION, g.name, g.place, g.state || '', g.note || '',

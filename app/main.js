@@ -10,10 +10,10 @@ import { sunPosition, solarToDate, sunVector } from './sun.js';
 import { outlineOf } from './shape.js';
 import { buildSite, box, mat, FT } from './yard/site.js';
 import { fillYard, spacingOf } from './yard/planting.js';
-import { newPlants } from './reseed.js';
+import { growth } from './growth.js';
 import { PlantField } from './yard/field.js';
 import { Things } from './yard/things.js';
-import { boxOf, highOf, clear } from './things.js';
+import { boxOf, highOf, clear, thingAt } from './things.js';
 import { SunMap, classColor } from './yard/sunlight.js';
 import { Cameras } from './yard/cameras.js';
 import { Editor } from './yard/editor.js';
@@ -160,9 +160,11 @@ function showBeds() {
 showBeds();
 const things = new Things(site);
 things.show(G.things ?? []);
-field = new PlantField(site, { species, dieOff: state.lives !== 'return', seed: Y.planting.seed, soilAt: (x, z) => (bedAt(x, z) ? BED_TOP : 0) });
+// The editor always shows the garden as planted.
+const grows = () => state.lives === 'grows' && !document.body.classList.contains('editing');
+field = new PlantField(site, { species, dieOff: grows(), seed: Y.planting.seed, soilAt: (x, z) => (bedAt(x, z) ? BED_TOP : 0) });
 const spots = new Map(); // seed -> the plant in the field
-const young = new Map(); // the same, for the new plants in empty spots
+const young = new Map(); // the same, for the plants that came up by themselves
 
 // Put the garden's current beds and plants in the scene: add, remove and move what changed.
 function showGarden() {
@@ -177,18 +179,20 @@ function showGarden() {
   for (const seed of left) { field.remove(spots.get(seed)); spots.delete(seed); }
   fitShadows();
 }
-// The seedlings and root shoots of this year (see reseed.js). They are not part of the garden file: they follow from it.
+// The seedlings and root shoots up to this year (see growth.js). They are not part of the garden file: they follow from it.
 // They leave the field one year after their last year, when their old stems are gone.
 let plan = null; // { key, years, list }
+// Bare soil: in a bed, and not under paving, a building, a fence or a tree trunk.
+const isOpen = (x, z) => !!bedAt(x, z) && [true, false].every((thin) => thingAt(G.things ?? [], x / FT, z / FT, 0.5, thin) < 0);
 function showNewPlants() {
-  if (state.lives === 'reseed') {
-    const first = [...spots.values()], key = JSON.stringify(first.map((s) => [s.plant, s.seed, s.x, s.z]));
+  if (grows()) {
+    const first = [...spots.values()], key = JSON.stringify([G.beds, G.things, first.map((s) => [s.plant, s.seed, s.x, s.z])]);
     if (plan?.key !== key || plan.years < state.age) {
       const years = state.age + 10;
-      plan = { key, years, list: newPlants(first, years, { dataOf: (id) => species[id].plant, spacingOf: (id) => spacingOf(species[id].plant), calOf: (id, seed) => field.calendar(id, seed) }) };
+      plan = { key, years, list: growth(first, years, { isOpen, dataOf: (id) => species[id].plant, spacingOf: (id) => spacingOf(species[id].plant), calOf: (id, seed) => field.calendar(id, seed) }) };
     }
   }
-  const want = new Map((state.lives === 'reseed' ? plan.list : []).filter((p) => p.born <= state.age).map((p) => [p.seed, p]));
+  const want = new Map((grows() ? plan.list : []).filter((p) => p.born <= state.age).map((p) => [p.seed, p]));
   for (const [seed, s] of young) {
     const p = want.get(seed);
     if (p && p.plant === s.plant && p.x === s.x && p.z === s.z && state.age <= s.born + s.cal.lifeYears) want.delete(seed);
@@ -249,7 +253,7 @@ function updateLabel() {
   dock.set({ day: Math.round(dayOfYear(state.date)), date: fmtDate(), year: state.age, playing: seasonPlaying });
   // The bar of a phone shows the date, so the label has room for the garden's name.
   if (isPhone() && !render) { $('label').textContent = G.name; return; }
-  $('label').textContent = `${cameras.name} · Year ${state.age}, ${fmtDate()}${state.lives === 'dieoff' ? ' · plants die off' : state.lives === 'reseed' ? ' · plants die off and reseed' : ''}`;
+  $('label').textContent = `${cameras.name} · Year ${state.age}, ${fmtDate()}${grows() ? ' · grows and spreads' : ''}`;
 }
 // The haze starts behind the garden, also when the view is far away.
 function fitHaze() {
@@ -305,26 +309,22 @@ $('sunmap').checked = state.sunmap;
 for (const [key, options] of Object.entries(CHOICES)) {
   $(key).replaceChildren(...options.map(([v, t]) => new Option(t, v)));
   $(key).value = state[key];
-  $(key).onchange = () => { saveView(localStorage, key, $(key).value); applyView({ ...state, [key]: $(key).value }); };
+  $(key).onchange = () => { saveView(localStorage, key, $(key).value); state[key] = $(key).value; showLives(); };
 }
 $('age').value = state.age;
-// The lifespan choice, from this panel or from the plant guide.
-function applyView({ lives }) {
-  state.lives = lives;
-  field.setDieOff(lives !== 'return');
+// After a change of the choice, and at the start and the end of the editor.
+function showLives() {
+  field.setDieOff(grows());
   updatePlants();
-  $('lives').value = lives;
   showStrip();
-  updateLabel(); countLost();
+  updateLabel(); countLost(); refreshSunMap();
 }
-// How many plants are past their last year, and which kinds.
+// What changed since the planting, in a few words.
 function countLost() {
-  const lost = state.lives === 'return' ? [] : [...spots.values()].filter((s) => !field.lives(s, state.age));
-  const names = (list) => [...Map.groupBy(list, (s) => s.plant)].map(([id, l]) => `${index[id].name} (${l.length})`).sort().join(', ');
-  const kids = [...young.values()].filter((s) => field.lives(s, state.age));
-  $('lost').textContent = state.lives === 'return' ? '' : !lost.length ? `No plant died before Year ${state.age}.`
-    : `Died before Year ${state.age}: ${lost.length} of ${spots.size} plants. ${names(lost)}.`
-      + (state.lives === 'reseed' ? ` New plants now grow in ${kids.length} of these ${lost.length} spots.${[['seed', 'From seed'], ['roots', 'From roots of a neighbor']].map(([by, t]) => { const k = kids.filter((s) => s.by === by); return k.length ? ` ${t}: ${names(k)}.` : ''; }).join('')} This is an estimate from how freely each species spreads.` : '');
+  const count = (list) => [...Map.groupBy(list, (s) => s.plant)].sort((a, b) => b[1].length - a[1].length).map(([id, l]) => `${index[id].name} (${l.length})`);
+  const few = (list) => { const all = count(list); return all.slice(0, 4).join(', ') + (all.length > 4 ? ` and ${all.length - 4} more kinds` : ''); };
+  const kids = [...young.values()].filter((s) => field.lives(s, state.age)), lost = [...spots.values()].filter((s) => !field.lives(s, state.age));
+  $('lost').textContent = !grows() ? '' : [kids.length ? `New by Year ${state.age}: ${few(kids)}.` : `Nothing new by Year ${state.age}.`, lost.length ? `Died: ${few(lost)}.` : '', 'This is an estimate.'].filter(Boolean).join(' ');
 }
 // Scrubbing moves the sun at once; the plants catch up over the next frames (see field.js).
 // The sun map and the bed table update when the slider is let go.
@@ -336,7 +336,7 @@ function goToDay(day, done) {
 }
 $('week').oninput = () => goToDay(Number($('week').value) * 7);
 $('week').onchange = () => refreshSunMap();
-$('age').onchange = () => { state.age = Number($('age').value); updatePlants(); updateLabel(); countLost(); showStrip(); };
+$('age').onchange = () => { state.age = Number($('age').value); updatePlants(); updateLabel(); countLost(); showStrip(); refreshSunMap(); };
 $('sunmap').onchange = () => { state.sunmap = $('sunmap').checked; refreshSunMap(); };
 
 // Play the season: move the date one day at a time, and rebuild the plants for each day.
@@ -479,7 +479,7 @@ function setNorth(deg) {
   setCamera(cameras.kind);
   applySun(); refreshSunMap();
 }
-const picker = new Picker({ index, home: () => home, onHome: setHome, choice: () => state, onChoice: (key, value) => { saveView(localStorage, key, value); applyView({ ...state, [key]: value }); } });
+const picker = new Picker({ index, home: () => home, onHome: setHome });
 const pick = (options) => { if (seasonPlaying) setPlay(false); return picker.open(options); };
 $('guide').onclick = () => pick();
 function lookAtThing(t) {
@@ -533,6 +533,7 @@ function setEdit(on) {
   if (on) startedEmpty = !G.plants.length;
   if (startedEmpty && on) { if (G.beds.length) editor.bed = 0; else editor.tool = 'bed'; } // empty land starts with a bed to draw
   editor.setOn(on);
+  showLives();
   things.fromAbove(on);
   grid.editing = on;
   showGardenName();

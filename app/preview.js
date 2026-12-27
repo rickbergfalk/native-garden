@@ -12,7 +12,6 @@ const FOV = 30, TILT = 0.17; // the view looks down a little, radians
 export class PlantModel {
   constructor(sp) {
     this.sp = sp;
-    this.dieOff = false;
     this.P = sp.P;
     this.looks = sp.mod.sharedLooks(this.P, 1);
     // Most species are full-grown after 5 years. One with an age limit (a tree) grows longer.
@@ -26,7 +25,7 @@ export class PlantModel {
     this.frame = null;
   }
 
-  state(year, day) { return plantState({ ...this.cal, dieOff: this.dieOff }, day, year); }
+  state(year, day) { return plantState(this.cal, day, year); }
 
   build(year, day, st = this.state(year, day)) {
     const holder = new THREE.Group();
