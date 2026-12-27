@@ -9,7 +9,7 @@
 
 import { isState } from './states.js';
 import { inBed, fitBed } from './shape.js';
-import { cleanThing } from './things.js';
+import { cleanThings } from './things.js';
 import { SOILS, MOISTURES } from './soil.js';
 
 export { inBed };
@@ -47,7 +47,7 @@ export function parseGarden(g, known) {
     if (!shaped) throw new Error(`Bed ${i + 1} has a shape without a clear inside.`);
     return shaped;
   });
-  const things = (Array.isArray(g.things) ? g.things : []).map(cleanThing);
+  const things = cleanThings(Array.isArray(g.things) ? g.things : []);
   const north = g.place === 'open-land' ? ((Math.round(num(g.north_deg ?? 0, 'The direction of north')) % 360) + 360) % 360 : 0;
   const seeds = new Set();
   const listed = g.plants.map((p) => ({ p }));

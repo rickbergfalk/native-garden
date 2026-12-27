@@ -8,7 +8,7 @@ import { paintStroke } from '../layout.js';
 import { Click, click, touch } from '../phone.js';
 import { SHAPES, outlineOf, pointsOf, middleOfSide, areaOf, roomOf, fitBed, reshape, resize, turnBed, turnSpot, traced } from '../shape.js';
 import { Handles } from './handles.js';
-import { groupOf, startOf, nameOf, boxOf, edgeOf, thingAt, shifted, handlesOf, pulled } from '../things.js';
+import { groupOf, startOf, nameOf, boxOf, edgeOf, thingAt, coverAt, shifted, handlesOf, pulled, joined, isJoined, joinedTo, carried } from '../things.js';
 import { kindRow, kindHint, thingPanel, sizeText } from './thing-panel.js';
 import { nextSeed, inBed, inBox, driftOf, plantNear, tooClose, toScene, fromScene } from '../garden.js';
 
@@ -107,6 +107,22 @@ export class Editor {
 
   things() { return this.garden().things ?? []; }
 
+  others(t) { return this.things().filter((o) => o !== t); }
+  // A house takes the porch and the garage at its walls along. list: [[thing, how it was], ...].
+  carry(was, now, list) { for (const [t, old] of list) Object.assign(t, carried(was, now, old)); }
+  // A new porch or garage at a house starts with the colors of the house.
+  likeHouse(t) {
+    const h = this.things().find((o) => isJoined(t, [o]));
+    return h ? { ...t, ...Object.fromEntries(['siding', 'wall', 'roof_color'].filter((k) => k in t).map((k) => [k, h[k]])) } : t;
+  }
+  // Give the selected thing (not an area) another form.
+  setThing(t) {
+    const list = this.things(), was = list[this.thing], top = this.panel.scrollTop, others = this.others(was);
+    if (t.kind === 'house') this.carry(was, t, joinedTo(was, others).map((o) => [o, { ...o }]));
+    list[this.thing] = isJoined(was, others) ? joined(t, others, { near: 60, ends: false }) : t;
+    this.commit();
+    this.panel.scrollTop = top;
+  }
   selectThing(i) { this.chosen = new Set(); this.selectBed(null); this.thing = i; }
 
   // What has the handles of a bed: the selected bed, or ground such as paving.
@@ -216,7 +232,7 @@ export class Editor {
     if (h) {
       e.stopPropagation();
       const t = this.things()[this.thing], b = t ?? g.beds[this.bed], mine = t ? [] : g.plants.filter((p) => inBed(b, p.x_ft, p.z_ft)).map((q) => ({ q, x: q.x_ft, z: q.z_ft }));
-      this.drag = { kind: 'handle', h, at, bed: b, was: { ...b }, mine, x: e.clientX, y: e.clientY, moved: false };
+      this.drag = { kind: 'handle', h, at, bed: b, was: { ...b }, mine, carry: t?.kind === 'house' ? joinedTo(t, this.things()).map((o) => [o, { ...o }]) : [], x: e.clientX, y: e.clientY, moved: false };
       return;
     }
     if (this.tool === 'plant' && this.brush != null) {
@@ -263,7 +279,7 @@ export class Editor {
     } else {
       this.chosen = new Set();
       // From the top down: a tree or a fence, a bed, then a building or paving.
-      const reach = this.reach(e, at), list = this.things(), thin = thingAt(list, at.x, at.z, reach, true), i = g.beds.findIndex((b) => inBed(b, at.x, at.z)), t = thin >= 0 ? thin : i >= 0 ? -1 : thingAt(list, at.x, at.z, reach, false);
+      const reach = this.reach(e, at), list = this.things(), thin = thingAt(list, at.x, at.z, reach, true), i = g.beds.findIndex((b) => inBed(b, at.x, at.z)), house = coverAt(list, at.x, at.z), t = thin >= 0 ? thin : house >= 0 ? house : i >= 0 ? -1 : thingAt(list, at.x, at.z, reach, false);
       if (t >= 0) this.selectThing(t); else this.selectBed(i < 0 ? null : i);
     }
     this.refresh();
@@ -359,7 +375,7 @@ export class Editor {
     const d = this.drag, g = this.garden(), before = d.n;
     paintStroke({ x: d.at.x, y: d.at.z }, { x: at.x, y: at.z }, {
       radius: this.brush / 2, spacing: this.spacing(d.id) / FT, random: Math.random,
-      isFree: (x, z) => !tooClose(g, d.id, x, z, this.spacing).length,
+      isFree: (x, z) => coverAt(this.things(), x, z) < 0 && !tooClose(g, d.id, x, z, this.spacing).length,
       add: (x, z) => g.plants.push(fromScene({ plant: d.id, x: x * FT, z: z * FT, seed: d.seed + d.n++, yaw: Math.random() * Math.PI * 2 })),
     });
     d.at = at;
@@ -370,7 +386,12 @@ export class Editor {
   // One step of a drag on a handle: from the bed at the start of the drag to its form now.
   dragHandle(d, at) {
     const { h, was, bed } = d, dx = half(at.x - d.at.x), dz = half(at.z - d.at.z);
-    if (was.kind && groupOf(was.kind) !== 'ground') { Object.assign(bed, h.kind === 'move' ? shifted(was, dx, dz) : pulled(was, h.i, at.x, at.z, this.things().filter((t) => t !== bed))); return; }
+    if (was.kind && groupOf(was.kind) !== 'ground') {
+      const others = this.others(bed), move = h.kind === 'move';
+      Object.assign(bed, joined(move ? shifted(was, dx, dz) : pulled(was, h.i, at.x, at.z, others), others, { ends: move }));
+      this.carry(was, bed, d.carry);
+      return;
+    }
     const points = pointsOf(was);
     if (h.kind === 'move') {
       const by = ([x, z, round]) => [r2(x + dx), r2(z + dz), round];
@@ -397,6 +418,7 @@ export class Editor {
   restore(d) {
     delete d.bed.points;
     Object.assign(d.bed, d.was);
+    for (const [t, old] of d.carry) Object.assign(t, old);
     for (const { q, x, z } of d.mine) Object.assign(q, { x_ft: x, z_ft: z });
     this.point = null;
   }
@@ -463,7 +485,7 @@ export class Editor {
       if (this.tool === 'thing') {
         if (!big) this.refresh();
         else if (groupOf(this.kind) === 'ground') { const plain = { kind: this.kind, ...b }; this.addThing(reshape(plain, this.shape) ?? plain); }
-        else this.addThing({ ...start, x_ft: r2((b.x0_ft + b.x1_ft) / 2), z_ft: r2((b.z0_ft + b.z1_ft) / 2), width_ft: Math.max(2, r2(b.x1_ft - b.x0_ft)), depth_ft: Math.max(2, r2(b.z1_ft - b.z0_ft)) });
+        else this.addThing(this.likeHouse(joined({ ...start, x_ft: r2((b.x0_ft + b.x1_ft) / 2), z_ft: r2((b.z0_ft + b.z1_ft) / 2), width_ft: Math.max(2, r2(b.x1_ft - b.x0_ft)), depth_ft: Math.max(2, r2(b.z1_ft - b.z0_ft)) }, this.things(), { drawn: !still })));
         return;
       }
       const plain = { name: this.newBedName(), ...b };
@@ -544,8 +566,8 @@ export class Editor {
     if (this.garden() !== g || !g.beds.includes(b)) return;
     this.shaping = false;
     const seedBase = nextSeed(g);
-    const more = fillBed(b, ids, this.dataOf, { seed: seedBase * 7919 + this.bed, seedBase, standing: g.plants.map(toScene) });
-    g.plants.push(...more.map(fromScene));
+    const more = fillBed(b, ids, this.dataOf, { seed: seedBase * 7919 + this.bed, seedBase, standing: g.plants.map(toScene) }).map(fromScene).filter((p) => coverAt(this.things(), p.x_ft, p.z_ft) < 0);
+    g.plants.push(...more);
     this.commit();
     this.hint.textContent = more.length ? `${more.length} new plants. "Done" shows the garden.` : 'No free space for these plants. Delete some plants first, or draw a new bed.';
   }
@@ -660,7 +682,9 @@ export class Editor {
     if (thing) {
       kids.push(...(area ? pointTools(area) : []), this.title = el('h3', { textContent: `${nameOf(thing)}, ${sizeText(thing)}` }));
       if (area) kids.push(kindRow(thing.kind, (kind) => this.setBed({ ...area, kind }), ['concrete', 'asphalt', 'gravel', 'pavers', 'brick', 'deck']), shapes(area.points ? null : 'rectangle', (k) => this.setBed(reshape(area, k))));
-      kids.push(...thingPanel(thing, { button, remove: () => this.removeThing(), near: this.near, look: () => { this.look(!this.near); this.refresh(); }, set: (t) => { if (area) this.setBed(t); else { g.things[this.thing] = t; const top = this.panel.scrollTop; this.commit(); this.panel.scrollTop = top; } } }));
+      kids.push(...thingPanel(thing, { button, remove: () => this.removeThing(), near: this.near, look: () => { this.look(!this.near); this.refresh(); }, set: (t) => { if (area) this.setBed(t); else this.setThing(t); }, joined: isJoined(thing, this.others(thing)) }));
+      const under = groupOf(thing.kind) === 'building' ? g.plants.filter((p) => coverAt([thing], p.x_ft, p.z_ft) === 0) : [];
+      if (under.length) kids.push(button(`Delete the ${under.length === 1 ? 'plant' : `${under.length} plants`} in its place`, () => { g.plants = g.plants.filter((p) => !under.includes(p)); this.commit(); }));
     }
     const b = g.beds[this.bed];
     if (b) {

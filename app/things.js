@@ -5,14 +5,15 @@
 //   ground:   the fields of a bed (x0_ft, x1_ft, z0_ft, z1_ft, and `points` for another shape; see shape.js)
 //   fence:    from: [x, z], to: [x, z], height_ft, style, color
 //   building: x_ft, z_ft (its middle), width_ft, depth_ft, height_ft (of the walls), turn_deg (clockwise on the plan;
-//             at 0 its front is at the bottom of the plan), and the choices in BUILDING
+//             at 0 its front is at the bottom of the plan), and the choices in BUILDING. A porch has only `covered` and
+//             `roof_color`; its height_ft is the space under its roof. A porch and a garage join a house (see `joined`).
 //   tree:     x_ft, z_ft, height_ft, width_ft (of the crown)
 import { inBed, fitBed, outlineOf, turnBed } from './shape.js';
 
 const r2 = (v) => Math.round(v * 100) / 100;
 
 export const KINDS = {
-  house: ['House', 'building'], shed: ['Shed', 'building'], fence: ['Fence', 'fence'], tree: ['Shade tree', 'tree'], evergreen: ['Evergreen tree', 'tree'],
+  house: ['House', 'building'], garage: ['Garage', 'building'], porch: ['Porch', 'building'], shed: ['Shed', 'building'], fence: ['Fence', 'fence'], tree: ['Shade tree', 'tree'], evergreen: ['Evergreen tree', 'tree'],
   concrete: ['Concrete', 'ground'], asphalt: ['Asphalt', 'ground'], gravel: ['Gravel', 'ground'], pavers: ['Pavers', 'ground'], brick: ['Brick', 'ground'], deck: ['Wood deck', 'ground'],
 };
 export const nameOf = (t) => KINDS[t.kind][0];
@@ -34,8 +35,10 @@ export const FENCE = { style: ['Kind of fence', { boards: 'Boards, closed', pick
 // A new thing, before the user sets its size.
 const START = {
   fence: { height_ft: 6, style: 'boards', color: 'cedar' },
-  house: { width_ft: 40, depth_ft: 28, height_ft: 10, turn_deg: 0, roof: 'gable', roof_turned: false, siding: 'boards', wall: 'cream', roof_color: 'charcoal', porch: false, garage: false },
-  shed: { width_ft: 10, depth_ft: 8, height_ft: 7, turn_deg: 0, roof: 'gable', roof_turned: false, siding: 'batten', wall: 'red', roof_color: 'charcoal', porch: false, garage: false },
+  house: { width_ft: 40, depth_ft: 28, height_ft: 10, turn_deg: 0, roof: 'gable', roof_turned: false, siding: 'boards', wall: 'cream', roof_color: 'charcoal', garage: false },
+  garage: { width_ft: 22, depth_ft: 22, height_ft: 9, turn_deg: 0, roof: 'gable', roof_turned: false, siding: 'boards', wall: 'cream', roof_color: 'charcoal', garage: false },
+  porch: { width_ft: 12, depth_ft: 6, height_ft: 8.5, turn_deg: 0, covered: true, roof_color: 'charcoal' },
+  shed: { width_ft: 10, depth_ft: 8, height_ft: 7, turn_deg: 0, roof: 'gable', roof_turned: false, siding: 'batten', wall: 'red', roof_color: 'charcoal', garage: false },
   tree: { height_ft: 35, width_ft: 28 },
   evergreen: { height_ft: 30, width_ft: 14 },
 };
@@ -70,9 +73,19 @@ export function cleanThing(t, i) {
   }
   const out = { kind, x_ft: num(t.x_ft, 'x_ft'), z_ft: num(t.z_ft, 'z_ft'), width_ft: size('width_ft'), height_ft: size('height_ft') };
   if (group === 'tree') return out;
-  return { ...out, depth_ft: size('depth_ft'), turn_deg: ((Math.round(num(t.turn_deg ?? 0, 'turn_deg')) % 360) + 360) % 360,
+  Object.assign(out, { depth_ft: size('depth_ft'), turn_deg: ((Math.round(num(t.turn_deg ?? 0, 'turn_deg')) % 360) + 360) % 360 });
+  if (kind === 'porch') return { ...out, covered: t.covered !== false, roof_color: one(t.roof_color, COLORS.roof_color, start.roof_color) };
+  return { ...out,
     roof: one(t.roof, BUILDING.roof[1], start.roof), roof_turned: !!t.roof_turned, siding: one(t.siding, BUILDING.siding[1], start.siding),
-    wall: one(t.wall, COLORS.wall, start.wall), roof_color: one(t.roof_color, COLORS.roof_color, start.roof_color), porch: !!t.porch, garage: !!t.garage };
+    wall: one(t.wall, COLORS.wall, start.wall), roof_color: one(t.roof_color, COLORS.roof_color, start.roof_color), garage: kind === 'house' && !!t.garage };
+}
+
+// All things of a file. A house from before 2026-12-28 can have `porch: true`: that porch becomes a thing at the same place.
+export const cleanThings = (list) => list.flatMap((t, i) => { const c = cleanThing(t, i); return c.kind === 'house' && t.porch === true ? [c, oldPorch(c)] : [c]; });
+function oldPorch(h) {
+  const W = h.width_ft, door = h.garage && W >= 16 ? (W >= 32 ? 16 : 9) : 0, right = door ? W / 2 - door - 1.5 : W / 2, free = right + W / 2;
+  const width_ft = r2(Math.max(2, Math.min(free, Math.max(10, free * 0.7)))), [x, z] = outOf(h, (right - W / 2) / 2, h.depth_ft / 2 + 3);
+  return { kind: 'porch', x_ft: r2(x), z_ft: r2(z), width_ft, height_ft: r2(Math.max(1, Math.min(h.height_ft - 0.5, 8.6))), depth_ft: 6, turn_deg: h.turn_deg, covered: true, roof_color: h.roof_color };
 }
 
 // A spot in a building's own frame (x to the right of its middle, z to its front) on the plan, and the way back.
@@ -118,11 +131,15 @@ export function thingAt(things, x, z, reach, thin) {
   });
 }
 
+// The building or porch that covers a spot, as its place in the list, or -1. No plant can stand there.
+export const coverAt = (things, x, z) => things.findLastIndex((t) => groupOf(t.kind) === 'building' && inBuilding(t, x, z));
+
 // Whether a person at `a` can see to `b` over the ground: no building at `a` or between, and no fence that is higher than the eyes.
 export function clear(things, a, b, eye_ft) {
   const steps = 12;
   for (const t of things) {
     const group = groupOf(t.kind);
+    if (t.kind === 'porch') continue;
     if (group === 'building') { for (let i = 0; i <= steps; i++) if (inBuilding(t, a[0] + ((b[0] - a[0]) * i) / steps, a[1] + ((b[1] - a[1]) * i) / steps, i ? 0 : 1.5)) return false; }
     else if (group === 'fence' && t.height_ft >= eye_ft - 1 && t.style === 'boards') {
       const side = (p, q, r) => (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]);
@@ -148,6 +165,57 @@ export function turned(t, deg) {
   const [cx, cz] = [0, 1].map((k) => (t.from[k] + t.to[k]) / 2), a = (deg * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a);
   const by = ([x, z]) => [r2(cx + (x - cx) * c - (z - cz) * s), r2(cz + (x - cx) * s + (z - cz) * c)];
   return { ...t, from: by(t.from), to: by(t.to) };
+}
+
+// A porch or a garage stands against a wall of a house.
+// The sides of a house: the way out in its own frame, and how far a porch there turns from the house.
+const SIDES = [[0, 1, 0], [-1, 0, 90], [0, -1, 180], [1, 0, 270]];
+export const joins = (kind) => kind === 'porch' || kind === 'garage';
+const round360 = (deg) => ((deg % 360) + 360) % 360;
+// How a thing lies at a side of a house: gap to the wall, place along it, and the half lengths along it of the house and of the thing.
+function along(h, t, [sx, sz]) {
+  const [a, b] = into(h, t.x_ft, t.z_ft), across = round360(t.turn_deg - h.turn_deg) % 180 !== 0, [ex, ez] = across ? [t.depth_ft / 2, t.width_ft / 2] : [t.width_ft / 2, t.depth_ft / 2];
+  return sx ? { gap: sx * a - h.width_ft / 2 - ex, at: b, wall: h.depth_ft / 2, own: ez, out: h.width_ft / 2 + ex } : { gap: sz * b - h.depth_ft / 2 - ez, at: a, wall: h.width_ft / 2, own: ex, out: h.depth_ft / 2 + ez };
+}
+function putAt(h, t, [sx, sz], out, at) {
+  const [x, z] = outOf(h, sx ? sx * out : at, sx ? at : sz * out);
+  return { ...t, x_ft: r2(x), z_ft: r2(z) };
+}
+function sideOf(h, t) {
+  const turn = round360(t.turn_deg - h.turn_deg);
+  if (h.kind !== 'house' || !joins(t.kind) || turn % 90) return null;
+  return SIDES.find((s) => { const { gap, at, wall, own } = along(h, t, s); return (t.kind === 'garage' || s[2] === turn) && Math.abs(gap) < 0.1 && Math.abs(at) < wall + own - 0.2; }) ?? null;
+}
+export const isJoined = (t, things) => things.some((h) => sideOf(h, t));
+export const joinedTo = (h, things) => things.filter((t) => sideOf(h, t));
+
+// The porch or garage at the wall of a house, if one is within `near` feet or if they overlap. Else the same thing.
+// A porch turns its front away from the house. ends: also go to the end of the wall when that is near.
+// drawn: the user drew this area, so it keeps its place on the ground when it turns.
+export function joined(t, things, { near = 3, ends = true, drawn = false } = {}) {
+  if (!joins(t.kind)) return t;
+  let best = null;
+  for (const h of things) if (h.kind === 'house') for (const s of SIDES) {
+    const turn = t.kind === 'porch' ? s[2] : Math.round(round360(t.turn_deg - h.turn_deg) / 90) * 90, u = { ...t, turn_deg: round360(h.turn_deg + turn) };
+    if (drawn && Math.round((u.turn_deg - t.turn_deg) / 90) % 2) [u.width_ft, u.depth_ft] = [t.depth_ft, t.width_ft];
+    const { gap, at, wall, own, out } = along(h, u, s);
+    if (gap > near || gap < -2 * out || Math.abs(at) > wall + own - 1 || (best && Math.abs(gap) >= best.gap)) continue;
+    const end = ends ? [wall - own, own - wall].find((v) => Math.abs(v - at) < 1) ?? at : at;
+    best = { gap: Math.abs(gap), t: putAt(h, u, s, out, end) };
+  }
+  return best?.t ?? t;
+}
+
+// What was joined to a house, after the house changed: it moves and turns with it, and stays at its wall.
+export function carried(was, now, t) {
+  if (was.width_ft === now.width_ft && was.depth_ft === now.depth_ft) {
+    const [x, z] = outOf(now, ...into(was, t.x_ft, t.z_ft));
+    return { ...t, x_ft: r2(x), z_ft: r2(z), turn_deg: round360(t.turn_deg + now.turn_deg - was.turn_deg) };
+  }
+  const s = sideOf(was, t), old = along(was, t, s), { at, wall, own, out } = along(now, t, s);
+  // On the wall it stays on the wall, if it fits there.
+  const most = Math.abs(old.at) <= old.wall - old.own + 0.1 ? Math.max(0, wall - own) : wall + own - 2;
+  return putAt(now, t, s, out, Math.min(most, Math.max(-most, at)));
 }
 
 // The handles of a fence, a building or a tree (see yard/handles.js). Ground has those of a bed.

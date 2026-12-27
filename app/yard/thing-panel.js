@@ -1,5 +1,5 @@
 // The editor's panel for the things that are not plants: the list of kinds, and the choices of the selected thing.
-import { KINDS, BUILDING, FENCE, COLORS, groupOf, nameOf, turned } from '../things.js';
+import { KINDS, BUILDING, FENCE, COLORS, groupOf, joins, nameOf, turned } from '../things.js';
 import { click } from '../phone.js';
 
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
@@ -11,7 +11,7 @@ export function kindHint(kind, shape, touch) {
   const group = groupOf(kind);
   if (group === 'tree') return `${click[0].toUpperCase()}${click.slice(1)} the ground to add a tree. Then set its height and width.`;
   if (group === 'fence') return 'Drag from one end of the fence to the other. An end that comes near another fence joins it.';
-  if (group === 'building') return `Drag on the ground to set its size, or ${click} once for a common size. Then choose how it looks.`;
+  if (group === 'building') return `Drag on the ground to set its size, or ${click} once for a common size. ${joins(kind) ? 'Near a house, it joins the wall.' : 'Then choose how it looks.'}`;
   return shape === 'freehand' ? `Draw the edge with ${touch ? 'your finger' : 'the mouse'}, all the way around.` : `Choose a shape. Then drag on the ground to set its size, or ${click} once.`;
 }
 
@@ -23,8 +23,9 @@ export function sizeText(t) {
 }
 
 // set(thing): show and save the changed thing. button(text, onclick, props): a button of the editor.
+// joined: this porch or garage stands at the wall of a house.
 // near: the user looks at the thing from its front, not from above. look(): change between the two.
-export function thingPanel(t, { set, button, remove, near, look }) {
+export function thingPanel(t, { set, button, remove, near, look, joined }) {
   const group = groupOf(t.kind), kids = [];
   const pick = (heading, field, options) => [el('h3', { textContent: heading }), el('div', { className: 'tools shapes', role: 'group', ariaLabel: heading }, ...Object.entries(options).map(([k, text]) => button(text, () => set({ ...t, [field]: k }), { className: t[field] === k ? 'active' : '' })))];
   const paint = (heading, field) => [el('h3', { textContent: heading }), el('div', { className: 'tools paint', role: 'group', ariaLabel: heading }, ...Object.entries(COLORS[field]).map(([k, [text, color]]) => {
@@ -42,11 +43,13 @@ export function thingPanel(t, { set, button, remove, near, look }) {
   if (group === 'fence') kids.push(...pick(...[FENCE.style[0], 'style', FENCE.style[1]]), ...paint('Color', 'color'), el('div', { className: 'size' }, feet('Height, ft', 'height_ft', 12)));
   if (group === 'tree') kids.push(el('div', { className: 'size' }, feet('Height, ft', 'height_ft'), feet('Width, ft', 'width_ft')),
     el('p', { className: 'muted', textContent: t.kind === 'tree' ? 'A general tree, not a species. It has no leaves from late fall to spring.' : 'A general tree, not a species. It gives shade all year.' }));
-  if (group === 'building') {
+  if (t.kind === 'porch') kids.push(el('div', { className: 'size' }, feet('Width, ft', 'width_ft'), feet('Depth, ft', 'depth_ft'), ...(t.covered ? [feet('Roof high, ft', 'height_ft', 60)] : [])), yes('Roof', 'covered'), ...(t.covered ? paint('Roof color', 'roof_color') : []));
+  else if (group === 'building') {
     kids.push(el('div', { className: 'size' }, feet('Width, ft', 'width_ft'), feet('Depth, ft', 'depth_ft'), feet('Walls high, ft', 'height_ft', 60)), ...pick(BUILDING.roof[0], 'roof', BUILDING.roof[1]), ...paint('Roof color', 'roof_color'),
-      ...pick(BUILDING.siding[0], 'siding', BUILDING.siding[1]), ...paint('Wall color', 'wall'), el('h3', { textContent: 'More' }), ...(t.kind === 'house' ? [yes('Porch', 'porch'), yes('Garage door', 'garage')] : []), ...(t.roof === 'flat' ? [] : [yes('Turn the roof', 'roof_turned')]));
+      ...pick(BUILDING.siding[0], 'siding', BUILDING.siding[1]), ...paint('Wall color', 'wall'), el('h3', { textContent: 'More' }), ...(t.kind === 'house' ? [yes('Garage door', 'garage')] : []), ...(t.roof === 'flat' ? [] : [yes('Turn the roof', 'roof_turned')]));
   }
-  if (group !== 'tree') kids.push(button('Turn 90°', () => set(turned(t, 90))), button('Turn 15°', () => set(turned(t, 15))));
+  // At a wall, a porch always looks away from the house, and a garage turns only by 90 degrees.
+  if (group !== 'tree' && !(joined && t.kind === 'porch')) kids.push(button('Turn 90°', () => set(turned(t, 90))), ...(joined ? [] : [button('Turn 15°', () => set(turned(t, 15)))]));
   kids.push(button(`Delete the ${nameOf(t).toLowerCase()}`, remove));
   return kids;
 }

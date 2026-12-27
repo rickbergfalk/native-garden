@@ -107,7 +107,26 @@ function fence(t) {
 
 const EAVE = 14; // inches that the roof goes past the walls
 const PITCH = { gable: 0.5, hip: 0.45, slant: 0.22, flat: 0 }; // rise over run
+function porch(t) {
+  const W = t.width_ft * FT, D = t.depth_ft * FT, H = t.height_ft * FT, SLOPE = 0.1, g = new THREE.Group(), blocks = [];
+  g.position.set(t.x_ft * FT, 0, t.z_ft * FT);
+  g.rotation.y = THREE.MathUtils.degToRad(-t.turn_deg);
+  g.add(boxes([[W, 7, D, 0, 3.5, 0]], mat('#bcb8ae')));
+  if (!t.covered) return { group: g, blocks };
+  // The roof is lowest at the front, and goes a little past the posts there and at the sides. The back stays at the wall.
+  const under = (z) => H + (D / 2 - z) * SLOPE, n = Math.max(2, Math.round(W / 96) + 1), posts = [];
+  for (const z of [D / 2 - 5, 3 - D / 2]) for (let i = 0; i < n; i++) if (z > 0 || i === 0 || i === n - 1) posts.push([6, under(z) + 1, 6, -W / 2 + 5 + (i / (n - 1)) * (W - 10), (under(z) + 1) / 2, z]);
+  g.add(boxes(posts, mat('#f2f0ea')));
+  const roof = shade(new THREE.Mesh(new THREE.BoxGeometry(W + 16, 5, Math.hypot(1, SLOPE) * (D + 8)), mat(colorOf('roof_color', t.roof_color))));
+  roof.position.set(0, under(4) + 2.5, 4);
+  roof.rotation.x = Math.atan(SLOPE);
+  g.add(roof);
+  blocks.push(roof);
+  return { group: g, blocks };
+}
+
 function building(t) {
+  if (t.kind === 'porch') return porch(t);
   const W = t.width_ft * FT, D = t.depth_ft * FT, H = t.height_ft * FT, g = new THREE.Group(), blocks = [];
   g.position.set(t.x_ft * FT, 0, t.z_ft * FT);
   g.rotation.y = THREE.MathUtils.degToRad(-t.turn_deg);
@@ -164,34 +183,23 @@ function building(t) {
     list.push([w, h, 2, x * c + (far + out - 1) * s, y, -x * s + (far + out - 1) * c, turn]);
   };
   const isShed = t.kind === 'shed', taken = [];
-  const garage = t.garage && W >= 16 * FT ? (W >= 32 * FT ? 16 : 9) * FT : 0, garageX = W / 2 - garage / 2 - 1.5 * FT;
-  if (garage) { put(whites, 'front', garageX, 3.6 * FT, garage, 7.2 * FT, 0.8); for (let i = 1; i < 4; i++) put(trims, 'front', garageX, i * 1.8 * FT, garage, 0.8, 1.2); taken.push([garageX - garage / 2, garageX + garage / 2]); }
+  const own = t.kind === 'garage', high = Math.min(7.2 * FT, H - 8), garage = own ? Math.min(W - 16, (W >= 18 * FT ? 16 : 9) * FT) : t.garage && W >= 16 * FT ? (W >= 32 * FT ? 16 : 9) * FT : 0, garageX = own ? 0 : W / 2 - garage / 2 - 1.5 * FT;
+  if (garage > 0) { put(whites, 'front', garageX, high / 2, garage, high, 0.8); for (let i = 1; i < 4; i++) put(trims, 'front', garageX, (i * high) / 4, garage, 0.8, 1.2); taken.push([garageX - garage / 2, garageX + garage / 2]); }
   const free = garage ? [-W / 2, garageX - garage / 2] : [-W / 2, W / 2], doorX = (free[0] + free[1]) / 2, doorW = Math.min(isShed ? 48 : 38, W * 0.5), doorH = Math.min(82, H * 0.88);
-  put(trims, 'front', doorX, doorH / 2, doorW + 7, doorH + 4, 0.4); put(doors, 'front', doorX, doorH / 2, doorW, doorH, 0.9);
-  taken.push([doorX - doorW / 2 - 6, doorX + doorW / 2 + 6]);
-  const floors = isShed ? 1 : Math.max(1, Math.round(t.height_ft / 9.5));
+  if (!own) { put(trims, 'front', doorX, doorH / 2, doorW + 7, doorH + 4, 0.4); put(doors, 'front', doorX, doorH / 2, doorW, doorH, 0.9);
+  taken.push([doorX - doorW / 2 - 6, doorX + doorW / 2 + 6]); }
+  const floors = isShed || own ? 1 : Math.max(1, Math.round(t.height_ft / 9.5));
   const [ww, wh, every] = isShed ? [22, 26, 90] : [36, 52, 110];
   for (const [face, wide] of [['front', W], ['back', W], ['left', D], ['right', D]]) {
     const n = Math.floor((wide - 24) / every) || (wide > ww + 40 ? 1 : 0);
     for (let f = 0; f < floors; f++) for (let i = 0; i < n; i++) {
       const x = ((i + 0.5) / n - 0.5) * wide, y = (f + 0.56) * (H / floors) + 2;
-      if (y + wh / 2 > H - 4 || (face === 'front' && !f && taken.some(([p, q]) => x + ww / 2 > p - 6 && x - ww / 2 < q + 6))) continue;
+      if ((own && face === 'front') || y + wh / 2 > H - 4 || (face === 'front' && !f && taken.some(([p, q]) => x + ww / 2 > p - 6 && x - ww / 2 < q + 6))) continue;
       put(trims, face, x, y, ww + 7, wh + 7, 0.4); put(panes, face, x, y, ww, wh, 0.8);
       put(trims, face, x, y, ww, 1.6, 1.1);
     }
   }
   for (const [list, m] of [[panes, glass], [trims, trim], [doors, door], [whites, mat('#e9e6dd')]]) if (list.length) g.add(boxes(list, m));
-
-  if (t.porch) {
-    const pw = Math.min(free[1] - free[0], Math.max(10 * FT, (free[1] - free[0]) * 0.7)), pd = 6 * FT, ph = Math.min(H - 6, 8.6 * FT), n = Math.max(2, Math.round(pw / 96) + 1), z = D / 2 + pd / 2;
-    g.add(boxes([[pw, 7, pd, doorX, 3.5, z]], mat('#bcb8ae')));
-    g.add(boxes(Array.from({ length: n }, (_, i) => [6, ph, 6, doorX - pw / 2 + 5 + (i / (n - 1)) * (pw - 10), ph / 2, D / 2 + pd - 5]), trim));
-    const cover = shade(new THREE.Mesh(new THREE.BoxGeometry(pw + 16, 5, pd + 14), mat(colorOf('roof_color', t.roof_color))));
-    cover.position.set(doorX, ph + 5, z + 3);
-    cover.rotation.x = 0.1;
-    g.add(cover);
-    blocks.push(cover);
-  }
   return { group: g, blocks };
 }
 
