@@ -12,7 +12,8 @@ export function box(w, h, d, color, x, y, z, { shadow = true } = {}) {
   return m;
 }
 
-// Returns the site group and the meshes that block the sun.
+// Returns the site group, the meshes that block the sun, and setNorth(deg): on open land, the direction of north,
+// clockwise from the top of the plan.
 export function buildSite(scene, Y) {
   const facing = Y.house?.facing_deg ?? 180;
   const obstacles = [];
@@ -92,19 +93,24 @@ export function buildSite(scene, Y) {
     }
   }
 
-  // Compass: an arrow on the lawn that points north, outside the house's turn.
+  // Compass: an arrow on the lawn that points north, outside the site's turn.
+  let placeArrow;
   {
     const shape = new THREE.Shape([new THREE.Vector2(0, 60), new THREE.Vector2(-18, -30), new THREE.Vector2(0, -15), new THREE.Vector2(18, -30)]);
     const arrow = new THREE.Mesh(new THREE.ShapeGeometry(shape), mat('#b8352c'));
     arrow.rotation.x = -Math.PI / 2;
-    const at = new THREE.Vector3(-36 * FT, 1, 30 * FT).applyEuler(site.rotation);
-    arrow.position.set(at.x, 1.2, at.z);
     const c = document.createElement('canvas'); c.width = c.height = 64;
     const g = c.getContext('2d'); g.font = 'bold 52px system-ui'; g.fillStyle = '#b8352c'; g.textAlign = 'center'; g.fillText('N', 32, 52);
     const label = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c) }));
     label.scale.set(40, 40, 1);
-    label.position.set(at.x, 30, at.z - 90);
+    placeArrow = () => {
+      const at = new THREE.Vector3(-36 * FT, 1, 30 * FT).applyEuler(site.rotation);
+      arrow.position.set(at.x, 1.2, at.z);
+      label.position.set(at.x, 30, at.z - 90);
+    };
+    placeArrow();
     scene.add(arrow, label);
   }
-  return { site, obstacles };
+  const setNorth = (deg) => { if (!Y.house) { site.rotation.y = THREE.MathUtils.degToRad(deg); placeArrow(); } };
+  return { site, obstacles, setNorth };
 }

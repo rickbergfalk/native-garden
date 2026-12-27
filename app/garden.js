@@ -2,7 +2,8 @@
 // node can test them. The format is in README.md ("Garden files").
 //
 // Positions are feet in the place's own frame: +x to the right and +z toward the viewer who faces
-// the front of the house (or, on open land, who stands in the south and looks north).
+// the front of the house (or, on open land, who looks from the bottom of the plan to its top).
+// north_deg (open land only): where north is, in degrees clockwise from the top of the plan. 0 when it is missing.
 
 import { isState } from './states.js';
 import { inBed, fitBed } from './shape.js';
@@ -39,6 +40,7 @@ export function parseGarden(g, known) {
     if (!shaped) throw new Error(`Bed ${i + 1} has a shape without a clear inside.`);
     return shaped;
   });
+  const north = g.place === 'open-land' ? ((Math.round(num(g.north_deg ?? 0, 'The direction of north')) % 360) + 360) % 360 : 0;
   const seeds = new Set();
   const listed = g.plants.map((p) => ({ p }));
   for (const w of [...(Array.isArray(g.waiting) ? g.waiting : [])].sort((a, b) => a.at - b.at)) listed.splice(Number.isInteger(w.at) ? w.at : listed.length, 0, { p: w });
@@ -53,7 +55,7 @@ export function parseGarden(g, known) {
     waiting.push({ ...out, at: i });
     return null;
   }).filter(Boolean);
-  return { format: FORMAT, name: String(g.name || 'Garden'), place: g.place, ...(g.state ? { state: g.state } : {}), ...(g.note ? { note: String(g.note) } : {}), beds, plants, ...(waiting.length ? { waiting } : {}) };
+  return { format: FORMAT, name: String(g.name || 'Garden'), place: g.place, ...(g.state ? { state: g.state } : {}), ...(north ? { north_deg: north } : {}), ...(g.note ? { note: String(g.note) } : {}), beds, plants, ...(waiting.length ? { waiting } : {}) };
 }
 
 // Between a garden's plant (feet, degrees) and the scene's plant (inches, radians; see yard/field.js).

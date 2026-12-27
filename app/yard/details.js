@@ -3,6 +3,7 @@
 import { PLACES, emptyGarden } from '../garden.js';
 import { stateOptions } from '../states.js';
 import { exportFile } from './gardens.js';
+import { northDial } from './north.js';
 
 // The first bed of a new garden: width and depth in feet.
 const BEDS = [['8,4', 'Small bed, 8 × 4 ft'], ['12,6', 'Medium bed, 12 × 6 ft'], ['20,10', 'Large bed, 20 × 10 ft'], ['', 'Empty land (I draw the beds)']];
@@ -12,9 +13,9 @@ const button = (textContent, onclick, className = '') => el('button', { textCont
 
 export class Details {
   // editable: the garden on show is the user's own. garden(), state(): as they are now.
-  // does: { rename(name), state(code), share() (what to tell the user), copy(), gardens(), remove(), create(garden) }.
-  constructor({ garden, editable, store, siteInfo, state, does }) {
-    Object.assign(this, { garden, editable, store, siteInfo, state, does, isNew: false });
+  // index: the species cards. does: { rename(name), state(code), north(deg), share() (what to tell the user), copy(), gardens(), remove(), create(garden) }.
+  constructor({ garden, editable, store, siteInfo, index, state, does }) {
+    Object.assign(this, { garden, editable, store, siteInfo, index, state, does, isNew: false });
     this.title = el('h2');
     this.body = el('div');
     this.note = el('p', { className: 'note', role: 'status' });
@@ -64,6 +65,8 @@ export class Details {
     this.name = el('input', { value: g.name, ariaLabel: 'Garden name', maxLength: 80, onchange: () => this.keepName() });
     this.name.onkeydown = (e) => { if (e.key === 'Enter') this.name.blur(); };
     this.body.replaceChildren(field('Name', this.name), field('State', this.states((code) => this.does.state(code)), 'For the sun and the list of native plants.'),
+      // A house yard has its own direction.
+      ...(g.place === 'open-land' ? [el('h3', { textContent: 'North' }), el('small', { textContent: 'Turn the N to where north is in your garden, seen from above. The sun follows it.' }), northDial(g, this.index, (deg) => this.does.north(deg))] : []),
       el('div', { className: 'do' }, share, button('Export a file', () => exportFile(this.garden())), button('Delete', () => { this.box.close(); this.does.remove(); })), all);
   }
 

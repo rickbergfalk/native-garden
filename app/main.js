@@ -133,6 +133,7 @@ scene.add(sun, sun.target);
 let strip = null, seasonPlaying = false;
 const place = buildSite(scene, Y);
 const { site } = place;
+place.setNorth(G.north_deg ?? 0);
 const BED_TOP = 3; // Inches of soil above the lawn.
 const bedAt = (x, z) => G.beds.find((b) => inBed(b, x / FT, z / FT));
 let bedMeshes = [], bedsShown = '';
@@ -245,6 +246,9 @@ function updateLabel() {
 }
 function setCamera(kind, az) {
   cameras.set(kind, az);
+  // From above, a small compass shows north. It leads to the dial.
+  $('compass').hidden = cameras.kind !== 'plan';
+  $('compass').firstElementChild.style.transform = `rotate(${THREE.MathUtils.radToDeg(site.rotation.y)}deg)`;
   Object.assign(haze, cameras.current.isPerspectiveCamera ? { near: (Y.house ? 120 : 45) * FT, far: 225 * FT } : { near: 1e6, far: 2e6 });
   updateLabel();
 }
@@ -420,7 +424,7 @@ function save() {
 }
 function jump(g) {
   if (!g) return;
-  show({ ...g, state: G.state }); // the state is a setting, so Undo leaves it
+  show({ ...g, state: G.state, north_deg: G.north_deg }); // these are settings, so Undo leaves them
   save();
 }
 function show(g) {
@@ -438,8 +442,10 @@ async function takeNewer() {
     const g = parseGarden(saved, known);
     await Promise.all([...new Set(g.plants.map((p) => p.plant))].map(ensure));
     lastSaved = text;
+    place.setNorth(g.north_deg ?? 0);
     show(g);
     history.save(G);
+    applySun();
     home.state = G.state ?? home.state;
     showGardenName(); editor.onMarks?.();
   } catch (e) { say(e.message, true); }
@@ -454,6 +460,14 @@ function setHome(change) {
   if (!('state' in change)) return;
   if (editable) { G.state = home.state || undefined; save(); }
   placeSun(); applySun(); refreshSunMap();
+}
+// The garden turns under the view, so the view turns with it.
+function setNorth(deg) {
+  G.north_deg = deg || undefined;
+  save();
+  place.setNorth(deg);
+  setCamera(cameras.kind);
+  applySun(); refreshSunMap();
 }
 const picker = new Picker({ index, home: () => home, onHome: setHome, choice: () => state, onChoice: (key, value) => { saveView(localStorage, key, value); applyView({ ...state, [key]: value }); } });
 const pick = (options) => { if (seasonPlaying) setPlay(false); return picker.open(options); };
@@ -478,14 +492,15 @@ function copy() {
 }
 // The garden's name leads to its details.
 const details = new Details({
-  garden: () => G, editable, store, siteInfo, state: () => home.state,
+  garden: () => G, editable, store, siteInfo, index, state: () => home.state,
   does: {
     rename: (name) => { G.name = name; changed(true); editor.refresh(); showGardenName(); },
-    state: (code) => setHome({ state: code }), share: () => shareGarden(G, touch), copy, gardens: () => showGardens(),
+    state: (code) => setHome({ state: code }), north: setNorth, share: () => shareGarden(G, touch), copy, gardens: () => showGardens(),
     remove: () => { showGardens(); gardens.remove(savedId); }, create: (g) => addGarden(g, '&edit=1'),
   },
 });
 const showDetails = () => { if (seasonPlaying) setPlay(false); showMenu(false); details.open(); };
+$('compass').onclick = showDetails;
 $('label').onclick = () => { if (isPhone() && !editor.on) showDetails(); };
 function showGardenName() {
   if (!render) document.title = `${G.name} · Native garden`; // a browser tab with the garden's name is easy to find

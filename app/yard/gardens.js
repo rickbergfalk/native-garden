@@ -16,14 +16,15 @@ export function when(ms, now = Date.now()) {
 }
 
 // The garden from above: its beds, and a dot in the flower color for each plant.
-export function drawPlan(canvas, g, index) {
+// part: how much of the picture the garden fills.
+export function drawPlan(canvas, g, index, part = 1) {
   const c = canvas.getContext('2d'), W = canvas.width, H = canvas.height;
   c.fillStyle = '#9aad68';
   c.fillRect(0, 0, W, H);
   const spots = [...g.beds.flatMap((b) => [[b.x0_ft, b.z0_ft], [b.x1_ft, b.z1_ft]]), ...g.plants.map((p) => [p.x_ft, p.z_ft])];
   if (!spots.length) return;
   const [xs, zs] = [0, 1].map((a) => spots.map((s) => s[a])), mid = (v) => (Math.min(...v) + Math.max(...v)) / 2, size = (v) => Math.max(...v) - Math.min(...v);
-  const k = Math.min(W / (size(xs) + 3), H / (size(zs) + 3), W / 9), at = (x, z) => [W / 2 + (x - mid(xs)) * k, H / 2 + (z - mid(zs)) * k];
+  const k = part * Math.min(W / (size(xs) + 3), H / (size(zs) + 3), W / 9), at = (x, z) => [W / 2 + (x - mid(xs)) * k, H / 2 + (z - mid(zs)) * k];
   c.fillStyle = '#6e5a43';
   for (const b of g.beds) { c.beginPath(); for (const p of outlineOf(b)) c.lineTo(...at(...p)); c.fill(); }
   for (const [r, color] of [[0.75, () => '#4f7a3f'], [0.45, (p) => index[p.plant]?.bloom ?? '#888']]) for (const p of g.plants) {
