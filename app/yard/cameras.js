@@ -6,6 +6,8 @@ import { touch, zoomWord } from '../phone.js';
 
 const AZ = { N: 0, NE: 45, E: 90, SE: 135, S: 180, SW: 225, W: 270, NW: 315 };
 const EYE_FT = 5.5;
+// Fingers, outside the plan: 1 = the picture moves as far as the fingers. A choice by feel, on the owner's phone.
+const FAST = { move: 1.4, turn: 1.5, zoom: 1.4 };
 const HOW = touch ? 'drag to move, two fingers to turn and zoom' : 'drag to turn, scroll to zoom';
 const NAMES = { garden: `Standing at the garden (${HOW})`, sidewalk: 'Standing on the sidewalk', street: 'From the street', top: 'From above (north is up)', plan: 'Plan (drag to move, ' + zoomWord + ' to zoom)' };
 
@@ -25,7 +27,7 @@ export class Cameras {
     // In the capture phase, so that the controls see the settings for this pointer.
     dom.addEventListener('pointerdown', (e) => this.down(e), true);
     dom.addEventListener('pointermove', (e) => this.move(e));
-    for (const end of ['pointerup', 'pointercancel']) dom.addEventListener(end, (e) => this.fingers.delete(e.pointerId));
+    for (const end of ['pointerup', 'pointercancel']) dom.addEventListener(end, (e) => { this.fingers.delete(e.pointerId); this.hold(); });
   }
 
   // The views that this place has.
@@ -97,7 +99,7 @@ export class Cameras {
       // One finger moves the view. From above, the mouse does too. In the other views, the mouse turns the view.
       c.enableRotate = !flat;
       c.mouseButtons.LEFT = flat ? THREE.MOUSE.PAN : THREE.MOUSE.ROTATE;
-      c.touches.ONE = THREE.TOUCH.PAN;
+      c.touches.ONE = flat ? THREE.TOUCH.PAN : null; // see drag()
       c.touches.TWO = flat ? THREE.TOUCH.DOLLY_PAN : THREE.TOUCH.DOLLY_ROTATE;
       c.target.copy(target);
       c.update();
@@ -106,36 +108,48 @@ export class Cameras {
     this.name = kind === 'iso' ? `Isometric, from ${az}` : NAMES[kind] || `Orbit (${HOW})`;
   }
 
-  // Fingers: one moves the view along the ground, and the controls do that. Two zoom (the controls) and turn (here),
-  // because the controls know no twist.
+  // Fingers: from above, the controls do all. In the other views, one finger moves the view along the ground, and two turn
+  // it (both here); the controls do the zoom.
   down(e) {
     const c = this.controls[this.current === this.persp ? 'persp' : 'ortho'], finger = e.pointerType === 'touch';
     if (e.isPrimary) this.fingers.clear();
     if (finger) this.fingers.set(e.pointerId, { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY });
-    for (const f of this.fingers.values()) Object.assign(f, { x0: f.x, y0: f.y });
+    this.hold();
+    c.zoomSpeed = finger && !this.flat ? FAST.zoom : 1;
     c.enableRotate = !this.flat && !finger;
     c.screenSpacePanning = this.flat || !finger;
   }
+
+  // The fingers' next move counts from here.
+  hold() { for (const f of this.fingers.values()) Object.assign(f, { x0: f.x, y0: f.y }); }
 
   move(e) {
     const f = this.fingers.get(e.pointerId);
     if (!f) return;
     Object.assign(f, { x: e.clientX, y: e.clientY });
     // Each finger has its own event, so wait for both.
-    if (this.fingers.size === 2 && !this.flat) this.turning ??= requestAnimationFrame(() => { this.turning = null; this.turn(); });
+    if (!this.flat) this.moving ??= requestAnimationFrame(() => { this.moving = null; if (!this.flat) { this.drag(); this.turn(); this.hold(); } });
+  }
+
+  drag() {
+    if (this.fingers.size !== 1) return;
+    const [f] = this.fingers.values(), c = this.controls[this.current === this.persp ? 'persp' : 'ortho'];
+    // The ground looks shorter up and down than it is, more so from low. Without this, it falls behind the finger.
+    // Not the full amount from very low: near plants would jump.
+    const lean = Math.max(0.6, Math.cos(c.getPolarAngle()));
+    c.pan((f.x - f.x0) * FAST.move, ((f.y - f.y0) * FAST.move) / lean);
   }
 
   // A twist turns the view. So do two fingers that move the same way: to the side it turns, up or down it tilts.
   turn() {
-    if (this.fingers.size !== 2 || this.flat) return;
+    if (this.fingers.size !== 2) return;
     const [a, b] = this.fingers.values(), c = this.controls[this.current === this.persp ? 'persp' : 'ortho'];
-    const same = (p, q) => (p * q > 0 ? Math.sign(p) * Math.min(Math.abs(p), Math.abs(q)) : 0), perPx = (2 * Math.PI) / c.domElement.clientHeight;
+    const same = (p, q) => (p * q > 0 ? Math.sign(p) * Math.min(Math.abs(p), Math.abs(q)) : 0), perPx = (FAST.turn * 2 * Math.PI) / c.domElement.clientHeight;
     const twist = Math.atan2(b.y - a.y, b.x - a.x) - Math.atan2(b.y0 - a.y0, b.x0 - a.x0);
-    c.rotateLeft(same(a.x - a.x0, b.x - b.x0) * perPx - Math.atan2(Math.sin(twist), Math.cos(twist)));
+    c.rotateLeft(same(a.x - a.x0, b.x - b.x0) * perPx - FAST.turn * Math.atan2(Math.sin(twist), Math.cos(twist)));
     // Not lower than the point that the camera looks at, so that the camera stays over the ground.
     const up = same(a.y - a.y0, b.y - b.y0) * perPx, room = Math.max(0, Math.PI / 2 - 0.03 - c.getPolarAngle());
     c.rotateUp(Math.max(up, -room));
-    for (const f of [a, b]) Object.assign(f, { x0: f.x, y0: f.y });
   }
 
   // A phone on its side: the bar covers much of the low screen, so the middle of the picture moves up.
