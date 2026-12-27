@@ -38,6 +38,22 @@ export class Cameras {
     return ['garden', ...(this.Y.house ? ['sidewalk', 'orbit', 'street'] : ['orbit']), 'top', 'plan'];
   }
 
+  // Look at one thing from its front and a little from the side. spot, long, high: feet. turn: degrees, clockwise on the plan.
+  // The panel of the editor covers a part of the window, so the picture moves to the free part.
+  lookAt({ x, z, long, high, turn }) {
+    const { w, h, left, right, top, bottom } = this.free(), c = this.persp, wide = (w - left - right) / h, tall = (h - top - bottom) / h;
+    this.set('orbit');
+    this.kind = 'near';
+    this.name = '';
+    const half = Math.tan(THREE.MathUtils.degToRad(c.fov / 2)), far = Math.max(long * 0.62 / (half * wide), high * 0.72 / (half * tall)) + long * 0.3, a = THREE.MathUtils.degToRad(turn + 28);
+    const at = (px, y, pz) => this.site.localToWorld(new THREE.Vector3(px * FT, y * FT, pz * FT)), target = at(x, high * 0.45, z);
+    c.position.copy(at(x - Math.sin(a) * far, Math.max(5.5, high * 0.45 + far * 0.22), z + Math.cos(a) * far));
+    c.setViewOffset(w, h, (right - left) / 2, (bottom - top) / 2, w, h);
+    c.lookAt(target);
+    this.controls.persp.target.copy(target);
+    this.controls.persp.update();
+  }
+
   // From above: if a part of this rectangle is not in the free part of the window, show it together with the garden.
   include(box) {
     if (this.kind !== 'plan') return;
@@ -88,7 +104,7 @@ export class Cameras {
     } else {
       persp.fov = 45;
       // Farther away for a large garden, or one with a house.
-      const all = this.focus('all'), k = Math.max(1, Math.hypot(all.x1_ft - all.x0_ft, all.z1_ft - all.z0_ft) / 34), ax = (all.x0_ft + all.x1_ft) / 2, az = (all.z0_ft + all.z1_ft) / 2;
+      const all = this.focus('all'), k = Math.max(1, Math.hypot(all.x1_ft - all.x0_ft, all.z1_ft - all.z0_ft) / 34) * (persp.aspect < 1 ? 1.5 : 1), ax = (all.x0_ft + all.x1_ft) / 2, az = (all.z0_ft + all.z1_ft) / 2;
       if (!Y.house && k > 1) target.copy(at(ax, 0, az));
       persp.position.copy(Y.house ? at(55, 45, 85) : at((k > 1 ? ax : bx) + 18 * k, 16 * k, (k > 1 ? az : bz) + 32 * k));
     }

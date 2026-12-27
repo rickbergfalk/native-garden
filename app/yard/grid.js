@@ -30,7 +30,7 @@ export class Grid {
 
   // Before each drawing: which squares fit the zoom.
   update() {
-    const c = this.cameras.current, plan = this.editing && c.isOrthographicCamera, foot = plan ? (innerHeight * c.zoom * FT) / (c.top - c.bottom) : 0;
+    const c = this.cameras.current, plan = this.editing && !!c.isOrthographicCamera, foot = plan ? (innerHeight * c.zoom * FT) / (c.top - c.bottom) : 0;
     this.wide.visible = plan && this.wanted;
     this.fine.visible = this.wide.visible && foot >= NEAR;
     this.chip.hidden = !plan;

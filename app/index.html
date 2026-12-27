@@ -261,8 +261,9 @@
     #editor .modes button + button { border-left: 0; }
     #editor .shapes { flex-wrap: nowrap; overflow-x: auto; margin: 6px -14px; padding: 0 14px; }
     #editor .shapes button { flex: none; margin: 0; }
-    #editor .size label { display: flex; flex-direction: column; font-size: 13px; }
-    #editor .size input { width: 92px; margin: 2px 0 4px; font-size: 16px; }
+    #editor .size { flex-wrap: nowrap; }
+    #editor .size label { flex: 0 1 130px; min-width: 0; display: flex; flex-direction: column; font-size: 13px; }
+    #editor .size input { width: 100%; box-sizing: border-box; margin: 2px 0 4px; font-size: 16px; }
     #editor .palette { display: flex; overflow-x: auto; gap: 6px; margin: 8px -14px; padding: 0 14px; }
     #editor .palette button { width: auto; flex: none; margin: 0; }
 

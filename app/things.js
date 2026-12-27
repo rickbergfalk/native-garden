@@ -12,8 +12,8 @@ import { inBed, fitBed, outlineOf, turnBed } from './shape.js';
 const r2 = (v) => Math.round(v * 100) / 100;
 
 export const KINDS = {
+  house: ['House', 'building'], shed: ['Shed', 'building'], fence: ['Fence', 'fence'], tree: ['Shade tree', 'tree'], evergreen: ['Evergreen tree', 'tree'],
   concrete: ['Concrete', 'ground'], asphalt: ['Asphalt', 'ground'], gravel: ['Gravel', 'ground'], pavers: ['Pavers', 'ground'], brick: ['Brick', 'ground'], deck: ['Wood deck', 'ground'],
-  fence: ['Fence', 'fence'], house: ['House', 'building'], shed: ['Shed', 'building'], tree: ['Shade tree', 'tree'], evergreen: ['Evergreen tree', 'tree'],
 };
 export const nameOf = (t) => KINDS[t.kind][0];
 export const groupOf = (kind) => KINDS[kind][1];

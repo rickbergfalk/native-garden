@@ -221,7 +221,7 @@ function freeArea() {
     // The editor covers the lower part of a phone, or the right part when the phone lies on its side.
     // The editor covers the lower part of a phone, or the right part when the phone lies on its side.
     const e = box('left'), side = e.width < w * 0.7, open = $('editor').style.display === 'block';
-    return { w, h, left: 0, right: open && side ? e.width : 0, top: 40, bottom: open ? (side ? 0 : h * 0.44) : box('dock').height };
+    return { w, h, left: 0, right: open && side ? e.width : 0, top: open ? 100 : 40, bottom: open ? (side ? 0 : h * 0.44) : box('dock').height };
   }
   return { w, h, left: $('editor').style.display === 'block' ? box('left').width + 10 : 0, right: box('panel').width, top: 40, bottom: Math.min(h * 0.4, box('strip').height + 10) };
 }
@@ -398,7 +398,7 @@ const dock = new Dock($('dock'), {
 // The views to choose from.
 const LOOK = { garden: 'Stand at the garden', sidewalk: 'From the sidewalk', street: 'From the street', orbit: 'The whole garden', plan: 'From above' };
 const newButton = (textContent, onclick) => Object.assign(document.createElement('button'), { textContent, onclick });
-$('views').replaceChildren(...Object.entries(LOOK).filter(([k]) => cameras.views.includes(k)).map(([k, t]) => newButton(t, () => { showMenu(false); setCamera(k); })),
+$('views').replaceChildren(...Object.entries(LOOK).filter(([k]) => cameras.views.includes(k)).map(([k, t]) => newButton(t, () => { showMenu(false); if (editor.near) { editor.look(false); editor.refresh(); } setCamera(k); })),
   Object.assign(newButton('Year of color', () => { showMenu(false); $('strip').querySelector('.fold')?.click(); }), { className: 'onphone' }));
 
 updatePlants();
@@ -484,11 +484,18 @@ function setNorth(deg) {
 const picker = new Picker({ index, home: () => home, onHome: setHome, choice: () => state, onChoice: (key, value) => { saveView(localStorage, key, value); applyView({ ...state, [key]: value }); } });
 const pick = (options) => { if (seasonPlaying) setPlay(false); return picker.open(options); };
 $('guide').onclick = () => pick();
+function lookAtThing(t) {
+  things.fromAbove(true, G.things?.indexOf(t) ?? -1); // another tree must not hide it
+  if (!t) { setCamera('plan'); return; }
+  const b = boxOf(t), fence = t.from && [t.to[0] - t.from[0], t.to[1] - t.from[1]];
+  setCamera('orbit');
+  cameras.lookAt({ x: (b.x0_ft + b.x1_ft) / 2, z: (b.z0_ft + b.z1_ft) / 2, long: fence ? Math.min(30, Math.hypot(...fence)) : t.width_ft, high: highOf(t), turn: fence ? THREE.MathUtils.radToDeg(Math.atan2(fence[1], fence[0])) : t.turn_deg ?? 0 });
+}
 const editor = new Editor({
   site, cameras, dom: renderer.domElement, panel: $('editor'), index, ensure, pick, changed,
   // The sun of the growing season, not of the date on show.
   bedSun: (b) => sunMap.bedSun(b, ['05-15', '07-01', '08-15'].map((d) => `${YEAR}-${d}`)),
-  dataOf: (id) => species[id]?.plant, garden: () => G, undo: () => jump(history.undo()), redo: () => jump(history.redo()), finish: () => setEdit(false),
+  dataOf: (id) => species[id]?.plant, onLook: lookAtThing, garden: () => G, undo: () => jump(history.undo()), redo: () => jump(history.redo()), finish: () => setEdit(false),
 });
 const grid = new Grid(site, cameras, $('grid'));
 let startedEmpty = false;
@@ -532,7 +539,7 @@ function setEdit(on) {
   grid.editing = on;
   showGardenName();
   if (on) { setCamera('plan'); return; }
-  if (cameras.kind === 'plan') setCamera('garden');
+  if (cameras.kind === 'plan' || cameras.kind === 'near') setCamera('garden');
   const day = startedEmpty ? bestDay(rows) : null;
   if (day != null) goToDay(day, true); // the first look at a new garden: its best day
 }

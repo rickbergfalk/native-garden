@@ -265,7 +265,7 @@ export class Things {
     const changed = old.size > 0 || next.some((s) => !this.shown.includes(s));
     for (const s of old.values()) for (const root of [s.group, s.flat]) if (root) { this.site.remove(root); root.traverse((m) => { m.geometry?.dispose(); m.material?.dispose(); if (m.isInstancedMesh) m.dispose(); }); }
     this.shown = next;
-    if (changed) { this.setDay(this.day); this.fromAbove(this.above); }
+    if (changed) { this.setDay(this.day); this.fromAbove(this.above, this.whole); }
     return changed;
   }
 
@@ -279,9 +279,10 @@ export class Things {
     }
   }
 
-  fromAbove(on) {
-    this.above = on;
-    for (const s of this.shown) if (s.flat) { s.flat.visible = on; s.group.visible = !on; }
+  // on: trees are clear discs. whole: the place in the list of one tree that stays a tree.
+  fromAbove(on, whole = -1) {
+    Object.assign(this, { above: on, whole });
+    this.shown.forEach((s, i) => { if (s.flat) { s.flat.visible = on && i !== whole; s.group.visible = !s.flat.visible; } });
   }
 
   // What blocks the sun on a day. A shade tree without its leaves lets the sun through.
