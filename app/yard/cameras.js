@@ -2,11 +2,12 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { FT } from './site.js';
-import { zoomWord } from '../phone.js';
+import { touch, zoomWord } from '../phone.js';
 
 const AZ = { N: 0, NE: 45, E: 90, SE: 135, S: 180, SW: 225, W: 270, NW: 315 };
 const EYE_FT = 5.5;
-const NAMES = { garden: 'Standing at the garden (drag to turn, ' + zoomWord + ' to zoom)', sidewalk: 'Standing on the sidewalk', street: 'From the street', top: 'From above (north is up)', plan: 'Plan (drag to move, ' + zoomWord + ' to zoom)' };
+const HOW = touch ? 'drag to move, two fingers to turn and zoom' : 'drag to turn, scroll to zoom';
+const NAMES = { garden: `Standing at the garden (${HOW})`, sidewalk: 'Standing on the sidewalk', street: 'From the street', top: 'From above (north is up)', plan: 'Plan (drag to move, ' + zoomWord + ' to zoom)' };
 
 export class Cameras {
   // focus(kind): the rectangle { x0_ft, x1_ft, z0_ft, z1_ft } that a view looks at.
@@ -20,6 +21,11 @@ export class Cameras {
     this.current = this.persp;
     this.name = '';
     this.kind = '';
+    this.fingers = new Map();
+    // In the capture phase, so that the controls see the settings for this pointer.
+    dom.addEventListener('pointerdown', (e) => this.down(e), true);
+    dom.addEventListener('pointermove', (e) => this.move(e));
+    for (const end of ['pointerup', 'pointercancel']) dom.addEventListener(end, (e) => this.fingers.delete(e.pointerId));
   }
 
   // The views that this place has.
@@ -82,18 +88,54 @@ export class Cameras {
     }
     camera.updateProjectionMatrix();
     camera.lookAt(target);
+    const flat = this.flat = kind === 'plan' || kind === 'top';
+    // The middle of the view stays over the garden, so a drag cannot lose it. The plan has no limit, because new beds can go anywhere.
+    const all = this.focus('plan'), from = site.worldToLocal(target.clone());
+    this.limit = flat ? null : new THREE.Box3(new THREE.Vector3(all.x0_ft * FT, -Infinity, all.z0_ft * FT), new THREE.Vector3(all.x1_ft * FT, Infinity, all.z1_ft * FT)).expandByPoint(from);
     for (const c of Object.values(this.controls)) {
       c.enabled = c.object === camera;
-      // From above, a drag moves the view. In the other views, it turns the view.
-      const flat = kind === 'plan' || kind === 'top';
+      // One finger moves the view. From above, the mouse does too. In the other views, the mouse turns the view.
       c.enableRotate = !flat;
       c.mouseButtons.LEFT = flat ? THREE.MOUSE.PAN : THREE.MOUSE.ROTATE;
-      c.touches.ONE = flat ? THREE.TOUCH.PAN : THREE.TOUCH.ROTATE;
+      c.touches.ONE = THREE.TOUCH.PAN;
+      c.touches.TWO = flat ? THREE.TOUCH.DOLLY_PAN : THREE.TOUCH.DOLLY_ROTATE;
       c.target.copy(target);
       c.update();
     }
     this.kind = kind;
-    this.name = kind === 'iso' ? `Isometric, from ${az}` : NAMES[kind] || 'Orbit (drag to turn, ' + zoomWord + ' to zoom)';
+    this.name = kind === 'iso' ? `Isometric, from ${az}` : NAMES[kind] || `Orbit (${HOW})`;
+  }
+
+  // Fingers: one moves the view along the ground, and the controls do that. Two zoom (the controls) and turn (here),
+  // because the controls know no twist.
+  down(e) {
+    const c = this.controls[this.current === this.persp ? 'persp' : 'ortho'], finger = e.pointerType === 'touch';
+    if (e.isPrimary) this.fingers.clear();
+    if (finger) this.fingers.set(e.pointerId, { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY });
+    for (const f of this.fingers.values()) Object.assign(f, { x0: f.x, y0: f.y });
+    c.enableRotate = !this.flat && !finger;
+    c.screenSpacePanning = this.flat || !finger;
+  }
+
+  move(e) {
+    const f = this.fingers.get(e.pointerId);
+    if (!f) return;
+    Object.assign(f, { x: e.clientX, y: e.clientY });
+    // Each finger has its own event, so wait for both.
+    if (this.fingers.size === 2 && !this.flat) this.turning ??= requestAnimationFrame(() => { this.turning = null; this.turn(); });
+  }
+
+  // A twist turns the view. So do two fingers that move the same way: to the side it turns, up or down it tilts.
+  turn() {
+    if (this.fingers.size !== 2 || this.flat) return;
+    const [a, b] = this.fingers.values(), c = this.controls[this.current === this.persp ? 'persp' : 'ortho'];
+    const same = (p, q) => (p * q > 0 ? Math.sign(p) * Math.min(Math.abs(p), Math.abs(q)) : 0), perPx = (2 * Math.PI) / c.domElement.clientHeight;
+    const twist = Math.atan2(b.y - a.y, b.x - a.x) - Math.atan2(b.y0 - a.y0, b.x0 - a.x0);
+    c.rotateLeft(same(a.x - a.x0, b.x - b.x0) * perPx - Math.atan2(Math.sin(twist), Math.cos(twist)));
+    // Not lower than the point that the camera looks at, so that the camera stays over the ground.
+    const up = same(a.y - a.y0, b.y - b.y0) * perPx, room = Math.max(0, Math.PI / 2 - 0.03 - c.getPolarAngle());
+    c.rotateUp(Math.max(up, -room));
+    for (const f of [a, b]) Object.assign(f, { x0: f.x, y0: f.y });
   }
 
   // A phone on its side: the bar covers much of the low screen, so the middle of the picture moves up.
@@ -110,5 +152,15 @@ export class Cameras {
     this.ortho.updateProjectionMatrix();
   }
 
-  update() { for (const c of Object.values(this.controls)) if (c.enabled) c.update(); }
+  update() {
+    for (const c of Object.values(this.controls)) {
+      if (!c.enabled) continue;
+      if (this.limit) {
+        const at = this.site.worldToLocal(c.target.clone()), back = this.site.localToWorld(this.limit.clampPoint(at, new THREE.Vector3())).sub(c.target);
+        c.target.add(back);
+        c.object.position.add(back);
+      }
+      c.update();
+    }
+  }
 }
