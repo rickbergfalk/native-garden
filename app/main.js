@@ -204,7 +204,8 @@ const sunMap = new SunMap(site, Y, place);
 function wholeGarden() {
   const at = [...G.beds, ...G.plants.map((p) => ({ x0_ft: p.x_ft - 1, x1_ft: p.x_ft + 1, z0_ft: p.z_ft - 1, z1_ft: p.z_ft + 1 }))];
   if (!at.length) return Y.house ? { x0_ft: 1, x1_ft: 19, z0_ft: 25, z1_ft: 30 } : { x0_ft: -8, x1_ft: 8, z0_ft: -5, z1_ft: 5 };
-  return { x0_ft: Math.min(...at.map((b) => b.x0_ft)), x1_ft: Math.max(...at.map((b) => b.x1_ft)), z0_ft: Math.min(...at.map((b) => b.z0_ft)), z1_ft: Math.max(...at.map((b) => b.z1_ft)) };
+  const high_in = Math.max(0, ...G.plants.map((p) => species[p.plant]?.plant.height_in?.value?.max ?? 0));
+  return { high_in, x0_ft: Math.min(...at.map((b) => b.x0_ft)), x1_ft: Math.max(...at.map((b) => b.x1_ft)), z0_ft: Math.min(...at.map((b) => b.z0_ft)), z1_ft: Math.max(...at.map((b) => b.z1_ft)) };
 }
 const focus = (kind) => (Y.house && G.beds.length && kind !== 'plan' ? G.beds.reduce((a, b) => (b.z0_ft + b.z1_ft > a.z0_ft + a.z1_ft ? b : a)) : wholeGarden());
 function freeArea() {
@@ -218,7 +219,10 @@ function freeArea() {
   }
   return { w, h, left: $('editor').style.display === 'block' ? box('left').width + 10 : 0, right: box('panel').width, top: 40, bottom: Math.min(h * 0.4, box('strip').height + 10) };
 }
-const cameras = new Cameras(site, Y, renderer.domElement, W / H, focus, freeArea);
+// Points of the garden: the edges of the beds, and each plant from the ground to its top.
+const marks = () => [...G.beds.flatMap((b) => outlineOf(b).map(([x_ft, z_ft]) => ({ x_ft, z_ft, y_in: 0 }))),
+  ...G.plants.flatMap((p) => { const high = species[p.plant]?.plant.height_in?.value?.max ?? 0; return [0, 0.45, 0.9].map((k) => ({ x_ft: p.x_ft, z_ft: p.z_ft, y_in: k * high })); })];
+const cameras = new Cameras(site, Y, renderer.domElement, W / H, focus, freeArea, marks);
 
 // Dates. The calendar year stays fixed (the sun needs a real date). The plants' year is "Year N".
 const YEAR = Number(state.date.slice(0, 4));

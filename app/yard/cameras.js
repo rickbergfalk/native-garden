@@ -6,6 +6,7 @@ import { touch, zoomWord } from '../phone.js';
 
 const AZ = { N: 0, NE: 45, E: 90, SE: 135, S: 180, SW: 225, W: 270, NW: 315 };
 const EYE_FT = 5.5;
+const ROOM_FT = 15; // how far a finger moves the view past the garden
 // Fingers, outside the plan: 1 = the picture moves as far as the fingers. A choice by feel, on the owner's phone.
 const FAST = { move: 1.4, turn: 1.5, zoom: 1.4 };
 const HOW = touch ? 'drag to move, two fingers to turn and zoom' : 'drag to turn, scroll to zoom';
@@ -14,8 +15,9 @@ const NAMES = { garden: `Standing at the garden (${HOW})`, sidewalk: 'Standing o
 export class Cameras {
   // focus(kind): the rectangle { x0_ft, x1_ft, z0_ft, z1_ft } that a view looks at.
   // free(): the window size, and the pixels on each side that panels cover (for the plan).
-  constructor(site, Y, dom, aspect, focus, free) {
-    Object.assign(this, { site, Y, focus, free });
+  // marks(): points of the garden { x_ft, z_ft, y_in }, to see if it is on the screen.
+  constructor(site, Y, dom, aspect, focus, free, marks) {
+    Object.assign(this, { site, Y, focus, free, marks });
     this.isoHalf = (Y.view_ft ?? 48) * FT;
     this.persp = new THREE.PerspectiveCamera(45, aspect, 10, 20000);
     this.ortho = new THREE.OrthographicCamera(-this.isoHalf * aspect, this.isoHalf * aspect, this.isoHalf, -this.isoHalf, 10, 20000);
@@ -91,9 +93,6 @@ export class Cameras {
     camera.updateProjectionMatrix();
     camera.lookAt(target);
     const flat = this.flat = kind === 'plan' || kind === 'top';
-    // The middle of the view stays over the garden, so a drag cannot lose it. The plan has no limit, because new beds can go anywhere.
-    const all = this.focus('plan'), from = site.worldToLocal(target.clone());
-    this.limit = flat ? null : new THREE.Box3(new THREE.Vector3(all.x0_ft * FT, -Infinity, all.z0_ft * FT), new THREE.Vector3(all.x1_ft * FT, Infinity, all.z1_ft * FT)).expandByPoint(from);
     for (const c of Object.values(this.controls)) {
       c.enabled = c.object === camera;
       // One finger moves the view. From above, the mouse does too. In the other views, the mouse turns the view.
@@ -133,11 +132,46 @@ export class Cameras {
 
   drag() {
     if (this.fingers.size !== 1) return;
-    const [f] = this.fingers.values(), c = this.controls[this.current === this.persp ? 'persp' : 'ortho'];
-    // The ground looks shorter up and down than it is, more so from low. Without this, it falls behind the finger.
-    // Not the full amount from very low: near plants would jump.
-    const lean = Math.max(0.6, Math.cos(c.getPolarAngle()));
-    c.pan((f.x - f.x0) * FAST.move, ((f.y - f.y0) * FAST.move) / lean);
+    const [f] = this.fingers.values(), x = (f.x - f.x0) * FAST.move, y = (f.y - f.y0) * FAST.move;
+    // A drag cannot lose the garden. At the limit, the part of the drag that still fits slides along.
+    if (!this.slide(x, y) && x && y) this.slide(x, 0) || this.slide(0, y);
+  }
+
+  // Move the view by a drag in pixels. Returns false, and moves nothing, when the garden would leave the screen.
+  slide(x, y) {
+    const c = this.controls[this.current === this.persp ? 'persp' : 'ortho'], camera = c.object, was = [c.target.clone(), camera.position.clone()];
+    const all = this.focus('plan'), before = this.sees(c, all);
+    c.pan(x, y);
+    // From a low angle, the ground moves less than the finger on the screen. The view goes up or down for the rest, so a
+    // drag also reaches the tops of the plants.
+    if (camera.isPerspectiveCamera) {
+      const low = Math.cos(c.getPolarAngle()), perPx = (2 * c.getDistance() * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))) / c.domElement.clientHeight;
+      const high = Math.max(all.high_in ?? 0, c.target.y), to = THREE.MathUtils.clamp(c.target.y + (y * perPx * (1 - low)) / Math.sqrt(1 - low * low), 0, high);
+      camera.position.y += to - c.target.y;
+      c.target.y = to;
+    }
+    const after = this.sees(c, all);
+    // A turn can hide the garden. Then a drag toward it is good.
+    if (after === 0 || after < before) return true;
+    c.target.copy(was[0]);
+    camera.position.copy(was[1]);
+    c.update();
+    return false;
+  }
+
+  // 0 when the garden is near and on the screen, or when the view looks at a point in it. If not, how far away that point is.
+  sees(c, all) {
+    const at = this.site.worldToLocal(c.target.clone()), out = (v, a, b) => Math.max(a * FT - v, 0, v - b * FT);
+    const far = Math.hypot(out(at.x, all.x0_ft, all.x1_ft), out(at.z, all.z0_ft, all.z1_ft));
+    if (!far) return 0;
+    if (far > ROOM_FT * FT) return far; // here the garden is only a dot at the horizon
+    const { h, bottom } = this.free(), low = -1 + (2 * bottom) / h + 0.12, v = new THREE.Vector3();
+    c.object.updateMatrixWorld();
+    for (const m of this.marks()) {
+      this.site.localToWorld(v.set(m.x_ft * FT, m.y_in, m.z_ft * FT)).project(c.object);
+      if (Math.abs(v.x) < 0.8 && v.y > low && v.y < 0.85 && Math.abs(v.z) < 1) return 0;
+    }
+    return far;
   }
 
   // A twist turns the view. So do two fingers that move the same way: to the side it turns, up or down it tilts.
@@ -166,15 +200,5 @@ export class Cameras {
     this.ortho.updateProjectionMatrix();
   }
 
-  update() {
-    for (const c of Object.values(this.controls)) {
-      if (!c.enabled) continue;
-      if (this.limit) {
-        const at = this.site.worldToLocal(c.target.clone()), back = this.site.localToWorld(this.limit.clampPoint(at, new THREE.Vector3())).sub(c.target);
-        c.target.add(back);
-        c.object.position.add(back);
-      }
-      c.update();
-    }
-  }
+  update() { for (const c of Object.values(this.controls)) if (c.enabled) c.update(); }
 }
