@@ -7,7 +7,7 @@ import * as THREE from 'three';
 import { makeRng } from '../parts.js';
 import { plantCalendar, plantState } from '../season.js';
 import { mergeByMaterial, disposeMerged } from './merge.js';
-import { sizeAt, supportOf } from '../footprint.js';
+import { sizeAt, supportOf, reachOf } from '../footprint.js';
 import { habitOf, stepOf, STEPS } from '../habit.js';
 
 const CELL = 72; // Chunk size, inches: about 12 plants at usual garden spacing.
@@ -94,8 +94,14 @@ export class PlantField {
   }
 
   place(s) {
-    s.group.position.set(s.x, this.soilAt(s.x, s.z), s.z);
-    s.group.rotation.y = s.yaw;
+    const g = s.group, r = s.reach;
+    g.position.set(s.x, this.soilAt(s.x, s.z), s.z);
+    g.rotation.y = s.yaw;
+    if (!r) return;
+    // The lean is a slant of the whole plant: each part moves sideways by its height, so the base stays on its spot.
+    g.matrixAutoUpdate = false;
+    g.matrix.makeRotationY(s.yaw).scale(new THREE.Vector3(r.thin, r.tall, r.thin));
+    g.matrix.premultiply(new THREE.Matrix4().set(1, r.x, 0, 0, 0, 1, 0, 0, 0, r.z, 1, 0, 0, 0, 0, 1)).setPosition(g.position);
   }
 
   // Whether plants die at the end of their life (see lifeYears in season.js), and what crowding does to them (see growth.js).
@@ -112,7 +118,7 @@ export class PlantField {
   }
   vigorOf(s, year) { return s.vigor?.[year] ?? s.vigor?.at(-1) ?? 1; }
 
-  // How well its neighbors hold up each plant, in a year of the garden. The plants touch their neighbors in the same way for the whole year.
+  // How well its neighbors hold up each plant, and how it reaches for the light, in a year of the garden. The plants touch their neighbors in the same way for the whole year.
   // Last year's stems keep last year's form until the new shoots come up.
   leanOnNeighbors(year) {
     const all = [...this.spots].filter((s) => this.sizes[s.plant] && this.lives(s, year)), cells = new Map(), CELL_IN = 60;
@@ -123,7 +129,7 @@ export class PlantField {
     for (const o of with_) {
       const near = [];
       for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (const q of cells.get(at(o.x + i * CELL_IN, o.z + j * CELL_IN)) ?? []) if (q !== o) near.push({ size: q.size, x: q.x - o.x, z: q.z - o.z });
-      steps.set(o.s, stepOf(supportOf(o.size, near)));
+      steps.set(o.s, { support: stepOf(supportOf(o.size, near)), ...(o.s.sp.P.season.age_limit ? {} : { reach: reachOf(o.size, near) }) });
     }
     return steps;
   }
@@ -141,7 +147,7 @@ export class PlantField {
     if (key === this.settled) return;
     this.settled = key;
     const now = this.leanOnNeighbors(this.age), before = this.age > 1 ? this.leanOnNeighbors(this.age - 1) : now;
-    for (const s of this.spots) s.support = [before.get(s) ?? now.get(s) ?? STEPS / 2, now.get(s) ?? before.get(s) ?? STEPS / 2];
+    for (const s of this.spots) s.form = [before.get(s) ?? now.get(s) ?? {}, now.get(s) ?? before.get(s) ?? {}];
   }
 
   check(s) {
@@ -150,7 +156,7 @@ export class PlantField {
     const v = this.vigorOf(s, this.age), old = this.vigorOf(s, this.age - 1), fifth = (x) => round(x, 0.05);
     if (v < 0.95) Object.assign(st, { maturity: fifth(st.maturity * v), bloomYear: st.bloomYear && Math.max(1, Math.round(st.bloomYear * v)) });
     if (old < 0.95) Object.assign(st, { lastMaturity: fifth(st.lastMaturity * old), oldBloomYear: st.oldBloomYear && Math.max(1, Math.round(st.oldBloomYear * old)) });
-    if (s.support) st.support = s.support[this.day < s.cal.emerge ? 0 : 1];
+    if (s.form) Object.assign(st, s.form[this.day < s.cal.emerge ? 0 : 1]);
     const key = JSON.stringify(st);
     if (key === s.key) { this.pending.delete(s); s.since = null; return; }
     s.next = st;
@@ -166,6 +172,7 @@ export class PlantField {
       const holder = new THREE.Group();
       holder.add(s.sp.mod.buildPlant(habitOf(s.sp.P, s.next.support ?? STEPS / 2), s.sp.plant, s.seed, s.sp.looks, s.next).root);
       s.group = mergeByMaterial(holder);
+      s.reach = s.next.reach;
       this.place(s);
     }
     s.key = s.nextKey;

@@ -50,3 +50,18 @@ export function supportOf(size, others) {
   }
   return held.reduce((a, b) => a + b, 0) / SIDES;
 }
+
+// How a plant reaches for the light among taller neighbors (an estimate): it leans to the open side and grows a little taller and thinner.
+// Returns { x, z, tall, thin }. x, z: how far the plant leans, as a share of the height. All around in the shade, it leans nowhere and only gets taller.
+const LEAN = 0.2, TALLER = 0.12;
+export function reachOf(size, others) {
+  let x = 0, z = 0, shade = 0;
+  for (const o of others) {
+    const d = Math.hypot(o.x, o.z), dark = smooth(1, 1.6, o.size.high / size.high) * overlap(size.wide, o.size.wide, d) * o.size.cover;
+    if (!dark) continue;
+    shade += dark;
+    if (d) { x -= (dark * o.x) / d; z -= (dark * o.z) / d; }
+  }
+  const far = Math.hypot(x, z), lean = far ? (LEAN * smooth(0, 0.8, far)) / far : 0, more = TALLER * smooth(0.1, 1, shade), step = (v) => Math.round(v * 50) / 50 || 0;
+  return { x: step(x * lean), z: step(z * lean), tall: 1 + step(more), thin: 1 - step(more / 2) };
+}
