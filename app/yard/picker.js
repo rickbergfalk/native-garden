@@ -289,10 +289,7 @@ export class Picker {
     this.stage = el('div', { className: 'stage' }, this.view.dom);
     this.now = el('span', { className: 'now' });
     this.scale = el('span', { className: 'scale' });
-    // Each plant grows from a random number. The button is on the picture, so that the change shows where the user looks.
-    const shuffle = button('Shuffle', () => { this.currentModel.setSeed(this.currentModel.seed + 1); this.reload(true); }, { className: 'shuffle', title: 'Grow another random plant of this species', ariaLabel: 'Shuffle: grow another random plant of this species' });
-    shuffle.insertAdjacentHTML('afterbegin', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3c5 0 7 10 12 10h3M3 17h3c2 0 3.5-1.6 4.8-3.6M13.5 9.8C14.8 8.2 16.2 7 18 7h3M18 4l3 3-3 3M18 14l3 3-3 3"/></svg>');
-    this.stage.append(this.now, this.scale, shuffle);
+    this.stage.append(this.now, this.scale);
     this.years = el('div', { className: 'years' });
     this.band = el('canvas', { width: 365, height: 1, className: 'band' });
     this.slider = el('input', { type: 'range', min: 0, max: 364, step: 1, ariaLabel: 'Day of the year', oninput: () => { this.setPlaying(false); this.setTime(this.year, Number(this.slider.value)); } });
@@ -331,13 +328,11 @@ export class Picker {
     this.detail.querySelector('.below').scrollTop = 0;
   }
 
-  // After a change of the plant, its sizes or its seed. keep: stay at the same day and year.
+  // After a change of the plant or its sizes. Each species always shows the same plant (the seed in preview.js). keep: stay at the same day and year.
   reload(keep = this.currentModel?.sp.id === this.current.id) {
-    const seed = keep ? this.currentModel.seed : null;
     const m = this.currentModel = this.model(this.current, this.choice().sizes);
     m.dieOff = this.choice().lives !== 'return';
     for (const { key, box } of this.choices) box.value = this.choice()[key];
-    if (seed && m.seed !== seed) m.setSeed(seed);
     this.shownState = null;
     this.years.replaceChildren(...Array.from({ length: Math.max(6, m.fullYear) }, (_, i) => button(String(i + 1), () => this.setTime(i + 1, this.day), { title: `Year ${i + 1}` })));
     this.view.aim(m, m.full, { ruler: true });
