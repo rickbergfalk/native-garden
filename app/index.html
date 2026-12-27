@@ -59,18 +59,11 @@
   #editor button.active { background: #2f5d3a; color: #fff; }
   #editor button.active .muted { color: #dfe; }
   .dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
-  #garden .row { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0; }
-  #garden select, #garden input { width: 100%; box-sizing: border-box; }
-  #garden .state { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
-  #garden .main { font-weight: 600; }
-  #garden .fresh { display: block; width: 100%; margin: 4px 0 8px; font-weight: 600; }
-  #garden .error { color: #a33; }
-  #garden .note { margin: 4px 0; }
-  #garden .note:empty { display: none; }
+  #garden button { margin: 2px 2px 6px 0; }
   #shared { position: fixed; left: 50%; top: 52px; transform: translateX(-50%); z-index: 2; display: flex; align-items: center; gap: 8px; width: max-content; max-width: calc(100vw - 24px); box-sizing: border-box; background: #fffffff2; padding: 8px 8px 8px 14px; border-radius: 12px; box-shadow: 0 2px 10px #0004; font-size: 14px; }
   #shared button { flex: none; min-height: 40px; border: 0; border-radius: 8px; padding: 8px 12px; background: #2f5d3a; color: #fff; font: 600 14px system-ui, sans-serif; cursor: pointer; }
   #shared #notNow { background: none; color: #5f695f; padding: 8px; }
-  body.render #shared, body.editing #shared { display: none; }
+  body.render #shared, body.editing #shared:not(.always) { display: none; }
   #strip { position: fixed; left: 10px; bottom: 10px; background: #fffe; padding: 6px 9px 8px; border-radius: 6px; box-shadow: 0 1px 4px #0003; font-size: 11px; max-height: 38vh; overflow-y: auto; }
   #strip .grid { display: grid; clear: both; min-width: max-content; --names: 128px; grid-template-columns: var(--names) repeat(36, 9px); position: relative; }
   #strip .month { grid-column: span 3; text-align: center; color: #666; }
@@ -90,7 +83,7 @@
   #editor .bar { display: flex; align-items: center; gap: 4px; }
   #editor .bar { flex-wrap: wrap; }
   #editor .bar h3 { flex: 1 0 100%; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  #dock, #closeMenu, body.editing #season { display: none; }
+  #dock, .onphone, body.editing #season { display: none; }
   [hidden] { display: none !important; }
 
   /* The bar at the bottom: on a phone always, on a computer only while the season plays. */
@@ -119,7 +112,7 @@
   #dock svg { width: 23px; height: 23px; fill: none; stroke: #2f5d3a; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   #dock .playing { display: none; }
   /* Season play: the garden, the bar, and nothing else. A tap on a plant still shows its name. */
-  body.playing :is(#panel, #left, #strip, #label, #grid, #look, #shared, #perf), body.playing #dock .tabs { display: none !important; }
+  body.playing :is(#panel, #left, #strip, #label, #grid, #shared, #perf), body.playing #dock .tabs { display: none !important; }
   body.playing #dock { display: block; max-width: 660px; margin-inline: auto; }
   body.playing #dock .playing { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 0; }
   #dock .speeds { display: flex; background: #ebece0; border-radius: 11px; }
@@ -147,18 +140,19 @@
   @keyframes breathe { from { opacity: 0.45; } }
   body.render #loading, body.render #dock { display: none; }
 
-  #gardens { width: min(680px, calc(100vw - 24px)); max-height: min(860px, calc(100dvh - 24px)); box-sizing: border-box; border: 0; border-radius: 18px; padding: 0 18px 18px; color: #26302a; background: #fbfaf5; box-shadow: 0 10px 50px #0006; font: 15px/1.4 system-ui, sans-serif; overscroll-behavior: contain; }
-  #gardens::backdrop { background: #1c262073; }
-  #gardens .top { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; margin: 0 -18px; padding: 14px 18px 10px; background: #fbfaf5; }
-  #gardens h2 { margin: 20px 0 10px; font-size: 19px; color: #2f5d3a; }
-  #gardens .top h2 { margin: 0; font-size: 22px; }
-  #gardens .muted { font-size: 13px; color: #5f695f; }
-  #gardens .note { margin: 0 0 10px; padding: 8px 12px; border-radius: 10px; background: #e3ecd9; }
-  #gardens .note:empty { display: none; }
-  #gardens button, #gardens input { min-height: 40px; box-sizing: border-box; padding: 5px 12px; font: 15px system-ui, sans-serif; color: inherit; background: #fff; border: 1px solid #c8cbbd; border-radius: 10px; }
-  #gardens button { cursor: pointer; }
-  #gardens button.main { background: #2f5d3a; border-color: #2f5d3a; color: #fff; font-weight: 600; }
-  #gardens .do { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .sheet { width: min(680px, calc(100vw - 24px)); max-height: min(860px, calc(100dvh - 24px)); box-sizing: border-box; border: 0; border-radius: 18px; padding: 0 18px 18px; color: #26302a; background: #fbfaf5; box-shadow: 0 10px 50px #0006; font: 15px/1.4 system-ui, sans-serif; overscroll-behavior: contain; }
+  .sheet::backdrop { background: #1c262073; }
+  .sheet .top { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; margin: 0 -18px; padding: 14px 18px 10px; background: #fbfaf5; }
+  .sheet h2 { margin: 20px 0 10px; font-size: 19px; color: #2f5d3a; }
+  .sheet .top h2 { margin: 0; font-size: 22px; }
+  .sheet .muted { font-size: 13px; color: #5f695f; }
+  .sheet .note { margin: 0 0 10px; padding: 8px 12px; border-radius: 10px; background: #e3ecd9; }
+  .sheet .note:empty { display: none; }
+  .sheet button, .sheet input { min-height: 40px; box-sizing: border-box; padding: 5px 12px; font: 15px system-ui, sans-serif; color: inherit; background: #fff; border: 1px solid #c8cbbd; border-radius: 10px; }
+  .sheet select { display: block; width: 100%; min-height: 44px; padding: 5px 10px; font: 16px system-ui, sans-serif; color: inherit; background: #fff; border: 1px solid #c8cbbd; border-radius: 10px; }
+  .sheet button { cursor: pointer; }
+  .sheet button.main { background: #2f5d3a; border-color: #2f5d3a; color: #fff; font-weight: 600; }
+  .sheet .do { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
   #gardens .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 12px; }
   #gardens .card { min-width: 0; overflow: hidden; background: #fff; border: 1px solid #d9dccd; border-radius: 14px; }
   #gardens .card.here { border-color: #2f5d3a; box-shadow: 0 0 0 1px #2f5d3a; }
@@ -168,13 +162,20 @@
   #gardens .go > span > * { display: block; font-size: 13px; color: #5f695f; overflow-wrap: anywhere; }
   #gardens .go b { font-size: 16px; color: #26302a; }
   #gardens .go .now { color: #2f5d3a; font-weight: 600; }
-  #gardens .note input { width: 100%; }
+  .sheet .note input { width: 100%; }
   #gardens .acts { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 10px 10px; }
   #gardens .acts button { flex: 1; padding: 5px 4px; font-size: 14px; }
-  #gardens .acts input { flex: 3; min-width: 0; font-size: 16px; }
   #gardens details { margin-top: 14px; }
   #gardens summary { padding: 8px 0; cursor: pointer; }
   #gardens .gone { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 0; }
+  #details { width: min(440px, calc(100vw - 24px)); }
+  #details label { display: block; margin: 0 0 14px; font-weight: 600; }
+  #details label :is(input, select) { display: block; width: 100%; min-height: 44px; margin-top: 5px; font-size: 16px; font-weight: 400; }
+  #details small { display: block; margin-top: 4px; font-size: 13px; font-weight: 400; color: #5f695f; }
+  #details p { margin: 0 0 14px; }
+  #details .do button { flex: 1 0 auto; }
+  #details .wide { width: 100%; }
+  #details .note { margin: 12px 0 0; }
   #welcome { width: min(400px, calc(100vw - 32px)); box-sizing: border-box; border: 0; border-radius: 18px; padding: 22px 20px 12px; color: #26302a; background: #fbfaf5; box-shadow: 0 10px 50px #0006; }
   #welcome::backdrop { background: #1c262059; }
   #welcome h1 { margin: 0 0 6px; font-size: 25px; letter-spacing: -0.01em; color: #2f5d3a; }
@@ -195,30 +196,32 @@
     button, select, input { touch-action: manipulation; }
     /* Text smaller than 16px in a field makes an iPhone zoom in. */
     select, input { font-size: 16px !important; }
-    #label { left: calc(12px + env(safe-area-inset-left)); top: calc(10px + env(safe-area-inset-top)); max-width: 70vw; padding: 5px 11px; border-radius: 9px; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;  }
+    #label { left: calc(12px + env(safe-area-inset-left)); top: calc(10px + env(safe-area-inset-top)); max-width: 70vw; padding: 9px 13px; border-radius: 11px; box-shadow: 0 1px 5px #0003; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+    #label::after { content: ' ›'; color: #2f5d3a; }
     body.editing #label { pointer-events: none; }
+    body.editing #label::after { content: none; }
     #perf, .indock { display: none !important; }
 
     #dock { display: block; }
     body.editing #dock { display: none; }
-    #look { position: fixed; left: 12px; bottom: calc(var(--dock, 190px) + 10px); background: #fbfaf5; border-radius: 14px; box-shadow: 0 2px 14px #0004; overflow: hidden; z-index: 2; }
-    #look button { display: block; width: 100%; padding: 14px 18px; border: 0; border-bottom: 1px solid #e6e6da; background: none; text-align: left; font: 16px system-ui, sans-serif; color: #26302a; }
-    #grid { left: calc(12px + env(safe-area-inset-left)); top: calc(48px + env(safe-area-inset-top)); bottom: auto; transform: none; min-height: 36px; border-radius: 9px; }
+    #grid { left: calc(12px + env(safe-area-inset-left)); top: calc(58px + env(safe-area-inset-top)); bottom: auto; transform: none; min-height: 36px; border-radius: 9px; }
     #name { bottom: calc(var(--dock, 190px) + 10px); width: max-content; }
     body.editing #name { display: none; }
 
     #panel { display: none; inset: auto 0 0; width: auto; max-height: 82dvh; z-index: 3; padding: 14px calc(18px + env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) calc(18px + env(safe-area-inset-left)); border-radius: 18px 18px 0 0; background: #fbfaf5; box-shadow: 0 -4px 30px #0005; font-size: 16px; overscroll-behavior: contain; }
     body.menu #panel { display: block; }
-    #closeMenu { display: block; float: right; position: sticky; top: 0; z-index: 1; }
+    #panel .onphone { display: block; }
+    #panel .top { display: flex; position: sticky; top: -14px; z-index: 1; align-items: center; justify-content: space-between; margin: -14px -18px 0; padding: 12px 18px 8px; background: #fbfaf5; }
+    #panel .top b { font-size: 20px; color: #2f5d3a; }
+    #panel .views { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
+    #panel .views button { margin: 0; }
     #panel h3 { margin: 18px 0 8px; font-size: 17px; }
-    #garden h3 { margin-top: 8px; min-height: 38px; }
     #panel label { margin: 10px 0; }
     #panel button, #editor button { min-height: 42px; padding: 6px 13px; border: 1px solid #c8cbbd; border-radius: 10px; background: #fff; color: #26302a; font: 15px system-ui, sans-serif; }
     #panel select, #panel input:not([type]), #editor input, #panel input[type=text] { min-height: 44px; margin: 4px 0; padding: 4px 8px; border: 1px solid #c8cbbd; border-radius: 10px; background: #fff; color: #26302a; }
     #panel select { width: 100%; }
     #panel input[type=checkbox] { width: 22px; height: 22px; vertical-align: -5px; accent-color: #2f5d3a; }
     #panel input[type=range] { height: 40px; accent-color: #2f5d3a; }
-    #garden .row { gap: 7px; margin: 8px 0; }
     .muted { font-size: 13px; }
 
     #left { inset: auto 0 0; width: auto; max-height: none; }
@@ -230,7 +233,6 @@
     #editor .bar h3 { flex: 1; }
     #editor h3 { font-size: 16px; }
     #editor button.active { background: #2f5d3a; border-color: #2f5d3a; color: #fff; }
-    #garden button.main { background: #e3ecd9; border-color: #9db58d; }
     #editor button.main { background: #e3ecd9; border-color: #9db58d; }
     #editor > button { margin: 3px 5px 3px 0; }
     #editor > input { display: block; width: 100%; box-sizing: border-box; }
@@ -286,29 +288,27 @@
 <div id="strip"></div>
 <div id="perf"></div>
 <div id="name" hidden></div>
-<div id="look" hidden></div>
 <div id="shared" hidden><span id="sharedText">A shared garden. Save a copy to keep it and change it.</span><button id="keep">Save a copy</button><button id="notNow" aria-label="Close">✕</button></div>
 <div id="dock"></div>
 <div id="loading"><div><b>Loading…</b></div></div>
 <div id="panel">
-  <button id="closeMenu">Close</button>
+  <div class="top onphone"><b>View</b><button id="closeMenu">Close</button></div>
   <button id="guide" class="indock">Plant guide</button>
-  <div id="garden"></div>
+  <div id="garden" class="indock"></div>
   <label class="indock">Year <select id="age"><option value="1">Year 1 (planted from seed)</option><option value="2">Year 2</option><option value="3">Year 3</option><option value="4">Year 4</option><option value="5">Year 5</option><option value="6">Year 6</option><option value="7">Year 7</option><option value="8">Year 8</option></select></label>
   <label class="indock">Week of <b id="dateText"></b> <span class="muted">(moves the sun and the plants' stage)</span>
     <input id="week" type="range" min="0" max="52" step="1"></label>
   <button id="season" class="indock">Play the season</button>
+  <h3 class="indock">View</h3>
+  <div class="views" id="views"></div>
   <h3>How plants look and live</h3>
   <label>Sizes <select id="sizes"></select></label>
   <label>Annuals and short-lived plants <select id="lives"></select></label>
   <p class="muted" id="lost"></p>
 
-  <h3 class="indock">View</h3>
-  <div class="views indock" id="views"></div>
   <h3>Sun</h3>
   <label><input id="sunmap" type="checkbox"> Hours of direct sun on the ground</label>
   <div id="beds"></div>
-  <p class="muted" id="notes"></p>
 </div>
 <script>
 // If the garden cannot start, say so in place of "loading".

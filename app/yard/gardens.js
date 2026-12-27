@@ -2,8 +2,7 @@
 import { emptyGarden, parseGarden } from '../garden.js';
 import { outlineOf } from '../shape.js';
 import { stateName } from '../states.js';
-import { Click, touch } from '../phone.js';
-import { shareGarden } from '../share.js';
+import { Click, isPhone } from '../phone.js';
 
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
 const count = (n, one) => `${n}\u00a0${one}${n === 1 ? '' : 's'}`;
@@ -36,24 +35,24 @@ export function drawPlan(canvas, g, index) {
 }
 
 export class Gardens {
-  // now: the address part of the garden on show. does: { open(query), fresh(), rename(name) (the garden on show) }.
+  // now: the address part of the garden on show. does: { open(query), fresh() }.
   constructor({ store, index, siteInfo, savedId, now, load, does }) {
-    Object.assign(this, { store, index, siteInfo, savedId, now, load, does, known: Object.keys(index), renames: null, deleted: null });
+    Object.assign(this, { store, index, siteInfo, savedId, now, load, does, known: Object.keys(index), deleted: null });
     this.list = el('div', { className: 'cards' });
     this.mine = el('h2', { textContent: 'My gardens' });
     this.note = el('p', { className: 'note', role: 'status' });
     this.old = el('details', {});
     this.examples = el('div', { className: 'cards' });
     const file = el('input', { type: 'file', accept: '.json,application/json', hidden: true, onchange: () => this.importFile(file) });
-    this.box = el('dialog', { id: 'gardens', ariaLabel: 'My gardens' },
+    this.box = el('dialog', { id: 'gardens', className: 'sheet', ariaLabel: 'My gardens' },
       el('div', { className: 'top' }, this.mine, el('button', { textContent: 'Close', onclick: () => this.box.close() })),
       this.note,
       el('div', { className: 'do' }, el('button', { className: 'main', textContent: 'Start a new garden', onclick: () => { this.box.close(); this.does.fresh(); } }), el('button', { textContent: 'Import a file', onclick: () => file.click() }), file),
       this.list, this.old,
-      el('p', { className: 'muted', textContent: 'Your gardens are saved only in this browser, on this device. "Share" makes a link that holds the garden: a person who opens it gets their own copy. "Export" makes a file that you can keep.' }),
+      el('p', { className: 'muted', textContent: `Your gardens are saved only in this browser, on this device. To share one or to keep it as a file, open it, then ${isPhone() ? 'tap its name' : 'choose "Garden details"'}.` }),
       el('h2', { textContent: 'Examples' }), this.examples);
     // The garden on show can be deleted here. Then the page needs another one.
-    this.box.addEventListener('close', () => { this.renames = null; if (this.savedId && !this.store.get(this.savedId)) this.does.open(''); });
+    this.box.addEventListener('close', () => { if (this.savedId && !this.store.get(this.savedId)) this.does.open(''); });
     this.box.addEventListener('click', (e) => { if (e.target === this.box) this.box.close(); });
     document.body.append(this.box);
   }
@@ -91,13 +90,7 @@ export class Gardens {
     const card = el('div', { className: here ? 'card here' : 'card' },
       el('button', { className: 'go', title: 'Open this garden', onclick: () => (here ? this.box.close() : this.does.open(link(id))) }, this.picture(g),
         el('span', {}, title, el('span', { textContent: facts }), el('span', { textContent: changed ? `Changed ${when(changed)}` : 'No date: saved before dates were kept' }), ...(here ? [el('span', { className: 'now', textContent: 'On show now' })] : []))));
-    if (this.renames === id) {
-      const input = el('input', { value: g.name, ariaLabel: 'Garden name', maxLength: 80 });
-      const save = () => { const n = input.value.trim(); if (!n) return; this.renames = null; this.rename(id, n); };
-      input.onkeydown = (e) => { if (e.key === 'Enter') save(); if (e.key === 'Escape') { e.preventDefault(); this.renames = null; this.draw(); } };
-      card.append(el('div', { className: 'acts' }, input, el('button', { className: 'main', textContent: 'Save', onclick: save })));
-      queueMicrotask(() => input.select());
-    } else card.append(el('div', { className: 'acts' }, act('Share', async () => { this.deleted = null; this.draw(await shareGarden(g, touch)); this.box.scrollTop = 0; }), act('Rename', () => { this.renames = id; this.deleted = null; this.draw(); }), act('Copy', () => this.try(() => { this.store.add({ ...g, name: this.store.newName(`${g.name} (copy)`) }); this.draw(`Made a copy of "${g.name}".`); })), act('Export', () => exportFile(g)), act('Delete', () => this.remove(id))));
+    card.append(el('div', { className: 'acts' }, act('Copy', () => this.try(() => { this.store.add({ ...g, name: this.store.newName(`${g.name} (copy)`) }); this.draw(`Made a copy of "${g.name}".`); })), act('Delete', () => this.remove(id))));
     return card;
   }
 
@@ -110,13 +103,6 @@ export class Gardens {
   }
 
   try(act) { this.deleted = null; try { act(); } catch (e) { this.draw(`Not saved: ${e.message}`); } }
-
-  rename(id, name) {
-    this.try(() => {
-      if (id === this.savedId) this.does.rename(name); else this.store.put(id, { ...this.store.get(id), name });
-      this.draw();
-    });
-  }
 
   remove(id) {
     const { name } = this.store.get(id);

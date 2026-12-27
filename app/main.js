@@ -1,7 +1,7 @@
 // The yard page: loads a garden and its place, puts them in the scene, and runs the panel and the clock.
 // The parts are in yard/: site (ground and house), planting (random fill), field (the plants and
-// their rebuilds), sunlight (hours of direct sun), cameras, editor, menu (the garden list) and
-// strip (the year of color). On a phone, dock is the bar at the bottom.
+// their rebuilds), sunlight (hours of direct sun), cameras, editor, details (one garden),
+// gardens (all gardens) and strip (the year of color). On a phone, dock is the bar at the bottom.
 import * as THREE from 'three';
 import { loadJson as getJson } from './load.js';
 import { loadSpecies } from './species.js';
@@ -18,7 +18,7 @@ import { Editor } from './yard/editor.js';
 import { Grid } from './yard/grid.js';
 import { Gardens } from './yard/gardens.js';
 import { Picker } from './yard/picker.js';
-import { gardenMenu } from './yard/menu.js';
+import { Details } from './yard/details.js';
 import { ColorStrip } from './yard/strip.js';
 import { Dock, bestDay } from './yard/dock.js';
 import { welcome, isFirstVisit } from './yard/welcome.js';
@@ -292,7 +292,6 @@ for (const [key, options] of Object.entries(CHOICES)) {
   $(key).onchange = () => { saveView(localStorage, key, $(key).value); applyView({ ...state, [key]: $(key).value }); };
 }
 $('age').value = state.age;
-$('notes').textContent = (!editable && G.note) || ''; // what an example garden shows
 // The size and lifespan choices, from this panel or from the plant guide.
 function applyView({ sizes, lives }) {
   if (sizes !== state.sizes) field.setSizes(sizes);
@@ -343,7 +342,6 @@ function setPlay(on) {
 function openPlay() {
   showMenu(false);
   hideName();
-  $('look').hidden = true;
   document.body.classList.add('playing');
   setPlay(true);
 }
@@ -376,17 +374,16 @@ const dock = new Dock($('dock'), {
   does: {
     day: goToDay, play: () => (seasonPlaying ? setPlay(false) : openPlay()), close: closePlay,
     year: (n) => { addYearOption(n); $('age').value = n; $('age').onchange(); },
-    view: () => { showMenu(false); hideName(); $('look').hidden = !$('look').hidden; },
+    view: () => { hideName(); showMenu(!document.body.classList.contains('menu')); },
     plants: () => $('guide').click(),
-    edit: () => (editable ? menu.setEdit(true) : menu.copy()),
-    menu: () => { $('look').hidden = true; showMenu(!document.body.classList.contains('menu')); },
+    edit: () => (editable ? setEdit(true) : copy()),
   },
 });
-// The views to choose from: under "View" on a phone, in the panel on a computer.
+// The views to choose from.
 const LOOK = { garden: 'Stand at the garden', sidewalk: 'From the sidewalk', street: 'From the street', orbit: 'The whole garden', plan: 'From above' };
-const lookButtons = () => Object.entries(LOOK).filter(([k]) => cameras.views.includes(k)).map(([k, t]) => Object.assign(document.createElement('button'), { textContent: t, onclick: () => { $('look').hidden = true; setCamera(k); } }));
-$('views').replaceChildren(...lookButtons());
-$('look').replaceChildren(...lookButtons(), Object.assign(document.createElement('button'), { textContent: 'Year of color, plant by plant', onclick: () => { $('look').hidden = true; $('strip').querySelector('.fold')?.click(); } }));
+const newButton = (textContent, onclick) => Object.assign(document.createElement('button'), { textContent, onclick });
+$('views').replaceChildren(...Object.entries(LOOK).filter(([k]) => cameras.views.includes(k)).map(([k, t]) => newButton(t, () => { showMenu(false); setCamera(k); })),
+  Object.assign(newButton('Year of color', () => { showMenu(false); $('strip').querySelector('.fold')?.click(); }), { className: 'onphone' }));
 
 updatePlants();
 for (const p of scenePlants) spots.set(p.seed, field.add(p));
@@ -415,11 +412,11 @@ function changed(done) {
   showStrip();
   if (!seasonPlaying) refreshSunMap();
 }
-let asksToKeep = false;
+let asksToKeep = false, saveFailed = false;
 function save() {
   // Ask the browser to keep the gardens. Safari can still clear a page that nobody opens for a week (see docs/hosting-plan.md).
   if (!asksToKeep) { asksToKeep = true; navigator.storage?.persist?.().catch(() => {}); }
-  try { store.put(savedId, G); lastSaved = JSON.stringify(store.get(savedId)); menu.message(''); } catch (e) { menu.message(`Not saved: ${e.message}`); }
+  try { store.put(savedId, G); lastSaved = JSON.stringify(store.get(savedId)); if (saveFailed) say(''); saveFailed = false; } catch (e) { saveFailed = true; say(`Not saved: ${e.message}`, true); }
 }
 function jump(g) {
   if (!g) return;
@@ -444,8 +441,8 @@ async function takeNewer() {
     show(g);
     history.save(G);
     home.state = G.state ?? home.state;
-    menu.showState(); menu.draw(); nameTab(); updateLabel(); editor.onMarks?.();
-  } catch (e) { menu.message(e.message); }
+    showGardenName(); editor.onMarks?.();
+  } catch (e) { say(e.message, true); }
 }
 addEventListener('storage', takeNewer);
 addEventListener('focus', takeNewer);
@@ -456,7 +453,7 @@ function setHome(change) {
   saveState(localStorage, home);
   if (!('state' in change)) return;
   if (editable) { G.state = home.state || undefined; save(); }
-  placeSun(); applySun(); refreshSunMap(); menu.showState();
+  placeSun(); applySun(); refreshSunMap();
 }
 const picker = new Picker({ index, home: () => home, onHome: setHome, choice: () => state, onChoice: (key, value) => { saveView(localStorage, key, value); applyView({ ...state, [key]: value }); } });
 const pick = (options) => { if (seasonPlaying) setPlay(false); return picker.open(options); };
@@ -465,44 +462,65 @@ const editor = new Editor({
   site, cameras, dom: renderer.domElement, panel: $('editor'), index, ensure, pick, changed,
   // The sun of the growing season, not of the date on show.
   bedSun: (b) => sunMap.bedSun(b, ['05-15', '07-01', '08-15'].map((d) => `${YEAR}-${d}`)),
-  dataOf: (id) => species[id]?.plant, garden: () => G, undo: () => jump(history.undo()), redo: () => jump(history.redo()), finish: () => menu.setEdit(false),
+  dataOf: (id) => species[id]?.plant, garden: () => G, undo: () => jump(history.undo()), redo: () => jump(history.redo()), finish: () => setEdit(false),
 });
 const grid = new Grid(site, cameras, $('grid'));
 let startedEmpty = false;
 const openGarden = (query) => { location.assign(query ? `?${query}` : location.pathname); };
-const nameTab = () => { if (!render) document.title = `${G.name} · Native garden`; }; // a browser tab with the garden's name is easy to find
 const gardens = new Gardens({
   store, index, siteInfo, savedId, load: getJson, now: savedId || shared !== null ? '' : asked.get('garden') ? `garden=${asked.get('garden')}` : `yard=${asked.get('yard')}`,
-  does: { open: openGarden, fresh: () => { showMenu(true); menu.newGarden(); }, rename: (name) => { G.name = name; changed(true); editor.refresh(); nameTab(); menu.draw(); updateLabel(); } },
+  does: { open: openGarden, fresh: () => details.fresh() },
 });
 const showGardens = (message) => { if (seasonPlaying) setPlay(false); showMenu(false); gardens.open(message); };
-$('label').onclick = () => { if (isPhone() && !editor.on) showGardens(); };
-const menu = gardenMenu($('garden'), {
-  G: () => G, editable, store, siteInfo, open: openGarden, gardens: () => showGardens(), share: (g) => shareGarden(g, touch), state: () => home.state, setState: (code) => setHome({ state: code }),
-  edit: (on) => {
-    showMenu(false);
-    hideName();
-    $('look').hidden = true;
-    document.body.classList.toggle('editing', on);
-    // A new garden starts at its empty bed, so that the next step shows.
-    if (on) startedEmpty = !G.plants.length;
-    if (startedEmpty && on) { if (G.beds.length) editor.bed = 0; else editor.tool = 'bed'; } // empty land starts with a bed to draw
-    editor.setOn(on);
-    grid.editing = on;
-    if (on) setCamera('plan');
-    else {
-      if (cameras.kind === 'plan') setCamera('garden');
-      const day = startedEmpty ? bestDay(rows) : null;
-      if (day != null) goToDay(day, true); // the first look at a new garden: its best day
-    }
+const addGarden = (g, more = '') => openGarden(`saved=${encodeURIComponent(store.add(g))}${more}`);
+function copy() {
+  try { addGarden({ ...G, name: store.newName(`My ${G.name.toLowerCase()}`) }, '&edit=1'); } catch (e) { say(`Not saved: ${e.message}`); }
+}
+// The garden's name leads to its details.
+const details = new Details({
+  garden: () => G, editable, store, siteInfo, state: () => home.state,
+  does: {
+    rename: (name) => { G.name = name; changed(true); editor.refresh(); showGardenName(); },
+    state: (code) => setHome({ state: code }), share: () => shareGarden(G, touch), copy, gardens: () => showGardens(),
+    remove: () => { showGardens(); gardens.remove(savedId); }, create: (g) => addGarden(g, '&edit=1'),
   },
 });
-nameTab();
-if (loadError) menu.message(loadError);
+const showDetails = () => { if (seasonPlaying) setPlay(false); showMenu(false); details.open(); };
+$('label').onclick = () => { if (isPhone() && !editor.on) showDetails(); };
+function showGardenName() {
+  if (!render) document.title = `${G.name} · Native garden`; // a browser tab with the garden's name is easy to find
+  $('garden').replaceChildren(Object.assign(document.createElement('h3'), { textContent: G.name }),
+    newButton(editor.on ? 'Done' : editable ? 'Edit' : 'Edit a copy', () => (editable ? setEdit(!editor.on) : copy())), newButton('Garden details', showDetails), newButton('My gardens', () => showGardens()));
+  updateLabel();
+}
+function setEdit(on) {
+  showMenu(false);
+  hideName();
+  document.body.classList.toggle('editing', on);
+  // A new garden starts at its empty bed, so that the next step shows.
+  if (on) startedEmpty = !G.plants.length;
+  if (startedEmpty && on) { if (G.beds.length) editor.bed = 0; else editor.tool = 'bed'; } // empty land starts with a bed to draw
+  editor.setOn(on);
+  grid.editing = on;
+  showGardenName();
+  if (on) { setCamera('plan'); return; }
+  if (cameras.kind === 'plan') setCamera('garden');
+  const day = startedEmpty ? bestDay(rows) : null;
+  if (day != null) goToDay(day, true); // the first look at a new garden: its best day
+}
+showGardenName();
+// A message in the bar at the top. always: also over the editor.
+function say(text, always = false) {
+  $('sharedText').textContent = text;
+  $('keep').hidden = true;
+  $('shared').hidden = !text;
+  $('shared').classList.toggle('always', always);
+  $('notNow').onclick = () => { $('shared').hidden = true; };
+}
 // On a phone, the panel covers the garden, so it opens from the bar and closes with a button or a tap on the garden.
 function showMenu(on) { document.body.classList.toggle('menu', on); if (on) $('panel').scrollTop = 0; }
 $('closeMenu').onclick = () => showMenu(false);
-renderer.domElement.addEventListener('pointerdown', () => { showMenu(false); $('look').hidden = true; });
+renderer.domElement.addEventListener('pointerdown', () => showMenu(false));
 
 // A click on a plant shows its name. In the editor, a click selects the plant.
 let named = null;
@@ -529,11 +547,10 @@ renderer.domElement.addEventListener('pointerup', (e) => {
   }
   hideName();
 });
-if (loadError) showMenu(true);
 
 setCamera(q.get('cam') || 'garden', (q.get('az') || 'SE').toUpperCase());
 refreshSunMap();
-if (editable && q.get('edit') === '1') menu.setEdit(true);
+if (editable && q.get('edit') === '1') setEdit(true);
 if (render) {
   if (loadError) throw new Error(loadError);
   renderer.render(scene, cameras.current);
@@ -612,6 +629,7 @@ if (render) {
 function begin() {
   document.body.classList.add('ready');
   $('loading').remove();
+  if (loadError && !savedId && shared === null) say(loadError);
   if (loadError && (savedId || shared !== null)) { gardens.open(`${loadError} Your gardens are here:`); return; }
   if (shared !== null) {
     $('shared').hidden = false;
@@ -621,16 +639,13 @@ function begin() {
   }
   if (savedId && G.waiting) {
     const n = G.waiting.length;
-    $('sharedText').textContent = `${n} ${n === 1 ? 'plant' : 'plants'} in this garden cannot show now: this version of the app does not have ${n === 1 ? 'it' : 'them'}. The garden keeps ${n === 1 ? 'it' : 'them'}.`;
-    $('keep').hidden = true;
-    $('shared').hidden = false;
-    $('notNow').onclick = () => { $('shared').hidden = true; };
+    say(`${n} ${n === 1 ? 'plant' : 'plants'} in this garden cannot show now: this version of the app does not have ${n === 1 ? 'it' : 'them'}. The garden keeps ${n === 1 ? 'it' : 'them'}.`);
   }
   if (savedId || loadError || !isFirstVisit(localStorage)) return;
   welcome(localStorage, known.length, home.state, {
     state: (code) => setHome({ state: code }),
     season: () => { goToDay(91); openPlay(); },
-    garden: () => { showMenu(true); menu.newGarden(); },
+    garden: () => details.fresh(),
     plants: () => pick(),
   });
 }

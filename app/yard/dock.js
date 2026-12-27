@@ -8,14 +8,13 @@ const ICONS = {
   view: 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',
   plants: 'M12 21v-9M12 12c0-5 3-8 8-8 0 5-3 8-8 8zM12 15c0-4-3-6-7-6 0 4 3 6 7 6z',
   edit: 'M4 20l1-4L16 5l3 3L8 19l-4 1z',
-  menu: 'M4 7h16M4 12h16M4 17h16',
 };
 const icon = (d) => { const s = el('span', { className: 'icon' }); s.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`; return s; };
 
 const SPEEDS = [['Slow', 3], ['Normal', 7], ['Fast', 21]]; // days in a second
 
 export class Dock {
-  // does: { day(d), play(), close(), year(n), view(), plants(), edit(), menu() }. editText: the words on the edit button.
+  // does: { day(d), play(), close(), year(n), view(), plants(), edit() }. editText: the words on the edit button.
   constructor(root, { does, editText }) {
     Object.assign(this, { root, year: 1, speed: 7 });
     this.play = el('button', { className: 'play', onclick: does.play });
@@ -24,7 +23,7 @@ export class Dock {
     this.back = el('button', { textContent: '‹', ariaLabel: 'Year before', onclick: () => does.year(this.year - 1) });
     this.ribbon = el('canvas', { width: 720, height: 60 });
     this.slider = el('input', { type: 'range', min: 0, max: 364, step: 1, ariaLabel: 'Day of the year', oninput: () => does.day(Number(this.slider.value), false), onchange: () => does.day(Number(this.slider.value), true) });
-    this.tabs = Object.fromEntries([['view', 'View'], ['plants', 'Plants'], ['edit', editText], ['menu', 'Menu']].map(([k, t]) => [k, el('button', { onclick: does[k] }, icon(ICONS[k]), t)]));
+    this.tabs = Object.fromEntries([['view', 'View'], ['plants', 'Plants'], ['edit', editText]].map(([k, t]) => [k, el('button', { onclick: does[k] }, icon(ICONS[k]), t)]));
     this.speeds = SPEEDS.map(([textContent, n]) => el('button', { textContent, ariaPressed: String(n === this.speed), onclick: () => {
       this.speed = n;
       this.speeds.forEach((b, i) => { b.ariaPressed = String(SPEEDS[i][1] === n); });
