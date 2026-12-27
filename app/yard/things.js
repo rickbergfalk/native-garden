@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { FT, mat } from './site.js';
 import { makeRng } from '../rng.js';
 import { outlineOf } from '../shape.js';
-import { COLORS, groupOf, leavesOn } from '../things.js';
+import { COLORS, doorOf, groupOf, leavesOn } from '../things.js';
 
 const colorOf = (field, key) => COLORS[field][key][1];
 const shade = (mesh) => { mesh.castShadow = mesh.receiveShadow = true; return mesh; };
@@ -183,10 +183,11 @@ function building(t) {
     list.push([w, h, 2, x * c + (far + out - 1) * s, y, -x * s + (far + out - 1) * c, turn]);
   };
   const isShed = t.kind === 'shed', taken = [];
-  const own = t.kind === 'garage', high = Math.min(7.2 * FT, H - 8), garage = own ? Math.min(W - 16, (W >= 18 * FT ? 16 : 9) * FT) : t.garage && W >= 16 * FT ? (W >= 32 * FT ? 16 : 9) * FT : 0, garageX = own ? 0 : W / 2 - garage / 2 - 1.5 * FT;
+  const own = t.kind === 'garage', high = Math.min(7.2 * FT, H - 8), gate = doorOf(t), garage = gate ? gate.width * FT : 0, garageX = gate ? gate.at * FT : 0;
   if (garage > 0) { put(whites, 'front', garageX, high / 2, garage, high, 0.8); for (let i = 1; i < 4; i++) put(trims, 'front', garageX, (i * high) / 4, garage, 0.8, 1.2); taken.push([garageX - garage / 2, garageX + garage / 2]); }
-  const free = garage ? [-W / 2, garageX - garage / 2] : [-W / 2, W / 2], doorX = (free[0] + free[1]) / 2, doorW = Math.min(isShed ? 48 : 38, W * 0.5), doorH = Math.min(82, H * 0.88);
-  if (!own) { put(trims, 'front', doorX, doorH / 2, doorW + 7, doorH + 4, 0.4); put(doors, 'front', doorX, doorH / 2, doorW, doorH, 0.9);
+  // The front door is in the longer part of the wall beside the garage door.
+  const free = !garage ? [-W / 2, W / 2] : garageX > 0 ? [-W / 2, garageX - garage / 2] : [garageX + garage / 2, W / 2], doorX = (free[0] + free[1]) / 2, doorW = Math.min(isShed ? 48 : 38, W * 0.5, free[1] - free[0] - 12), doorH = Math.min(82, H * 0.88);
+  if (!own && doorW > 20) { put(trims, 'front', doorX, doorH / 2, doorW + 7, doorH + 4, 0.4); put(doors, 'front', doorX, doorH / 2, doorW, doorH, 0.9);
   taken.push([doorX - doorW / 2 - 6, doorX + doorW / 2 + 6]); }
   const floors = isShed || own ? 1 : Math.max(1, Math.round(t.height_ft / 9.5));
   const [ww, wh, every] = isShed ? [22, 26, 90] : [36, 52, 110];

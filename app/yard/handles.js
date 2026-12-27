@@ -1,11 +1,12 @@
 // The handles of the selected bed: one for each point, a "+" on each side, and one in the middle that moves the bed.
+// A garage door has one that moves it along its wall.
 // They keep the same size on the screen at each zoom.
 import * as THREE from 'three';
 import { FT } from './site.js';
 import { pointsOf, middleOfSide, heartOf } from '../shape.js';
 import { touch } from '../phone.js';
 
-const SIZE = touch ? { point: 30, add: 24, move: 40 } : { point: 18, add: 16, move: 28 }; // pixels
+const SIZE = touch ? { point: 30, add: 24, move: 40, door: 34 } : { point: 18, add: 16, move: 28, door: 24 }; // pixels
 const REACH = touch ? 26 : 13; // how far from its middle a press still counts, pixels
 const SHORT_SIDE = SIZE.point + SIZE.add + 8; // a side shorter than this on the screen has no "+"
 
@@ -16,14 +17,19 @@ function picture(name, active) {
   if (!pictures.has(key)) {
     const c = document.createElement('canvas'), g = c.getContext('2d');
     c.width = c.height = 96;
-    Object.assign(g, { fillStyle: active ? '#f5c518' : name === 'move' ? '#2f5d3a' : '#ffffff', strokeStyle: '#2f5d3a', lineWidth: 11, lineCap: 'round' });
+    Object.assign(g, { fillStyle: active ? '#f5c518' : name === 'move' || name === 'door' ? '#2f5d3a' : '#ffffff', strokeStyle: '#2f5d3a', lineWidth: 11, lineCap: 'round' });
     g.beginPath();
     if (name === 'corner') g.rect(14, 14, 68, 68); else g.arc(48, 48, 40, 0, Math.PI * 2);
     if (name === 'add') g.globalAlpha = 0.85;
     g.fill();
-    if (name !== 'move') g.stroke();
+    if (name !== 'move' && name !== 'door') g.stroke();
     g.beginPath();
     if (name === 'add') { g.moveTo(48, 28); g.lineTo(48, 68); g.moveTo(28, 48); g.lineTo(68, 48); }
+    if (name === 'door') { // two arrows along the wall
+      Object.assign(g, { strokeStyle: '#ffffff', lineWidth: 7, lineJoin: 'round' });
+      g.moveTo(20, 48); g.lineTo(76, 48);
+      for (const [tip, back] of [[20, 31], [76, 65]]) { g.moveTo(back, 37); g.lineTo(tip, 48); g.lineTo(back, 59); }
+    }
     if (name === 'move') {
       Object.assign(g, { strokeStyle: '#ffffff', lineWidth: 6, lineJoin: 'round' });
       for (let i = 0; i < 4; i++) { g.moveTo(48, 48); g.lineTo(48, 20); g.moveTo(39, 29); g.lineTo(48, 20); g.lineTo(57, 29); g.translate(48, 48); g.rotate(Math.PI / 2); g.translate(-48, -48); }
@@ -63,6 +69,7 @@ export class Handles {
     for (const h of this.list) {
       const m = new THREE.Mesh(this.plane, new THREE.MeshBasicMaterial({ map: picture(h.kind === 'point' ? (h.round ? 'round' : 'corner') : h.kind, h.kind === 'point' && h.i === chosen), transparent: true, depthTest: false, toneMapped: false, fog: false }));
       m.position.set(h.x * FT, 5, h.z * FT);
+      m.rotation.y = THREE.MathUtils.degToRad(-(h.turn ?? 0));
       m.renderOrder = 20;
       m.frustumCulled = false;
       m.onBeforeRender = (r, s, camera) => {

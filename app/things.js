@@ -6,7 +6,8 @@
 //   fence:    from: [x, z], to: [x, z], height_ft, style, color
 //   building: x_ft, z_ft (its middle), width_ft, depth_ft, height_ft (of the walls), turn_deg (clockwise on the plan;
 //             at 0 its front is at the bottom of the plan), and the choices in BUILDING. A porch has only `covered` and
-//             `roof_color`; its height_ft is the space under its roof. A porch and a garage join a house (see `joined`).
+//             `roof_color`; its height_ft is the space under its roof. A garage, and a house with `garage`, can have
+//             door_ft (the middle of the garage door, from the middle of the front) and door_width_ft; see doorOf. A porch and a garage join a house (see `joined`).
 //   tree:     x_ft, z_ft, height_ft, width_ft (of the crown)
 import { inBed, fitBed, outlineOf, turnBed } from './shape.js';
 
@@ -77,13 +78,38 @@ export function cleanThing(t, i) {
   if (kind === 'porch') return { ...out, covered: t.covered !== false, roof_color: one(t.roof_color, COLORS.roof_color, start.roof_color) };
   return { ...out,
     roof: one(t.roof, BUILDING.roof[1], start.roof), roof_turned: !!t.roof_turned, siding: one(t.siding, BUILDING.siding[1], start.siding),
-    wall: one(t.wall, COLORS.wall, start.wall), roof_color: one(t.roof_color, COLORS.roof_color, start.roof_color), garage: kind === 'house' && !!t.garage };
+    wall: one(t.wall, COLORS.wall, start.wall), roof_color: one(t.roof_color, COLORS.roof_color, start.roof_color), garage: kind === 'house' && !!t.garage,
+    ...(t.door_ft == null ? {} : { door_ft: num(t.door_ft, 'door_ft') }), ...(t.door_width_ft == null ? {} : { door_width_ft: num(t.door_width_ft, 'door_width_ft', ...DOOR) }) };
+}
+
+// The garage door on the front of a building: its middle, from the middle of the front, and its width. Null without one.
+// It stays on the wall when the wall gets shorter.
+export const DOOR = [6, 40];
+export function doorOf(t) {
+  const W = t.width_ft, own = t.kind === 'garage';
+  if (!own && !(t.kind === 'house' && t.garage && W >= 16)) return null;
+  const width = Math.min(t.door_width_ft ?? (W >= (own ? 18 : 32) ? 16 : 9), W - 4 / 3), most = Math.max(0, (W - width) / 2 - 0.5), at = t.door_ft ?? (own ? 0 : W / 2 - width / 2 - 1.5);
+  return { at: Math.min(most, Math.max(-most, at)), width };
+}
+// The door after a drag to a spot. It lines up with the middle of paving in front of the wall, or with the middle of the wall.
+export function doorTo(t, x, z, things) {
+  const to = into(t, x, z)[0], middles = [];
+  for (const g of things) if (groupOf(g.kind) === 'ground') {
+    let from = null;
+    for (let a = -t.width_ft / 2 - 20; a <= t.width_ft / 2 + 20.1; a += 0.25) {
+      const paved = [0.5, 1.5, 3].some((out) => inBed(g, ...outOf(t, a, t.depth_ft / 2 + out)));
+      if (paved) from ??= a;
+      else if (from != null) { const long = a - 0.25 - from; if (long >= 6 && long <= 32) middles.push(from + long / 2); from = null; }
+    }
+  }
+  const near = (list, reach) => list.filter((v) => Math.abs(v - to) < reach).sort((a, b) => Math.abs(a - to) - Math.abs(b - to))[0];
+  return { ...t, door_ft: r2(doorOf({ ...t, door_ft: near(middles, 2) ?? near([0], 0.75) ?? half(to) }).at) };
 }
 
 // All things of a file. A house from before 2026-12-28 can have `porch: true`: that porch becomes a thing at the same place.
 export const cleanThings = (list) => list.flatMap((t, i) => { const c = cleanThing(t, i); return c.kind === 'house' && t.porch === true ? [c, oldPorch(c)] : [c]; });
 function oldPorch(h) {
-  const W = h.width_ft, door = h.garage && W >= 16 ? (W >= 32 ? 16 : 9) : 0, right = door ? W / 2 - door - 1.5 : W / 2, free = right + W / 2;
+  const W = h.width_ft, door = doorOf(h), right = door ? door.at - door.width / 2 : W / 2, free = right + W / 2;
   const width_ft = r2(Math.max(2, Math.min(free, Math.max(10, free * 0.7)))), [x, z] = outOf(h, (right - W / 2) / 2, h.depth_ft / 2 + 3);
   return { kind: 'porch', x_ft: r2(x), z_ft: r2(z), width_ft, height_ft: r2(Math.max(1, Math.min(h.height_ft - 0.5, 8.6))), depth_ft: 6, turn_deg: h.turn_deg, covered: true, roof_color: h.roof_color };
 }
@@ -218,11 +244,16 @@ export function carried(was, now, t) {
   return putAt(now, t, s, out, Math.min(most, Math.max(-most, at)));
 }
 
+// The handle of a garage door is a little in front of the wall, so that the roof and the corners leave it free.
+function doorHandle(t) {
+  const d = doorOf(t), [x, z] = d ? outOf(t, d.at, t.depth_ft / 2 + 2) : [];
+  return d ? [{ kind: 'door', x, z, turn: t.turn_deg }] : [];
+}
 // The handles of a fence, a building or a tree (see yard/handles.js). Ground has those of a bed.
 export function handlesOf(t) {
   const group = groupOf(t.kind), point = ([x, z], i) => ({ kind: 'point', i, x, z });
   if (group === 'fence') return [{ kind: 'move', x: (t.from[0] + t.to[0]) / 2, z: (t.from[1] + t.to[1]) / 2 }, point(t.from, 0), point(t.to, 1)];
-  return [{ kind: 'move', x: t.x_ft, z: t.z_ft }, ...(group === 'building' ? edgeOf(t).map(point) : [])];
+  return [{ kind: 'move', x: t.x_ft, z: t.z_ft }, ...(group === 'building' ? edgeOf(t).map(point) : []), ...doorHandle(t)];
 }
 
 const half = (v) => Math.round(v * 2) / 2;
