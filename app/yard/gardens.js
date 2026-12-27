@@ -1,6 +1,7 @@
 // "My gardens": every garden of this browser as a card with a picture from above, and what to do with it.
 import { emptyGarden, parseGarden } from '../garden.js';
 import { outlineOf } from '../shape.js';
+import { COLORS, boxOf, edgeOf, groupOf } from '../things.js';
 import { stateName } from '../states.js';
 import { Click, isPhone } from '../phone.js';
 
@@ -21,10 +22,14 @@ export function drawPlan(canvas, g, index, part = 1) {
   const c = canvas.getContext('2d'), W = canvas.width, H = canvas.height;
   c.fillStyle = '#9aad68';
   c.fillRect(0, 0, W, H);
-  const spots = [...g.beds.flatMap((b) => [[b.x0_ft, b.z0_ft], [b.x1_ft, b.z1_ft]]), ...g.plants.map((p) => [p.x_ft, p.z_ft])];
+  const things = g.things ?? [];
+  let spots = [...g.beds.flatMap((b) => [[b.x0_ft, b.z0_ft], [b.x1_ft, b.z1_ft]]), ...g.plants.map((p) => [p.x_ft, p.z_ft])];
+  if (!spots.length) spots = things.map(boxOf).flatMap((b) => [[b.x0_ft, b.z0_ft], [b.x1_ft, b.z1_ft]]);
   if (!spots.length) return;
   const [xs, zs] = [0, 1].map((a) => spots.map((s) => s[a])), mid = (v) => (Math.min(...v) + Math.max(...v)) / 2, size = (v) => Math.max(...v) - Math.min(...v);
   const k = part * Math.min(W / (size(xs) + 3), H / (size(zs) + 3), W / 9), at = (x, z) => [W / 2 + (x - mid(xs)) * k, H / 2 + (z - mid(zs)) * k];
+  const trace = (t) => { c.beginPath(); for (const p of edgeOf(t)) c.lineTo(...at(...p)); };
+  for (const t of things) if (groupOf(t.kind) === 'ground') { c.fillStyle = FLAT[t.kind]; trace(t); c.fill(); }
   c.fillStyle = '#6e5a43';
   for (const b of g.beds) { c.beginPath(); for (const p of outlineOf(b)) c.lineTo(...at(...p)); c.fill(); }
   for (const [r, color] of [[0.75, () => '#4f7a3f'], [0.45, (p) => index[p.plant]?.bloom ?? '#888']]) for (const p of g.plants) {
@@ -33,7 +38,15 @@ export function drawPlan(canvas, g, index, part = 1) {
     c.arc(...at(p.x_ft, p.z_ft), Math.max(1.5, r * k), 0, 7);
     c.fill();
   }
+  for (const t of things) {
+    trace(t);
+    if (groupOf(t.kind) === 'building') { c.fillStyle = COLORS.roof_color[t.roof_color][1]; c.fill(); }
+    if (groupOf(t.kind) === 'fence') { c.strokeStyle = COLORS.color[t.color][1]; c.lineWidth = Math.max(2, 0.4 * k); c.stroke(); }
+    if (groupOf(t.kind) === 'tree') { c.fillStyle = '#3f6a3966'; c.fill(); }
+  }
 }
+
+const FLAT = { concrete: '#c4c1b8', asphalt: '#4b4b4d', gravel: '#a39a89', pavers: '#b5a893', brick: '#97543f', deck: '#a87d55' };
 
 export class Gardens {
   // now: the address part of the garden on show. does: { open(query), fresh() }.

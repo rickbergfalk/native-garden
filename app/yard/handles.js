@@ -50,14 +50,14 @@ export class Handles {
     site.add(this.group);
   }
 
-  // bed: the selected bed, or null for no handles. chosen: the point that is selected.
-  show(bed, chosen = null) {
+  // bed: the selected bed, or null for no handles. chosen: the point that is selected. list: the handles of another thing.
+  show(bed, chosen = null, list = null) {
     for (const m of this.group.children) m.material.dispose();
     this.group.clear();
     this.list = [];
     if (!bed) return;
-    const points = pointsOf(bed);
-    this.list.push({ kind: 'move', ...heartOf(bed) });
+    const points = list ? [] : pointsOf(bed);
+    this.list.push(...(list ?? [{ kind: 'move', ...heartOf(bed) }]));
     points.forEach((p, i) => { const [x, z] = middleOfSide(points, i), q = points[(i + 1) % points.length]; this.list.push({ kind: 'add', i, x, z, long: Math.hypot(q[0] - p[0], q[1] - p[1]) }); });
     points.forEach(([x, z, round], i) => this.list.push({ kind: 'point', i, x, z, round }));
     for (const h of this.list) {

@@ -7,6 +7,7 @@
 
 import { isState } from './states.js';
 import { inBed, fitBed } from './shape.js';
+import { cleanThing } from './things.js';
 
 export { inBed };
 
@@ -40,6 +41,7 @@ export function parseGarden(g, known) {
     if (!shaped) throw new Error(`Bed ${i + 1} has a shape without a clear inside.`);
     return shaped;
   });
+  const things = (Array.isArray(g.things) ? g.things : []).map(cleanThing);
   const north = g.place === 'open-land' ? ((Math.round(num(g.north_deg ?? 0, 'The direction of north')) % 360) + 360) % 360 : 0;
   const seeds = new Set();
   const listed = g.plants.map((p) => ({ p }));
@@ -55,7 +57,7 @@ export function parseGarden(g, known) {
     waiting.push({ ...out, at: i });
     return null;
   }).filter(Boolean);
-  return { format: FORMAT, name: String(g.name || 'Garden'), place: g.place, ...(g.state ? { state: g.state } : {}), ...(north ? { north_deg: north } : {}), ...(g.note ? { note: String(g.note) } : {}), beds, plants, ...(waiting.length ? { waiting } : {}) };
+  return { format: FORMAT, name: String(g.name || 'Garden'), place: g.place, ...(g.state ? { state: g.state } : {}), ...(north ? { north_deg: north } : {}), ...(g.note ? { note: String(g.note) } : {}), beds, ...(things.length ? { things } : {}), plants, ...(waiting.length ? { waiting } : {}) };
 }
 
 // Between a garden's plant (feet, degrees) and the scene's plant (inches, radians; see yard/field.js).

@@ -16,8 +16,9 @@ export class Cameras {
   // focus(kind): the rectangle { x0_ft, x1_ft, z0_ft, z1_ft } that a view looks at.
   // free(): the window size, and the pixels on each side that panels cover (for the plan).
   // marks(): points of the garden { x_ft, z_ft, y_in }, to see if it is on the screen.
-  constructor(site, Y, dom, aspect, focus, free, marks) {
-    Object.assign(this, { site, Y, focus, free, marks });
+  // clear(a, b): whether a person at [x, z] sees to [x, z] over the ground, for open land.
+  constructor(site, Y, dom, aspect, focus, free, marks, clear = () => true) {
+    Object.assign(this, { site, Y, focus, free, marks, clear });
     this.isoHalf = (Y.view_ft ?? 48) * FT;
     this.persp = new THREE.PerspectiveCamera(45, aspect, 10, 20000);
     this.ortho = new THREE.OrthographicCamera(-this.isoHalf * aspect, this.isoHalf * aspect, this.isoHalf, -this.isoHalf, 10, 20000);
@@ -37,9 +38,21 @@ export class Cameras {
     return ['garden', ...(this.Y.house ? ['sidewalk', 'orbit', 'street'] : ['orbit']), 'top', 'plan'];
   }
 
-  set(kind, az = 'SE') {
+  // From above: if a part of this rectangle is not in the free part of the window, show it together with the garden.
+  include(box) {
+    if (this.kind !== 'plan') return;
+    const { w, h, left, right, top, bottom } = this.free(), all = this.focus('plan');
+    const seen = [[box.x0_ft, box.z0_ft], [box.x1_ft, box.z0_ft], [box.x0_ft, box.z1_ft], [box.x1_ft, box.z1_ft]].every(([x, z]) => {
+      const v = this.site.localToWorld(new THREE.Vector3(x * FT, 0, z * FT)).project(this.current), px = ((v.x + 1) / 2) * w, py = ((1 - v.y) / 2) * h;
+      return px > left && px < w - right && py > top && py < h - bottom;
+    });
+    if (!seen) this.set('plan', undefined, { x0_ft: Math.min(all.x0_ft, box.x0_ft), x1_ft: Math.max(all.x1_ft, box.x1_ft), z0_ft: Math.min(all.z0_ft, box.z0_ft), z1_ft: Math.max(all.z1_ft, box.z1_ft) });
+  }
+
+  // area: the rectangle to look at, in place of focus(kind).
+  set(kind, az = 'SE', area = null) {
     if (kind !== 'iso' && !this.views.includes(kind)) kind = 'garden';
-    const { site, persp, ortho, Y } = this, S = Y.site, bed = this.focus(kind);
+    const { site, persp, ortho, Y } = this, S = Y.site, bed = area ?? this.focus(kind);
     const at = (x, y, z) => site.localToWorld(new THREE.Vector3(x * FT, y * FT, z * FT));
     const target = Y.house ? new THREE.Vector3(0, 6 * FT, 4 * FT) : new THREE.Vector3(0, 0, 0);
     const bx = (bed.x0_ft + bed.x1_ft) / 2, bz = (bed.z0_ft + bed.z1_ft) / 2;
@@ -74,8 +87,12 @@ export class Cameras {
       ortho.position.copy(target).add(new THREE.Vector3(Math.sin(a), Math.SQRT1_2, -Math.cos(a)).normalize().multiplyScalar(5000));
     } else {
       persp.fov = 45;
-      persp.position.copy(Y.house ? at(55, 45, 85) : at(bx + 18, 16, bz + 32));
+      // Farther away for a large garden, or one with a house.
+      const all = this.focus('all'), k = Math.max(1, Math.hypot(all.x1_ft - all.x0_ft, all.z1_ft - all.z0_ft) / 34), ax = (all.x0_ft + all.x1_ft) / 2, az = (all.z0_ft + all.z1_ft) / 2;
+      if (!Y.house && k > 1) target.copy(at(ax, 0, az));
+      persp.position.copy(Y.house ? at(55, 45, 85) : at((k > 1 ? ax : bx) + 18 * k, 16 * k, (k > 1 ? az : bz) + 32 * k));
     }
+    if (kind === 'garden' && !Y.house) this.standClear(target, bx, bz);
     this.center();
     const camera = this.current;
     camera.zoom = 1;
@@ -105,6 +122,18 @@ export class Cameras {
     }
     this.kind = kind;
     this.name = kind === 'iso' ? `Isometric, from ${az}` : NAMES[kind] || `Orbit (${HOW})`;
+  }
+
+  // A house or a high fence can stand where the person stands. Then look from the back, or from another corner.
+  standClear(target, bx, bz) {
+    const p = this.site.worldToLocal(this.persp.position.clone()), q = this.site.worldToLocal(target.clone()), side = (v, m, s) => m + (v - m) * s;
+    for (const [sx, sz] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) {
+      const [x, z] = [side(p.x, bx * FT, sx), side(p.z, bz * FT, sz)];
+      if (!this.clear([x / FT, z / FT], [bx, bz])) continue;
+      this.persp.position.copy(this.site.localToWorld(new THREE.Vector3(x, p.y, z)));
+      target.copy(this.site.localToWorld(new THREE.Vector3(side(q.x, bx * FT, sx), q.y, side(q.z, bz * FT, sz))));
+      return;
+    }
   }
 
   // Fingers: from above, the controls do all. In the other views, one finger moves the view along the ground, and two turn
@@ -140,7 +169,7 @@ export class Cameras {
   // Move the view by a drag in pixels. Returns false, and moves nothing, when the garden would leave the screen.
   slide(x, y) {
     const c = this.controls[this.current === this.persp ? 'persp' : 'ortho'], camera = c.object, was = [c.target.clone(), camera.position.clone()];
-    const all = this.focus('plan'), before = this.sees(c, all);
+    const all = this.focus('all'), before = this.sees(c, all);
     c.pan(x, y);
     const after = this.sees(c, all);
     // A turn can hide the garden. Then a drag toward it is good.

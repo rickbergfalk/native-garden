@@ -1,4 +1,4 @@
-// The garden editor: place, move and delete plants, and draw, fill and delete beds.
+// The garden editor: place, move and delete plants, draw, fill and delete beds, and add other things (see ../things.js).
 // It changes the garden object (see garden.js) and calls back; main.js puts the change in the scene.
 import * as THREE from 'three';
 import { FT } from './site.js';
@@ -7,6 +7,8 @@ import { paintStroke } from '../layout.js';
 import { Click, click, touch } from '../phone.js';
 import { SHAPES, outlineOf, pointsOf, middleOfSide, areaOf, roomOf, fitBed, reshape, resize, turnBed, turnSpot, traced } from '../shape.js';
 import { Handles } from './handles.js';
+import { groupOf, startOf, nameOf, boxOf, edgeOf, thingAt, shifted, handlesOf, pulled } from '../things.js';
+import { kindRow, kindHint, thingPanel, sizeText } from './thing-panel.js';
 import { nextSeed, inBed, inBox, driftOf, plantNear, tooClose, toScene, fromScene } from '../garden.js';
 
 // How "Add plants" works: a click for one plant, or a drag that paints a drift with a brush (width in feet; 0 is a row).
@@ -31,6 +33,8 @@ export class Editor {
     this.brush = null; // see BRUSHES
     this.chosen = new Set(); // the seeds of the selected plants
     this.bed = null; // the index of the selected bed
+    this.thing = null; // or the index of the selected thing that is not a plant
+    this.kind = 'concrete'; // the kind of a new thing
     this.point = null; // the index of its selected point
     this.shaping = false; // the handles show on a bed with plants (an empty bed always has them)
     this.shape = 'rectangle'; // the shape of a new bed (see SHAPES), or 'freehand': the user draws its edge
@@ -98,11 +102,19 @@ export class Editor {
 
   clear() { this.chosen = new Set(); this.selectBed(null); }
 
-  selectBed(i) { if (i !== this.bed || i == null) { this.point = null; this.shaping = false; } this.bed = i; }
+  things() { return this.garden().things ?? []; }
+
+  selectThing(i) { this.chosen = new Set(); this.selectBed(null); this.thing = i; }
+
+  // What has the handles of a bed: the selected bed, or ground such as paving.
+  area() { const t = this.things()[this.thing]; return this.garden().beds[this.bed] ?? (t && groupOf(t.kind) === 'ground' ? t : undefined); }
+
+  selectBed(i) { this.thing = null; if (i !== this.bed || i == null) { this.point = null; this.shaping = false; } this.bed = i; }
 
   // The handles would cover the plants of a bed, so there the user asks for them.
   hasHandles() {
     const g = this.garden(), b = g.beds[this.bed];
+    if (this.on && this.tool === 'select' && this.thing != null) return true;
     return this.on && this.tool === 'select' && !!b && (this.shaping || !g.plants.some((p) => inBed(b, p.x_ft, p.z_ft)));
   }
 
@@ -137,7 +149,8 @@ export class Editor {
   setTool(tool) {
     this.tool = tool;
     this.ghost.visible = false;
-    if (tool === 'bed') this.clear();
+    if (tool === 'bed' || tool === 'thing') this.clear();
+    if (tool === 'thing') this.shape = 'rectangle';
     if (tool === 'plant') this.setSpecies(this.species);
     else this.refresh();
   }
@@ -189,7 +202,7 @@ export class Editor {
     const h = this.handles.at(e, this.dom);
     if (h) {
       e.stopPropagation();
-      const b = g.beds[this.bed], mine = g.plants.filter((p) => inBed(b, p.x_ft, p.z_ft)).map((q) => ({ q, x: q.x_ft, z: q.z_ft }));
+      const t = this.things()[this.thing], b = t ?? g.beds[this.bed], mine = t ? [] : g.plants.filter((p) => inBed(b, p.x_ft, p.z_ft)).map((q) => ({ q, x: q.x_ft, z: q.z_ft }));
       this.drag = { kind: 'handle', h, at, bed: b, was: { ...b }, mine, x: e.clientX, y: e.clientY, moved: false };
       return;
     }
@@ -201,9 +214,12 @@ export class Editor {
       return;
     }
     if (this.tool === 'plant') { this.drag = { kind: 'click', x: e.clientX, y: e.clientY }; return; }
-    if (this.tool === 'bed') {
+    const group = this.tool === 'thing' ? groupOf(this.kind) : null;
+    if (group === 'tree') { this.drag = { kind: 'click', x: e.clientX, y: e.clientY }; return; }
+    if (group === 'fence') { e.stopPropagation(); this.drag = { kind: 'fence', from: [half(at.x), half(at.z)], to: [at.x, at.z], x: e.clientX, y: e.clientY }; return; }
+    if (this.tool === 'bed' || group) {
       e.stopPropagation();
-      if (this.shape === 'freehand') { this.drag = { kind: 'trace', line: [[at.x, at.z]] }; return; }
+      if (this.shape === 'freehand' && group !== 'building') { this.drag = { kind: 'trace', line: [[at.x, at.z]] }; return; }
       this.drag = { kind: 'bed', from: at, to: at, x: e.clientX, y: e.clientY };
       return;
     }
@@ -233,8 +249,9 @@ export class Editor {
       this.drag = { kind: 'box', from: at, before: new Set(this.chosen), was: before, near: near?.seed, x: e.clientX, y: e.clientY };
     } else {
       this.chosen = new Set();
-      const i = g.beds.findIndex((b) => inBed(b, at.x, at.z));
-      this.selectBed(i < 0 ? null : i);
+      // From the top down: a tree or a fence, a bed, then a building or paving.
+      const reach = this.reach(e, at), list = this.things(), thin = thingAt(list, at.x, at.z, reach, true), i = g.beds.findIndex((b) => inBed(b, at.x, at.z)), t = thin >= 0 ? thin : i >= 0 ? -1 : thingAt(list, at.x, at.z, reach, false);
+      if (t >= 0) this.selectThing(t); else this.selectBed(i < 0 ? null : i);
     }
     this.refresh();
   }
@@ -256,7 +273,7 @@ export class Editor {
       this.dragHandle(d, at);
       this.changed(false);
       this.drawMarks();
-      this.title.textContent = `Bed, ${sizeOf(d.bed)}`;
+      this.title.textContent = d.bed.kind ? `${nameOf(d.bed)}, ${sizeText(d.bed)}` : `Bed, ${sizeOf(d.bed)}`;
     } else if (d?.kind === 'paint') {
       this.paint(at);
     } else if (d?.kind === 'box') {
@@ -269,10 +286,14 @@ export class Editor {
       if (Math.hypot(at.x - x, at.z - z) < 0.1) return;
       d.line.push([at.x, at.z]);
       this.showTrace(d.line);
+    } else if (d?.kind === 'fence') {
+      d.to = [at.x, at.z];
+      this.showTrace([d.from, d.to]);
+      this.hint.textContent = `${r1(Math.hypot(at.x - d.from[0], at.z - d.from[1]))} ft`;
     } else if (d?.kind === 'bed') {
       d.to = at;
       const b = this.dragBed(d);
-      if (b.x1_ft > b.x0_ft && b.z1_ft > b.z0_ft) this.showRect(b, '#6e5a43', 0.5, this.shape);
+      if (b.x1_ft > b.x0_ft && b.z1_ft > b.z0_ft) this.showRect(b, '#6e5a43', 0.5, this.newShape());
       this.hint.textContent = sizeOf(b);
     }
     // The ring that shows where a new plant goes, or the brush. For a plant: its garden spacing, red when it is too close to another plant.
@@ -283,6 +304,9 @@ export class Editor {
       this.ghost.material.color.set(!this.brush && !d && tooClose(this.garden(), this.species, at.x, at.z, this.spacing).length ? '#ff3b30' : '#ffffff');
     }
   }
+
+  // The shape of a new area. A building is always a rectangle.
+  newShape() { return this.tool === 'thing' && groupOf(this.kind) === 'building' ? 'rectangle' : this.shape; }
 
   showRect(b, color, opacity, shape = 'rectangle') {
     this.rect.visible = true;
@@ -332,7 +356,9 @@ export class Editor {
 
   // One step of a drag on a handle: from the bed at the start of the drag to its form now.
   dragHandle(d, at) {
-    const { h, was, bed } = d, points = pointsOf(was), dx = half(at.x - d.at.x), dz = half(at.z - d.at.z);
+    const { h, was, bed } = d, dx = half(at.x - d.at.x), dz = half(at.z - d.at.z);
+    if (was.kind && groupOf(was.kind) !== 'ground') { Object.assign(bed, h.kind === 'move' ? shifted(was, dx, dz) : pulled(was, h.i, at.x, at.z, this.things().filter((t) => t !== bed))); return; }
+    const points = pointsOf(was);
     if (h.kind === 'move') {
       const by = ([x, z, round]) => [r2(x + dx), r2(z + dz), round];
       Object.assign(bed, was.points ? fitBed(was, was.points.map(by)) : { x0_ft: r2(was.x0_ft + dx), x1_ft: r2(was.x1_ft + dx), z0_ft: r2(was.z0_ft + dz), z1_ft: r2(was.z1_ft + dz) });
@@ -366,8 +392,8 @@ export class Editor {
   setBed(b, message = 'That does not work with this shape.') {
     const g = this.garden();
     if (!b) { this.hint.textContent = message; return; }
-    if (pointsOf(b).length !== pointsOf(g.beds[this.bed]).length) this.point = null;
-    g.beds[this.bed] = b;
+    if (pointsOf(b).length !== pointsOf(this.area()).length) this.point = null;
+    if (this.thing != null) g.things[this.thing] = b; else g.beds[this.bed] = b;
     this.commit();
   }
 
@@ -396,6 +422,7 @@ export class Editor {
       else if (d.only != null && this.chosen.size > 1) { this.chosen = new Set([d.only]); this.refresh(); }
     } else if (d.kind === 'handle') {
       if (d.moved) { this.commit(); return; }
+      if (d.bed.kind && groupOf(d.bed.kind) !== 'ground') return;
       // Without a drag: a "+" adds a point where it is, and a point becomes the selected one.
       if (d.h.kind === 'add') {
         const points = pointsOf(d.bed), next = fitBed(d.bed, points.toSpliced(d.h.i + 1, 0, [...middleOfSide(points, d.h.i), this.roundBeside(points, d.h.i)]));
@@ -409,6 +436,7 @@ export class Editor {
       this.refresh();
     } else if (d.kind === 'click' && still) {
       const at = this.ground(e);
+      if (at && this.tool === 'thing') { this.addThing({ ...startOf(this.kind), x_ft: r2(at.x), z_ft: r2(at.z) }); return; }
       if (!at || !this.dataOf(this.species)) return;
       const close = tooClose(g, this.species, at.x, at.z, this.spacing)[0];
       g.plants.push(fromScene({ plant: this.species, x: at.x * FT, z: at.z * FT, seed: nextSeed(g), yaw: Math.random() * Math.PI * 2 }));
@@ -416,13 +444,27 @@ export class Editor {
       if (close && d.touch) this.hint.textContent = `Added. It is closer to the ${this.index[close.plant].name.toLowerCase()} than usual.`;
     } else if (d.kind === 'bed') {
       // A tap makes a bed of a common size around that spot.
-      const [w, z] = TAP_BED.map((v) => v / 2), { x: mx, z: mz } = d.from;
+      const start = this.tool === 'thing' ? startOf(this.kind) : {}, [w, z] = [start.width_ft ?? TAP_BED[0], start.depth_ft ?? TAP_BED[1]].map((v) => v / 2), { x: mx, z: mz } = d.from;
       const b = still ? this.dragBed({ from: { x: half(mx) - w, z: half(mz) - z }, to: { x: half(mx) + w, z: half(mz) + z } }) : this.dragBed(d);
+      const big = b.x1_ft - b.x0_ft >= 1 && b.z1_ft - b.z0_ft >= 1;
+      if (this.tool === 'thing') {
+        if (!big) this.refresh();
+        else if (groupOf(this.kind) === 'ground') { const plain = { kind: this.kind, ...b }; this.addThing(reshape(plain, this.shape) ?? plain); }
+        else this.addThing({ ...start, x_ft: r2((b.x0_ft + b.x1_ft) / 2), z_ft: r2((b.z0_ft + b.z1_ft) / 2), width_ft: Math.max(2, r2(b.x1_ft - b.x0_ft)), depth_ft: Math.max(2, r2(b.z1_ft - b.z0_ft)) });
+        return;
+      }
       const plain = { name: this.newBedName(), ...b };
-      if (b.x1_ft - b.x0_ft >= 1 && b.z1_ft - b.z0_ft >= 1) this.addBed(reshape(plain, this.shape) ?? plain); else this.refresh();
+      if (big) this.addBed(reshape(plain, this.shape) ?? plain); else this.refresh();
+    } else if (d.kind === 'fence') {
+      const [fx, fz] = d.from, from = { ...startOf('fence'), from: d.from, to: d.from };
+      // A tap makes a short fence. A drag joins both ends to other fences that are near.
+      let t = still ? { ...from, from: [fx - 4, fz], to: [fx + 4, fz] } : pulled(from, 1, ...d.to, this.things());
+      if (!still && t !== from) t = pulled(t, 0, ...d.from, this.things());
+      if (t !== from) this.addThing(t); else this.refresh();
     } else if (d.kind === 'trace') {
-      const points = traced(d.line), b = points && fitBed({ name: this.newBedName() }, points);
-      if (b) this.addBed(b); else { this.refresh(); this.hint.textContent = 'That line does not go around a bed. Draw all the way around, back to where you started, and do not cross your line.'; }
+      const other = this.tool === 'thing', points = traced(d.line), b = points && fitBed(other ? { kind: this.kind } : { name: this.newBedName() }, points);
+      if (b && other) this.addThing(b);
+      else if (b) this.addBed(b); else { this.refresh(); this.hint.textContent = 'That line does not go around an area. Draw all the way around, back to where you started, and do not cross your line.'; }
     }
   }
 
@@ -440,6 +482,18 @@ export class Editor {
     this.tool = 'select';
     this.commit();
   }
+
+  addThing(t) {
+    const g = this.garden();
+    (g.things ??= []).push(t);
+    this.selectThing(g.things.length - 1);
+    this.tool = 'select';
+    this.commit();
+    this.cameras.include(boxOf(t));
+    this.panel.scrollTop = 0;
+  }
+
+  removeThing() { this.garden().things.splice(this.thing, 1); this.selectThing(null); this.commit(); }
 
   cancel() {
     const d = this.drag;
@@ -459,7 +513,7 @@ export class Editor {
     const cmd = e.metaKey || e.ctrlKey;
     if (cmd && e.key.toLowerCase() === 'z') { e.preventDefault(); if (e.shiftKey) this.redo(); else this.undo(); }
     else if (e.key === 'Escape') { this.cancel(); this.clear(); this.setTool('select'); }
-    else if ((e.key === 'Delete' || e.key === 'Backspace') && this.chosen.size && !this.drag) { e.preventDefault(); this.removeChosen(); }
+    else if ((e.key === 'Delete' || e.key === 'Backspace') && (this.chosen.size || this.thing != null) && !this.drag) { e.preventDefault(); if (this.chosen.size) this.removeChosen(); else this.removeThing(); }
   }
 
   commit() { this.changed(true); this.refresh(); }
@@ -490,7 +544,9 @@ export class Editor {
     const g = this.garden();
     this.chosen = new Set(g.plants.filter((p) => this.chosen.has(p.seed)).map((p) => p.seed));
     if (this.bed != null && !g.beds[this.bed]) this.bed = null;
-    if (this.bed == null || !g.beds[this.bed].points || this.point >= g.beds[this.bed].points.length) this.point = null;
+    if (!this.things()[this.thing]) this.thing = null;
+    const area = this.area();
+    if (!area?.points || this.point >= area.points.length) this.point = null;
     this.drawMarks();
     this.drawPanel();
   }
@@ -525,7 +581,14 @@ export class Editor {
       line.renderOrder = 9;
       this.marks.add(line);
     });
-    this.handles.show(this.hasHandles() ? g.beds[this.bed] : null, this.point);
+    this.things().forEach((t, i) => {
+      const pts = edgeOf(t).map(([x, z]) => new THREE.Vector3(x * FT, HEIGHT, z * FT));
+      const line = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: '#ffffff', depthTest: false, transparent: true, opacity: i === this.thing ? 1 : 0.35 }));
+      line.renderOrder = 9;
+      this.marks.add(line);
+    });
+    const t = this.things()[this.thing];
+    this.handles.show(this.hasHandles() ? this.area() ?? t : null, this.point, t && !this.area() ? handlesOf(t) : null);
   }
 
   dot(id) {
@@ -539,16 +602,18 @@ export class Editor {
     const counts = Map.groupBy(g.plants, (p) => p.plant);
     this.hint = el('p', { className: 'muted' });
     const kids = [
-      el('div', { className: 'tools modes' }, ...[['select', 'Select and move'], ['group', 'Select a group'], ['plant', 'Add plants'], ['bed', 'Draw a bed']].map(([t, text]) =>
+      el('div', { className: 'tools modes' }, ...[['select', 'Select and move'], ['group', 'Select a group'], ['plant', 'Add plants'], ['bed', 'Draw a bed'], ['thing', 'Other things']].map(([t, text]) =>
         button(text, () => this.setTool(t), { className: this.tool === t ? 'active' : '' }))),
       this.hint,
     ];
     this.hint.textContent = { select: `${Click} a plant or a bed. Drag a plant to move it. Double-${click} a plant to select its whole drift.${touch ? ' Use two fingers to zoom.' : ' Hold Shift to select more plants.'}`,
       group: `${Click} plants one by one, or drag a box around them. Then drag one of them to move them all.${touch ? '' : ' Hold Shift to add a box to the selection.'}`,
-      plant: this.brush == null ? `${Click} the ground to add a plant.${touch ? '' : ' The ring is its garden spacing. A red ring is closer to another plant than usual.'}` : 'Drag on the ground to paint a drift. The plants keep their garden spacing and stay clear of other plants. To move the view, ' + (touch ? 'use two fingers.' : 'drag with the right button.'), bed: this.shape === 'freehand' ? `Draw the edge of the bed with ${touch ? 'your finger' : 'the mouse'}, all the way around. The page makes the line smooth.${touch ? ' Zoom in with two fingers first for a small bed.' : ''}` : `Choose a shape. Then drag on the ground to set its size, or ${click} once for a bed of ${TAP_BED.join(' × ')} ft.` }[this.tool];
-    if (this.hasHandles()) this.hint.textContent = 'Drag a square or a circle to change the edge. A + adds a point. The arrows move the bed.';
+      plant: this.brush == null ? `${Click} the ground to add a plant.${touch ? '' : ' The ring is its garden spacing. A red ring is closer to another plant than usual.'}` : 'Drag on the ground to paint a drift. The plants keep their garden spacing and stay clear of other plants. To move the view, ' + (touch ? 'use two fingers.' : 'drag with the right button.'), bed: this.shape === 'freehand' ? `Draw the edge of the bed with ${touch ? 'your finger' : 'the mouse'}, all the way around. The page makes the line smooth.${touch ? ' Zoom in with two fingers first for a small bed.' : ''}` : `Choose a shape. Then drag on the ground to set its size, or ${click} once for a bed of ${TAP_BED.join(' × ')} ft.`, thing: kindHint(this.kind, this.shape, touch) }[this.tool];
+    const thing = this.things()[this.thing], area = this.area();
+    if (this.hasHandles()) this.hint.textContent = area ? `Drag a square or a circle to change the edge. A + adds a point. The arrows move the ${thing ? 'area' : 'bed'}.` : { fence: 'Drag a square to move one end. The arrows move the fence.', building: 'Drag a square to change its size. The arrows move it.', tree: 'The arrows move the tree.' }[groupOf(thing.kind)];
     const shapes = (active, act, more = []) => el('div', { className: 'tools shapes', role: 'group', ariaLabel: 'Shape' }, ...[...more, ...Object.entries(SHAPES)].map(([k, [text]]) => button(text, () => act(k), { className: k === active ? 'active' : '' })));
-    if (this.tool === 'bed') kids.push(shapes(this.shape, (k) => { this.shape = k; this.drawPanel(); }, [['freehand', ['Freehand']]]));
+    if (this.tool === 'thing') kids.push(kindRow(this.kind, (k) => { this.kind = k; this.drawPanel(); }));
+    if (this.tool === 'bed' || (this.tool === 'thing' && groupOf(this.kind) === 'ground')) kids.push(shapes(this.shape, (k) => { this.shape = k; this.drawPanel(); }, [['freehand', ['Freehand']]]));
     if (this.tool === 'plant') {
       // The chosen plant, and the plants that the garden already has, for a quick change.
       const ids = [...new Set([this.species, ...[...counts.keys()].sort((a, c) => this.index[a].name.localeCompare(this.index[c].name))])];
@@ -575,15 +640,21 @@ export class Editor {
       if (drift.length > picked.length) kids.push(button(`Select its drift (${drift.length})`, () => this.choose(drift)));
       if (all.length > Math.max(picked.length, drift.length)) kids.push(button(`Select all ${all.length} of its kind`, () => this.choose(all.map((x) => x.seed))));
     }
+    const pointTools = (b) => (b.points?.[this.point] ? [el('h3', { textContent: 'This point' }), button(b.points[this.point][2] ? 'Make it a corner' : 'Make it round', () => this.setBed(fitBed(b, b.points.with(this.point, [b.points[this.point][0], b.points[this.point][1], b.points[this.point][2] ? 0 : 1])))),
+      button('Remove the point', () => this.setBed(fitBed(b, b.points.toSpliced(this.point, 1)), 'An area needs at least three points.'))] : []);
+    if (thing) {
+      kids.push(...(area ? pointTools(area) : []), this.title = el('h3', { textContent: `${nameOf(thing)}, ${sizeText(thing)}` }));
+      if (area) kids.push(kindRow(thing.kind, (kind) => this.setBed({ ...area, kind }), ['concrete', 'asphalt', 'gravel', 'pavers', 'brick', 'deck']), shapes(area.points ? null : 'rectangle', (k) => this.setBed(reshape(area, k))));
+      kids.push(...thingPanel(thing, { button, remove: () => this.removeThing(), set: (t) => { if (area) this.setBed(t); else { g.things[this.thing] = t; const top = this.panel.scrollTop; this.commit(); this.panel.scrollTop = top; } } }));
+    }
     const b = g.beds[this.bed];
     if (b) {
       const mine = g.plants.filter((x) => inBed(b, x.x_ft, x.z_ft));
       const mix = this.mix();
       const name = el('input', { value: b.name, ariaLabel: 'Bed name' });
       name.onchange = () => { b.name = name.value.trim() || b.name; this.commit(); };
-      const open = this.hasHandles(), point = open && b.points?.[this.point], edges = b.points?.every((x) => x[2]) ? 'round' : b.points?.some((x) => x[2]) ? 'both' : 'straight';
-      if (point) kids.push(el('h3', { textContent: 'This point' }), button(point[2] ? 'Make it a corner' : 'Make it round', () => this.setBed(fitBed(b, b.points.with(this.point, [point[0], point[1], point[2] ? 0 : 1])))),
-        button('Remove the point', () => this.setBed(fitBed(b, b.points.toSpliced(this.point, 1)), 'A bed needs at least three points.')));
+      const open = this.hasHandles(), edges = b.points?.every((x) => x[2]) ? 'round' : b.points?.some((x) => x[2]) ? 'both' : 'straight';
+      if (open) kids.push(...pointTools(b));
       kids.push(this.title = el('h3', { textContent: `Bed, ${sizeOf(b)}, ${mine.length} plants` }), ...(open ? [shapes(b.points ? null : 'rectangle', (k) => this.setBed(reshape(b, k)))] : []), name,
         button('Suggest plants…', () => this.suggest(), { className: 'main', title: 'Plants that fit this bed and bloom when its other plants do not' }),
         button('Choose a mix…', () => this.chooseMix(), { className: 'main' }),
@@ -608,7 +679,7 @@ export class Editor {
         ...(edges === 'straight' || !b.points ? [] : [button('Straight edges', () => this.setBed(fitBed(b, b.points.map(([x, z]) => [x, z]))))])] : []),
         button('Delete the bed', () => { g.beds.splice(this.bed, 1); this.selectBed(null); this.commit(); }, { title: 'The plants stay' }));
     }
-    if (!b && !p && (g.beds.length || g.plants.length) && this.tool === 'select') kids.push(button('Clear the garden', () => { g.beds = []; g.plants = []; this.clear(); this.tool = 'bed'; this.commit(); this.hint.textContent = 'The garden is empty. Draw a bed, or press Undo to get everything back.'; }, { title: 'Removes all beds and plants' }));
+    if (!b && !p && !thing && (g.beds.length || g.plants.length || this.things().length) && this.tool === 'select') kids.push(button('Clear the garden', () => { g.beds = []; g.plants = []; delete g.things; this.clear(); this.tool = 'bed'; this.commit(); this.hint.textContent = 'The garden is empty. Draw a bed, or press Undo to get everything back.'; }, { title: 'Removes all beds, plants and other things' }));
     const top = el('div', { className: 'top' }, el('div', { className: 'bar' }, el('h3', { textContent: `Edit: ${g.name}` }),
       button('Undo', () => this.undo()), button('Redo', () => this.redo()), button('Done', () => this.finish(), { className: 'main' })), kids.shift());
     this.panel.replaceChildren(top, ...kids);

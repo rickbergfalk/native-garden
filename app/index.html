@@ -49,7 +49,10 @@
   #editor h3 { margin: 6px 0; font-size: 13px; }
   #editor .tools { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0; }
   #editor .palette { margin: 6px 0; }
-  #editor .size { display: flex; gap: 10px; margin: 4px 0; }
+  #editor .paint button { width: 40px; height: 40px; padding: 0; margin: 0; border: 2px solid #fff; border-radius: 50%; background: var(--paint); box-shadow: 0 0 0 1px #b9bbae; cursor: pointer; }
+  #editor .paint button.active { background: var(--paint); border-color: #fff; box-shadow: 0 0 0 3px #2f5d3a; }
+  #editor .paint { gap: 9px; padding: 3px; }
+  #editor .size { display: flex; flex-wrap: wrap; gap: 6px 10px; margin: 4px 0; }
   #editor .size input { width: 70px; margin-left: 6px; }
   #editor .palette button, #editor .palette label { display: block; width: 100%; text-align: left; margin: 2px 0; }
   #editor button { padding: 4px 7px; margin: 2px 2px 2px 0; }
@@ -128,7 +131,9 @@
   body.playing #name { bottom: calc(var(--dock, 190px) + 10px); }
 
   /* The name of the plant that the user clicked. */
-  #grid { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); font: 600 13px system-ui, sans-serif; color: #26302a; background: #fffd; border: 0; border-radius: 6px; padding: 6px 11px; cursor: pointer; }
+  #grid { position: fixed; right: 378px; top: 18px; font: 600 13px system-ui, sans-serif; color: #26302a; background: #fffd; border: 0; border-radius: 6px; padding: 6px 11px; cursor: pointer; }
+  /* In the editor on a computer, the left side is full. */
+  body.editing #strip { left: 290px; }
   #compass { position: fixed; right: 322px; top: 10px; width: 46px; height: 46px; padding: 0; border: 0; border-radius: 50%; background: #fffe; box-shadow: 0 1px 5px #0003; cursor: pointer; }
   #compass span { position: absolute; inset: 0; font: 700 12px/18px system-ui, sans-serif; color: #b8352c; }
   #compass i { position: absolute; left: 50%; top: 17px; margin-left: -5px; border: solid #0000; border-width: 0 5px 20px; border-bottom-color: #b8352c; }
@@ -217,7 +222,7 @@
     #dock { display: block; }
     body.editing #dock { display: none; }
     #compass { right: calc(12px + env(safe-area-inset-right)); top: calc(10px + env(safe-area-inset-top)); }
-    #grid { left: calc(12px + env(safe-area-inset-left)); top: calc(58px + env(safe-area-inset-top)); bottom: auto; transform: none; min-height: 36px; border-radius: 9px; }
+    #grid { left: calc(12px + env(safe-area-inset-left)); top: calc(58px + env(safe-area-inset-top)); right: auto; min-height: 36px; border-radius: 9px; }
     #name { bottom: calc(var(--dock, 190px) + 10px); width: max-content; }
     body.editing #name { display: none; }
 
@@ -256,7 +261,8 @@
     #editor .modes button + button { border-left: 0; }
     #editor .shapes { flex-wrap: nowrap; overflow-x: auto; margin: 6px -14px; padding: 0 14px; }
     #editor .shapes button { flex: none; margin: 0; }
-    #editor .size input { width: 84px; font-size: 16px; }
+    #editor .size label { display: flex; flex-direction: column; font-size: 13px; }
+    #editor .size input { width: 92px; margin: 2px 0 4px; font-size: 16px; }
     #editor .palette { display: flex; overflow-x: auto; gap: 6px; margin: 8px -14px; padding: 0 14px; }
     #editor .palette button { width: auto; flex: none; margin: 0; }
 

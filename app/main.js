@@ -12,6 +12,8 @@ import { buildSite, box, mat, FT } from './yard/site.js';
 import { fillYard, spacingOf } from './yard/planting.js';
 import { newPlants } from './reseed.js';
 import { PlantField } from './yard/field.js';
+import { Things } from './yard/things.js';
+import { boxOf, highOf, clear } from './things.js';
 import { SunMap, classColor } from './yard/sunlight.js';
 import { Cameras } from './yard/cameras.js';
 import { Editor } from './yard/editor.js';
@@ -120,7 +122,7 @@ sun.shadow.bias = -0.0004;
 Object.assign(sun.shadow.camera, { near: 10, far: 6000 });
 // The shadow picture covers a house lot, or on open land only the garden, so that its shadows are sharp.
 function fitShadows() {
-  const far = Y.house ? 60 : Math.min(60, 12 + Math.max(10, ...G.beds.flatMap((b) => [b.x0_ft, b.x1_ft, b.z0_ft, b.z1_ft]).concat(G.plants.flatMap((p) => [p.x_ft, p.z_ft])).map(Math.abs))), r = far * FT;
+  const far = Y.house ? 60 : Math.min(90, 12 + Math.max(10, ...[...G.beds, ...(G.things ?? []).map(boxOf)].flatMap((b) => [b.x0_ft, b.x1_ft, b.z0_ft, b.z1_ft]).concat(G.plants.flatMap((p) => [p.x_ft, p.z_ft])).map(Math.abs))), r = far * FT;
   if (sun.shadow.camera.right === r) return;
   Object.assign(sun.shadow.camera, { left: -r, right: r, top: r, bottom: -r });
   sun.shadow.camera.updateProjectionMatrix();
@@ -156,12 +158,15 @@ function showBeds() {
   return true;
 }
 showBeds();
+const things = new Things(site);
+things.show(G.things ?? []);
 field = new PlantField(site, { species, sizes: state.sizes, dieOff: state.lives !== 'return', seed: Y.planting.seed, soilAt: (x, z) => (bedAt(x, z) ? BED_TOP : 0) });
 const spots = new Map(); // seed -> the plant in the field
 const young = new Map(); // the same, for the new plants in empty spots
 
 // Put the garden's current beds and plants in the scene: add, remove and move what changed.
 function showGarden() {
+  if (things.show(G.things ?? [])) shadowsOld = true;
   const bedsChanged = showBeds(), left = new Set(spots.keys());
   for (const p of G.plants) {
     const n = toScene(p), s = spots.get(p.seed);
@@ -198,16 +203,17 @@ function showStrip() {
   strip?.show(rows);
   dock.show(rows, index);
 }
-const sunMap = new SunMap(site, Y, place);
+const sunMap = new SunMap(site, Y, place, (day) => things.blockers(day));
 
 // What the cameras look at. At a house: the bed farthest out the front. On open land, and for the
 // plan: the whole garden.
-function wholeGarden() {
-  const at = [...G.beds, ...G.plants.map((p) => ({ x0_ft: p.x_ft - 1, x1_ft: p.x_ft + 1, z0_ft: p.z_ft - 1, z1_ft: p.z_ft + 1 }))];
+// all: with the things that are not plants. A garden with nothing else always counts them.
+function wholeGarden(all = false) {
+  const at = [...(all || !(G.beds.length || G.plants.length) ? (G.things ?? []).map(boxOf) : []), ...G.beds, ...G.plants.map((p) => ({ x0_ft: p.x_ft - 1, x1_ft: p.x_ft + 1, z0_ft: p.z_ft - 1, z1_ft: p.z_ft + 1 }))];
   if (!at.length) return Y.house ? { x0_ft: 1, x1_ft: 19, z0_ft: 25, z1_ft: 30 } : { x0_ft: -8, x1_ft: 8, z0_ft: -5, z1_ft: 5 };
   return { x0_ft: Math.min(...at.map((b) => b.x0_ft)), x1_ft: Math.max(...at.map((b) => b.x1_ft)), z0_ft: Math.min(...at.map((b) => b.z0_ft)), z1_ft: Math.max(...at.map((b) => b.z1_ft)) };
 }
-const focus = (kind) => (Y.house && G.beds.length && kind !== 'plan' ? G.beds.reduce((a, b) => (b.z0_ft + b.z1_ft > a.z0_ft + a.z1_ft ? b : a)) : wholeGarden());
+const focus = (kind) => (Y.house && G.beds.length && kind !== 'plan' && kind !== 'all' ? G.beds.reduce((a, b) => (b.z0_ft + b.z1_ft > a.z0_ft + a.z1_ft ? b : a)) : wholeGarden(kind === 'all'));
 function freeArea() {
   const box = (id) => (render ? { width: 0, height: 0 } : $(id).getBoundingClientRect());
   const w = render ? W : innerWidth, h = render ? H : innerHeight, wide = !isPhone();
@@ -220,15 +226,16 @@ function freeArea() {
   return { w, h, left: $('editor').style.display === 'block' ? box('left').width + 10 : 0, right: box('panel').width, top: 40, bottom: Math.min(h * 0.4, box('strip').height + 10) };
 }
 // Points of the garden: the edges of the beds, and each plant from the ground to its top.
-const marks = () => [...G.beds.flatMap((b) => outlineOf(b).map(([x_ft, z_ft]) => ({ x_ft, z_ft, y_in: 0 }))),
+const marks = () => [...(G.things ?? []).flatMap((t) => { const b = boxOf(t); return [[b.x0_ft, b.z0_ft], [b.x1_ft, b.z0_ft], [b.x0_ft, b.z1_ft], [b.x1_ft, b.z1_ft]].flatMap(([x_ft, z_ft]) => [0, highOf(t) * 6].map((y_in) => ({ x_ft, z_ft, y_in }))); }),
+  ...G.beds.flatMap((b) => outlineOf(b).map(([x_ft, z_ft]) => ({ x_ft, z_ft, y_in: 0 }))),
   ...G.plants.flatMap((p) => { const high = species[p.plant]?.plant.height_in?.value?.max ?? 0; return [0, 0.45, 0.9].map((k) => ({ x_ft: p.x_ft, z_ft: p.z_ft, y_in: k * high })); })];
-const cameras = new Cameras(site, Y, renderer.domElement, W / H, focus, freeArea, marks);
+const cameras = new Cameras(site, Y, renderer.domElement, W / H, focus, freeArea, marks, (a, b) => clear(G.things ?? [], a, b, 5.5));
 
 // Dates. The calendar year stays fixed (the sun needs a real date). The plants' year is "Year N".
 const YEAR = Number(state.date.slice(0, 4));
 const dateOfDay = (d) => new Date(Date.UTC(YEAR, 0, 1 + d)).toISOString().slice(0, 10);
 const fmtDate = () => new Date(`${state.date}T12:00:00`).toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
-const updatePlants = () => { showNewPlants(); field.setTime(dayOfYear(state.date), state.age); strip?.setDay(field.day); };
+const updatePlants = () => { showNewPlants(); things.setDay(dayOfYear(state.date)); field.setTime(dayOfYear(state.date), state.age); strip?.setDay(field.day); };
 
 // The light: the real sun of the date, always at the same solar hour, so its height and the shadows follow
 // the season. It never goes under LOW_SUN, so a winter day in the far north is not dark.
@@ -244,12 +251,17 @@ function updateLabel() {
   if (isPhone() && !render) { $('label').textContent = G.name; return; }
   $('label').textContent = `${cameras.name} · Year ${state.age}, ${fmtDate()}${state.sizes === 'realistic' ? ' · life-size parts' : ''}${state.lives === 'dieoff' ? ' · plants die off' : state.lives === 'reseed' ? ' · plants die off and reseed' : ''}`;
 }
+// The haze starts behind the garden, also when the view is far away.
+function fitHaze() {
+  const c = cameras.current, near = c.isPerspectiveCamera ? Math.max((Y.house ? 120 : 45) * FT, c.position.length()) : 1e6;
+  Object.assign(haze, { near, far: near + (Y.house ? 105 : 180) * FT });
+}
 function setCamera(kind, az) {
   cameras.set(kind, az);
   // From above, a small compass shows north. It leads to the dial.
   $('compass').hidden = cameras.kind !== 'plan';
   $('compass').firstElementChild.style.transform = `rotate(${THREE.MathUtils.radToDeg(site.rotation.y)}deg)`;
-  Object.assign(haze, cameras.current.isPerspectiveCamera ? { near: (Y.house ? 120 : 45) * FT, far: 225 * FT } : { near: 1e6, far: 2e6 });
+  fitHaze();
   updateLabel();
 }
 
@@ -516,6 +528,7 @@ function setEdit(on) {
   if (on) startedEmpty = !G.plants.length;
   if (startedEmpty && on) { if (G.beds.length) editor.bed = 0; else editor.tool = 'bed'; } // empty land starts with a bed to draw
   editor.setOn(on);
+  things.fromAbove(on);
   grid.editing = on;
   showGardenName();
   if (on) { setCamera('plan'); return; }
@@ -596,7 +609,7 @@ if (render) {
     }
     seen = slow = 0;
   }
-  window.yard = { editor, dock, wake, speed: () => ({ sharpness, shadowEvery, resting }), picker, garden: () => G, renderer, scene, field, cameras, state, sun }; // for the console and for speed checks
+  window.yard = { editor, dock, wake, speed: () => ({ sharpness, shadowEvery, resting }), things, sunMap, picker, garden: () => G, renderer, scene, field, cameras, state, sun }; // for the console and for speed checks
   renderer.shadowMap.autoUpdate = false;
   let shadowMerges = -1, shadowsAt = 0;
   let last = performance.now(), frames = 0, since = last, ready = false;
@@ -630,6 +643,7 @@ if (render) {
     buildMs = field.work(buildBudget(), cameras.current);
     last = now;
     cameras.update();
+    fitHaze();
     grid.update();
     // Shadows cost a second drawing of every plant, so redraw them only after a change, and while
     // things keep changing, at most every 80 ms.
