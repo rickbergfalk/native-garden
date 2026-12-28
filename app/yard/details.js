@@ -4,6 +4,7 @@ import { PLACES, emptyGarden } from '../garden.js';
 import { stateOptions } from '../states.js';
 import { exportFile } from './gardens.js';
 import { northDial } from './north.js';
+import { cleanThings, coverAt } from '../things.js';
 
 // The first bed of a new garden: width and depth in feet.
 const BEDS = [['8,4', 'Small bed, 8 × 4 ft'], ['12,6', 'Medium bed, 12 × 6 ft'], ['20,10', 'Large bed, 20 × 10 ft'], ['', 'Empty land (I draw the beds)']];
@@ -13,7 +14,7 @@ const button = (textContent, onclick, className = '') => el('button', { textCont
 
 export class Details {
   // editable: the garden on show is the user's own. garden(), state(): as they are now.
-  // index: the species cards. does: { rename(name), state(code), north(deg), share() (what to tell the user), copy(), gardens(), remove(), create(garden) }.
+  // index: the species cards. does: { rename(name), state(code), north(deg), things(list), share() (what to tell the user), copy(), gardens(), remove(), create(garden) }.
   constructor({ garden, editable, store, siteInfo, index, state, does }) {
     Object.assign(this, { garden, editable, store, siteInfo, index, state, does, isNew: false });
     this.title = el('h2');
@@ -49,6 +50,24 @@ export class Details {
     return s;
   }
 
+  // The other things (house, paving, fences, trees) of another garden at the same place, for a correction that belongs in
+  // each design. The beds and the plants stay. Only gardens whose things differ are in the list.
+  others(field) {
+    const g = this.garden(), now = JSON.stringify(g.things ?? []);
+    const from = this.store.list().flatMap(({ g: o }) => {
+      try { const things = cleanThings(o.things ?? []); return o.place === g.place && things.length && JSON.stringify(things) !== now ? [{ name: o.name, things }] : []; } catch { return []; }
+    });
+    if (!from.length) return [];
+    const s = el('select', { ariaLabel: 'Other things' }, new Option('Keep them as they are', ''), ...from.map((o, i) => new Option(`Use those of "${o.name}"`, i)));
+    s.onchange = () => {
+      const { name, things } = from[s.value], was = g.things ?? [];
+      const put = (list, ...say) => { this.does.things(list); this.draw(); this.note.replaceChildren(...say); this.note.scrollIntoView({ block: 'nearest' }); };
+      const under = g.plants.filter((p) => coverAt(things, p.x_ft, p.z_ft) >= 0).length;
+      put(things, `This garden now has the other things of "${name}".${under ? ` ${under} of its plants now ${under === 1 ? 'stands' : 'stand'} inside a building.` : ''} `, button('Undo', () => put(was, 'The other things are as before.')));
+    };
+    return [field('Other things', s, 'House, paving, fences and trees. The beds and the plants stay.')];
+  }
+
   draw() {
     const g = this.garden(), n = Object.keys(this.store.all()).length;
     const field = (text, input, more = '') => el('label', {}, text, input, ...(more ? [el('small', { textContent: more })] : []));
@@ -67,6 +86,7 @@ export class Details {
     this.body.replaceChildren(field('Name', this.name), field('State', this.states((code) => this.does.state(code)), 'For the sun and the list of native plants.'),
       // A house yard has its own direction.
       ...(g.place === 'open-land' ? [el('h3', { textContent: 'North' }), el('small', { textContent: 'Turn the garden until it lies as on a map. North is up, and the sun follows.' }), northDial(g, this.index, (deg) => this.does.north(deg))] : []),
+      ...this.others(field),
       el('div', { className: 'do' }, share, button('Export a file', () => exportFile(this.garden())), button('Delete', () => { this.box.close(); this.does.remove(); })), all);
   }
 

@@ -1,5 +1,5 @@
 // "My gardens": every garden of this browser as a card with a picture from above, and what to do with it.
-import { emptyGarden, parseGarden } from '../garden.js';
+import { emptyGarden, parseGarden, withoutPlants } from '../garden.js';
 import { outlineOf } from '../shape.js';
 import { COLORS, boxOf, edgeOf, groupOf } from '../things.js';
 import { stateName } from '../states.js';
@@ -104,7 +104,9 @@ export class Gardens {
     const card = el('div', { className: here ? 'card here' : 'card' },
       el('button', { className: 'go', title: 'Open this garden', onclick: () => (here ? this.box.close() : this.does.open(link(id))) }, this.picture(g),
         el('span', {}, title, el('span', { textContent: facts }), el('span', { textContent: changed ? `Changed ${when(changed)}` : 'No date: saved before dates were kept' }), ...(here ? [el('span', { className: 'now', textContent: 'On show now' })] : []))));
-    card.append(el('div', { className: 'acts' }, act('Copy', () => this.try(() => { this.store.add({ ...g, name: this.store.newName(`${g.name} (copy)`) }); this.draw(`Made a copy of "${g.name}".`); })), act('Delete', () => this.remove(id))));
+    const copy = (from, more) => this.try(() => { this.store.add({ ...from, name: this.store.newName(`${g.name} (copy)`) }); this.draw(`Made a copy of "${g.name}"${more}.`); });
+    card.append(el('div', { className: 'acts' }, act('Copy', () => copy(g, '')),
+      ...(g.plants?.length || g.waiting?.length ? [act('Copy without plants', () => copy(withoutPlants(g), ' without its plants'))] : []), act('Delete', () => this.remove(id))));
     return card;
   }
 

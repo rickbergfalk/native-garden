@@ -477,6 +477,13 @@ function setNorth(deg) {
   setCamera(cameras.kind);
   applySun(); refreshSunMap();
 }
+// The things that are not plants, all at once (from another garden).
+function setThings(list) {
+  if (list.length) G.things = list; else delete G.things;
+  editor.clear();
+  changed(true);
+  editor.refresh();
+}
 const picker = new Picker({ index, home: () => home, onHome: setHome });
 const pick = (options) => { if (seasonPlaying) setPlay(false); return picker.open(options); };
 $('guide').onclick = () => pick();
@@ -510,7 +517,7 @@ const details = new Details({
   garden: () => G, editable, store, siteInfo, index, state: () => home.state,
   does: {
     rename: (name) => { G.name = name; changed(true); editor.refresh(); showGardenName(); },
-    state: (code) => setHome({ state: code }), north: setNorth, share: () => shareGarden(G, touch), copy, gardens: () => showGardens(),
+    state: (code) => setHome({ state: code }), north: setNorth, things: setThings, share: () => shareGarden(G, touch), copy, gardens: () => showGardens(),
     remove: () => { showGardens(); gardens.remove(savedId); }, create: (g) => addGarden(g, '&edit=1'),
   },
 });

@@ -23,6 +23,9 @@ export function emptyGarden(name, place) {
   return { format: FORMAT, name, place, beds: [], plants: [] };
 }
 
+// The same setting for another design: everything but the plants. The note goes too, because it speaks of the plants.
+export function withoutPlants({ waiting, note, ...g }) { return { ...structuredClone(g), plants: [] }; }
+
 // Check a garden from a file or from the browser's storage, and return a clean copy. Throws an
 // Error with a message for the user. `known` is the list of species ids that have models.
 // A plant that is not known goes to `waiting`, with its place in the list (`at`). The garden opens without it and
