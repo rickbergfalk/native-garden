@@ -23,7 +23,7 @@ import { Picker } from './yard/picker.js';
 import { Details } from './yard/details.js';
 import { ColorStrip } from './yard/strip.js';
 import { Dock, bestDay } from './yard/dock.js';
-import { welcome, isFirstVisit } from './yard/welcome.js';
+import { welcome, isFirstVisit, notice, isNoticeDue } from './yard/welcome.js';
 import { yearOfColor } from './bloom.js';
 import { isPhone, touch, Click } from './phone.js';
 import { loadState, saveState, sunAt } from './states.js';
@@ -654,7 +654,7 @@ if (render) {
     if (field.merges !== shadowMerges) { shadowMerges = field.merges; shadowsOld = true; }
     if (shadowsOld && now - shadowsAt > shadowEvery) { renderer.shadowMap.needsUpdate = true; shadowsOld = false; shadowsAt = now; }
     renderer.render(scene, cameras.current);
-    if (!ready) { ready = true; begin(); }
+    if (!ready) { ready = true; begin(); if (isNoticeDue(localStorage) && !document.getElementById('welcome')) notice(localStorage); }
   });
 }
 

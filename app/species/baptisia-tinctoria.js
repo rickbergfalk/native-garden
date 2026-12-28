@@ -1,13 +1,14 @@
 // Baptisia tinctoria (yellow wild indigo): a round, bushy plant like a small shrub. In spring bare, dark stalks come up, and
 // then small, blue-green leaves of three round leaflets open. In summer small, loose clusters of yellow pea flowers stand at the
-// ends of all the branches. Small, round pods turn blue-black, and then the whole plant turns black and stands, a dark frame.
+// ends of all the branches. Small, round pods turn blue-black, and then the whole plant turns black. Early in the winter the dead
+// plant breaks off at the ground, lies on its side and rolls away. Only short stubs are left.
 // The module exports sharedLooks(P, seed) and buildPlant(P, plant, seed, looks, state), like the other species.
 //
 // The branches come from ../branching.js. One strip of 4 triangles shows a leafy twig with several leaves (../compound.js). A
 // flower is a folded card of 4 triangles and a solid spindle of 6 (../corolla.js), and a pod is a spindle of 6.
 
 import * as THREE from 'three';
-import { makeRng, bell, stemMaterial, lerp } from '../parts.js';
+import { makeRng, bell, rad, stemMaterial, lerp } from '../parts.js';
 import { stemCount } from '../season.js';
 import { branchedStem, leafStage } from '../branching.js';
 import { trefoilTexture } from '../compound.js';
@@ -49,7 +50,9 @@ export function buildPlant(P, plant, seed, looks = null, state = BLOOM) {
   const { min: lo, max: hi } = plant.height_in.value, spread = plant.spread_in.value, prng = makeRng(seed * 31 + 5);
   const H = bell(prng, lerp(lo, hi, P.height_range[0]), lerp(lo, hi, P.height_range[1])), R = bell(prng, lerp(spread.min, spread.max, P.spread_range[0]), lerp(spread.min, spread.max, P.spread_range[1])) / 2, lush = prng.next(), turned = prng.uniform(0, TAU);
   const greenC = mix(rgb(P.leaf_color), rgb(P.leaf_color_2), lush), yellow = mix(rgb(P.flower_colors[0]), rgb(P.flower_colors[1]), prng.next()), clock = flowerClock(st);
-  const leaves = builder(4000), stems = builder(5000), flowers = builder(6000), marks = [];
+  const leaves = builder(4000), stems = builder(5000), flowers = builder(6000), stubs = builder(200), marks = [];
+  // Each plant breaks off at its own time in the winter. Next it lies on its side, and then the wind takes it away.
+  const breaks = prng.next() < 0.5 ? S.breaks_off[0] : S.breaks_off[1], wild = st.winterForm === 'collapsed' && (st.dead || st.oldLeaves), down = wild && st.winter >= breaks, away = down && (st.winter >= breaks + S.lies_for || !!st.leafGrow);
 
   function clump(bloomYear, maturity, old, decay = 0) {
     const wear = old ? st.winter : 0, how = { old, decay, wear }, n = bloomYear ? stemCount(S.first_bloom_stems, P.stems, bloomYear, P.stem_years) : S.seedling_shoots, size = bloomYear ? lerp(S.first_bloom_size, 1, Math.min(1, (bloomYear - 1) / 2)) : S.young_size * maturity;
@@ -59,6 +62,11 @@ export function buildPlant(P, plant, seed, looks = null, state = BLOOM) {
       // The bare stalks come up first. The branches and the leaves follow.
       const g = old ? 1 : ease(ramp(0, 0.6, st.leafGrow)) * (bloomYear ? lerp(S.spring_height, 1, ease(ramp(0, 0.7, st.stemGrow))) : 1), opened = old ? 1 : ramp(0.3, 0.95, st.leafGrow), dry = old ? 1 : ramp(0.45, 1, st.fall);
       if (g < 0.03) continue;
+      if (old && down) {
+        const at = V(Math.cos(phi) * R * P.crown_share * f, 0, Math.sin(phi) * R * P.crown_share * f), c = scaled(rgb(S.old_stem_color), shade);
+        tube(stubs, [at, at.clone().addScaledVector(yawDir(phi), 0.4).setY(lerp(...S.stub_in, falls))], [P.stem_width_in / 2, P.stem_width_in / 2], [c, c], 3);
+        if (away) continue;
+      }
       const alive = mix(rgb(S.shoot_color), rgb(P.stem_color), opened), base = scaled(mix(mix(alive, rgb(S.dead_stem_color), dry), rgb(S.old_stem_color), wear), shade), top = scaled(mix(mix(mix(rgb(S.shoot_color), rgb(P.twig_color), opened), rgb(S.dead_stem_color), dry), rgb(S.old_stem_color), wear), shade), color = (u) => mix(base, top, u);
       branchedStem({ P, stems, seed, id: i, base: V(Math.cos(phi) * R * P.crown_share * f, 0, Math.sin(phi) * R * P.crown_share * f), height: tall, yaw: phi, leanDeg: rng.uniform(...P.stem_lean_deg) + f * P.edge_lean_deg * (R / H) + (dry * 0.2 + wear * 0.8) * falls * S.old_stem_lean_deg, grown: g, x: old ? 9 : clock - lag, size: lerp(0.45, 1, size), color,
         leaf(id, at, leafYaw, u, own0, level) {
@@ -99,8 +107,15 @@ export function buildPlant(P, plant, seed, looks = null, state = BLOOM) {
   if (st.leafGrow > 0) clump(st.bloomYear, step05(st.maturity), !!st.dead);
   if ((st.dead && !st.leafGrow) || st.oldStems || st.oldLeaves) clump(st.oldBloomYear, step05(st.lastMaturity), true, st.oldDecay);
 
-  const root = new THREE.Group();
-  for (const mesh of [stems.mesh(stemMaterial), leaves.mesh(looks.leafMat), flowers.mesh(looks.flowerMat)]) if (mesh) root.add(mesh);
+  const root = new THREE.Group(), top = new THREE.Group();
+  for (const mesh of [stems.mesh(stemMaterial), leaves.mesh(looks.leafMat), flowers.mesh(looks.flowerMat)]) if (mesh) (down && !st.leafGrow ? top : root).add(mesh);
+  if (top.children.length) { // The broken plant lies on its side, on the ends of its branches.
+    top.quaternion.setFromAxisAngle(V(Math.cos(turned), 0, Math.sin(turned)), rad(S.lies_deg));
+    top.position.y = -new THREE.Box3().setFromObject(top, true).min.y;
+    root.add(top);
+  }
+  const left = stubs.mesh(stemMaterial);
+  if (left) root.add(left);
   // The first head is the best open flower at the front, for the close camera of plant.html.
   return { root, heads: marks.sort((a, b) => b.score - a.score).map((m) => m.p) };
 }

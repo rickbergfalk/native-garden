@@ -21,6 +21,13 @@ export function stageOf(cal, day, age, step = 0.1) {
     head: round(st.head, step), oldDecay: round(st.oldDecay, 0.2), winter: round(st.winter, 0.2), maturity: round(st.maturity, 0.05), lastMaturity: round(st.lastMaturity, 0.05) };
 }
 
+// Whether a plant that showed `a` on the last days of a year still looks so in state b, early in the next year.
+// The audit (year-end change) checks that each model draws the same on both sides of New Year's night.
+export function isAsleep(a, b) {
+  return !!a.dead && !!b.dead && !a.gone && !b.gone && a.winter === b.winter && !b.leafGrow && a.support === b.support && JSON.stringify(a.reach) === JSON.stringify(b.reach)
+    && a.bloomYear === b.oldBloomYear && a.maturity === b.lastMaturity;
+}
+
 export class PlantField {
   // species: id -> { mod, P, plant } from loadSpecies. soilAt(x, z): the ground height at a point.
   // sizes: id -> its rows in footprints.json. Without them, no plant leans on another.
@@ -122,6 +129,9 @@ export class PlantField {
   // Last year's stems keep last year's form until the new shoots come up.
   leanOnNeighbors(year) {
     const all = [...this.spots].filter((s) => this.sizes[s.plant] && this.lives(s, year)), cells = new Map(), CELL_IN = 60;
+    // The next year asks for this year again.
+    const key = `${year}|` + all.map((s) => `${s.seed},${s.x},${s.z},${this.vigorOf(s, year)}`).join(';'), known = this.leans?.find((l) => l.key === key);
+    if (known) return known.steps;
     const at = (x, z) => `${Math.floor(x / CELL_IN)},${Math.floor(z / CELL_IN)}`;
     const with_ = all.map((s) => ({ s, x: s.x, z: s.z, size: sizeAt(this.sizes[s.plant], s.cal.annual ? 1 : this.ageOf(s, year), this.vigorOf(s, year)) }));
     for (const o of with_) { const k = at(o.x, o.z); if (!cells.has(k)) cells.set(k, []); cells.get(k).push(o); }
@@ -131,6 +141,7 @@ export class PlantField {
       for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (const q of cells.get(at(o.x + i * CELL_IN, o.z + j * CELL_IN)) ?? []) if (q !== o) near.push({ size: q.size, x: q.x - o.x, z: q.z - o.z });
       steps.set(o.s, { support: stepOf(supportOf(o.size, near)), ...(o.s.sp.P.season.age_limit ? {} : { reach: reachOf(o.size, near) }) });
     }
+    this.leans = [{ key, steps }, ...(this.leans ?? [])].slice(0, 2);
     return steps;
   }
 
@@ -158,6 +169,9 @@ export class PlantField {
     if (old < 0.95) Object.assign(st, { lastMaturity: fifth(st.lastMaturity * old), oldBloomYear: st.oldBloomYear && Math.max(1, Math.round(st.oldBloomYear * old)) });
     if (s.form) Object.assign(st, s.form[this.day < s.cal.emerge ? 0 : 1]);
     const key = JSON.stringify(st);
+    // On New Year's night the numbers of the year move on (this year's stems are last year's), but a dormant plant looks the same.
+    if (s.key !== null && key !== s.key && this.age === s.year + 1 && s.key === s.nextKey && isAsleep(s.next, st)) { s.key = s.nextKey = key; s.next = st; }
+    s.year = this.age;
     if (key === s.key) { this.pending.delete(s); s.since = null; return; }
     s.next = st;
     s.nextKey = key;

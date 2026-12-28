@@ -196,6 +196,12 @@
   #details .note { margin: 12px 0 0; }
   #welcome { width: min(400px, calc(100vw - 32px)); box-sizing: border-box; border: 0; border-radius: 18px; padding: 22px 20px 12px; color: #26302a; background: #fbfaf5; box-shadow: 0 10px 50px #0006; }
   #welcome::backdrop { background: #1c262059; }
+  #notice { width: min(340px, calc(100vw - 32px)); box-sizing: border-box; border: 0; border-radius: 18px; padding: 20px; color: #26302a; background: #fbfaf5; box-shadow: 0 10px 50px #0006; }
+  #notice::backdrop { background: #1c262059; }
+  :is(#notice, #welcome .notice) :is(b, span) { display: block; line-height: 1.4; }
+  #notice b { font-size: 20px; color: #2f5d3a; } #notice span { margin: 6px 0 16px; font-size: 16px; }
+  #notice button { width: 100%; padding: 12px; font: 600 16px system-ui, sans-serif; color: #fff; background: #2f5d3a; border: 0; border-radius: 12px; cursor: pointer; }
+  #welcome .notice { margin: 0 0 14px; padding: 10px 12px; font-size: 14px; background: #f6ecc9; border-radius: 12px; }
   #welcome h1 { margin: 0 0 6px; font-size: 25px; letter-spacing: -0.01em; color: #2f5d3a; }
   #welcome p { margin: 0 0 16px; font-size: 16px; line-height: 1.4; }
   #welcome label { display: block; margin: 0 0 14px; font-size: 15px; font-weight: 600; }
