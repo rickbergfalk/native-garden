@@ -8,7 +8,7 @@ import { paintStroke } from '../layout.js';
 import { Click, click, touch } from '../phone.js';
 import { SHAPES, outlineOf, pointsOf, middleOfSide, areaOf, roomOf, fitBed, reshape, resize, turnBed, turnSpot, traced } from '../shape.js';
 import { Handles } from './handles.js';
-import { groupOf, startOf, nameOf, boxOf, edgeOf, thingAt, coverAt, shifted, handlesOf, pulled, doorOf, doorTo, outOf, joined, isJoined, joinedTo, carried } from '../things.js';
+import { groupOf, startOf, nameOf, boxOf, edgeOf, thingAt, coverAt, shifted, handlesOf, pulled, joined, isJoined, joinedTo, carried } from '../things.js';
 import { kindRow, kindHint, thingPanel, sizeText } from './thing-panel.js';
 import { nextSeed, inBed, inBox, driftOf, plantNear, tooClose, toScene, fromScene } from '../garden.js';
 
@@ -387,7 +387,6 @@ export class Editor {
   dragHandle(d, at) {
     const { h, was, bed } = d, dx = half(at.x - d.at.x), dz = half(at.z - d.at.z);
     if (was.kind && groupOf(was.kind) !== 'ground') {
-      if (h.kind === 'door') { Object.assign(bed, doorTo(was, at.x, at.z, this.things())); return; }
       const others = this.others(bed), move = h.kind === 'move';
       Object.assign(bed, joined(move ? shifted(was, dx, dz) : pulled(was, h.i, at.x, at.z, others), others, { ends: move }));
       this.carry(was, bed, d.carry);
@@ -623,14 +622,6 @@ export class Editor {
       const line = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: '#ffffff', depthTest: false, transparent: true, opacity: i === this.thing ? 1 : 0.35 }));
       line.renderOrder = 9;
       this.marks.add(line);
-      // The roof hides the garage door from above, so a bar shows where it is.
-      const d = doorOf(t);
-      if (!d) return;
-      const bar = new THREE.Mesh(new THREE.PlaneGeometry(d.width * FT, 9).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#ffffff', depthTest: false, transparent: true, opacity: i === this.thing ? 1 : 0.6 })), [x, z] = outOf(t, d.at, t.depth_ft / 2);
-      bar.position.set(x * FT, HEIGHT, z * FT);
-      bar.rotation.y = THREE.MathUtils.degToRad(-t.turn_deg);
-      bar.renderOrder = 9;
-      this.marks.add(bar);
     });
     const t = this.things()[this.thing];
     this.handles.show(this.hasHandles() ? this.area() ?? t : null, this.point, t && !this.area() ? handlesOf(t) : null);
@@ -655,7 +646,7 @@ export class Editor {
       group: `${Click} plants one by one, or drag a box around them. Then drag one of them to move them all.${touch ? '' : ' Hold Shift to add a box to the selection.'}`,
       plant: this.brush == null ? `${Click} the ground to add a plant.${touch ? '' : ' The ring is its garden spacing. A red ring is closer to another plant than usual.'}` : 'Drag on the ground to paint a drift. The plants keep their garden spacing and stay clear of other plants. To move the view, ' + (touch ? 'use two fingers.' : 'drag with the right button.'), bed: this.shape === 'freehand' ? `Draw the edge of the bed with ${touch ? 'your finger' : 'the mouse'}, all the way around. The page makes the line smooth.${touch ? ' Zoom in with two fingers first for a small bed.' : ''}` : `Choose a shape. Then drag on the ground to set its size, or ${click} once for a bed of ${TAP_BED.join(' × ')} ft.`, thing: kindHint(this.kind, this.shape, touch) }[this.tool];
     const thing = this.things()[this.thing], area = this.area();
-    if (this.hasHandles()) this.hint.textContent = area ? `Drag a square or a circle to change the edge. A + adds a point. The arrows move the ${thing ? 'area' : 'bed'}.` : { fence: 'Drag a square to move one end. The arrows move the fence.', building: `Drag a square to change its size. The arrows move it${thing && doorOf(thing) ? ', and the small arrows move the garage door along its wall' : ''}.`, tree: 'The arrows move the tree.' }[groupOf(thing.kind)];
+    if (this.hasHandles()) this.hint.textContent = area ? `Drag a square or a circle to change the edge. A + adds a point. The arrows move the ${thing ? 'area' : 'bed'}.` : { fence: 'Drag a square to move one end. The arrows move the fence.', building: 'Drag a square to change its size. The arrows move it.', tree: 'The arrows move the tree.' }[groupOf(thing.kind)];
     if (this.near) this.hint.textContent = `Choose how it looks. ${touch ? 'Two fingers turn the view.' : 'Drag to turn the view.'}`;
     const shapes = (active, act, more = []) => el('div', { className: 'tools shapes', role: 'group', ariaLabel: 'Shape' }, ...[...more, ...Object.entries(SHAPES)].map(([k, [text]]) => button(text, () => act(k), { className: k === active ? 'active' : '' })));
     if (this.tool === 'thing') kids.push(kindRow(this.kind, (k) => { this.kind = k; this.drawPanel(); }));

@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { FT, mat } from './site.js';
 import { makeRng } from '../rng.js';
 import { outlineOf } from '../shape.js';
-import { COLORS, doorOf, groupOf, leavesOn } from '../things.js';
+import { COLORS, groupOf, leavesOn } from '../things.js';
 
 const colorOf = (field, key) => COLORS[field][key][1];
 const shade = (mesh) => { mesh.castShadow = mesh.receiveShadow = true; return mesh; };
@@ -131,7 +131,6 @@ function building(t) {
   g.position.set(t.x_ft * FT, 0, t.z_ft * FT);
   g.rotation.y = THREE.MathUtils.degToRad(-t.turn_deg);
   const wallMat = mat(colorOf('wall', t.wall), { map: picture(`wall${t.siding}`), shadowSide: THREE.DoubleSide }), roofMat = mat(colorOf('roof_color', t.roof_color), { map: picture('roof'), side: THREE.DoubleSide });
-  const trim = mat('#f2f0ea'), glass = mat('#3d4a54', { roughness: 0.35 }), door = mat(t.kind === 'shed' ? '#efece4' : '#7d4a3a');
 
   // The walls and the roof stand in a frame with the ridge along x. A turned roof turns that frame by 90 degrees.
   // The ridge follows the long side of the building.
@@ -175,32 +174,6 @@ function building(t) {
   const body = blocker(new THREE.BoxGeometry(W, H, D), 0, H / 2, 0);
   g.add(body);
   blocks.push(body);
-
-  // Doors and windows: thin boxes on the walls. The front is at +z.
-  const panes = [], trims = [], doors = [], whites = [];
-  const put = (list, face, x, y, w, h, out) => {
-    const [turn, far] = { front: [0, D / 2], back: [Math.PI, D / 2], right: [Math.PI / 2, W / 2], left: [-Math.PI / 2, W / 2] }[face], s = Math.sin(turn), c = Math.cos(turn);
-    list.push([w, h, 2, x * c + (far + out - 1) * s, y, -x * s + (far + out - 1) * c, turn]);
-  };
-  const isShed = t.kind === 'shed', taken = [];
-  const own = t.kind === 'garage', high = Math.min(7.2 * FT, H - 8), gate = doorOf(t), garage = gate ? gate.width * FT : 0, garageX = gate ? gate.at * FT : 0;
-  if (garage > 0) { put(whites, 'front', garageX, high / 2, garage, high, 0.8); for (let i = 1; i < 4; i++) put(trims, 'front', garageX, (i * high) / 4, garage, 0.8, 1.2); taken.push([garageX - garage / 2, garageX + garage / 2]); }
-  // The front door is in the longer part of the wall beside the garage door.
-  const free = !garage ? [-W / 2, W / 2] : garageX > 0 ? [-W / 2, garageX - garage / 2] : [garageX + garage / 2, W / 2], doorX = (free[0] + free[1]) / 2, doorW = Math.min(isShed ? 48 : 38, W * 0.5, free[1] - free[0] - 12), doorH = Math.min(82, H * 0.88);
-  if (!own && doorW > 20) { put(trims, 'front', doorX, doorH / 2, doorW + 7, doorH + 4, 0.4); put(doors, 'front', doorX, doorH / 2, doorW, doorH, 0.9);
-  taken.push([doorX - doorW / 2 - 6, doorX + doorW / 2 + 6]); }
-  const floors = isShed || own ? 1 : Math.max(1, Math.round(t.height_ft / 9.5));
-  const [ww, wh, every] = isShed ? [22, 26, 90] : [36, 52, 110];
-  for (const [face, wide] of [['front', W], ['back', W], ['left', D], ['right', D]]) {
-    const n = Math.floor((wide - 24) / every) || (wide > ww + 40 ? 1 : 0);
-    for (let f = 0; f < floors; f++) for (let i = 0; i < n; i++) {
-      const x = ((i + 0.5) / n - 0.5) * wide, y = (f + 0.56) * (H / floors) + 2;
-      if ((own && face === 'front') || y + wh / 2 > H - 4 || (face === 'front' && !f && taken.some(([p, q]) => x + ww / 2 > p - 6 && x - ww / 2 < q + 6))) continue;
-      put(trims, face, x, y, ww + 7, wh + 7, 0.4); put(panes, face, x, y, ww, wh, 0.8);
-      put(trims, face, x, y, ww, 1.6, 1.1);
-    }
-  }
-  for (const [list, m] of [[panes, glass], [trims, trim], [doors, door], [whites, mat('#e9e6dd')]]) if (list.length) g.add(boxes(list, m));
   return { group: g, blocks };
 }
 

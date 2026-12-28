@@ -64,19 +64,7 @@ export function buildSite(scene, Y) {
     const house = makeHouse();
     site.add(house);
     {
-      // Details on the front wall, to match the street photo: garage door, front door, windows, porch.
-      const h = Y.house, zf = hd * FT + 0.6;
-      const panel = (x0, x1, y0, y1, color) => {
-        const m = new THREE.Mesh(new THREE.PlaneGeometry((x1 - x0) * FT, (y1 - y0) * FT), mat(color));
-        m.position.set(((x0 + x1) / 2) * FT, ((y0 + y1) / 2) * FT, zf);
-        m.receiveShadow = true;
-        house.add(m);
-      };
-      panel(h.garage_door.x0_ft, h.garage_door.x1_ft, 0, h.garage_door.height_ft, '#f1efe8');
-      panel(h.front_door.x_ft, h.front_door.x_ft + h.front_door.width_ft, 0.2, h.front_door.height_ft, '#7a2f2a');
-      panel(10, 16, 2.5, 7, '#39424a');
-      for (const x of [5, 10, 15]) panel(x, x + 3, 12, 16.5, '#39424a');
-      panel(-12, -6, 12, 16, '#39424a');
+      const h = Y.house;
       // Solar panels on the left roof slope (front half), as in the photo.
       const rise = (h.ridge_ft - h.eave_ft) * FT, slope = Math.atan2(rise, hw * FT);
       const sp = box(Math.hypot(hw * FT, rise) * 0.7, 2, hd * FT * 0.9, '#1f2733', -hw * FT * 0.5, h.eave_ft * FT + rise * 0.5 + 6, hd * FT * 0.45, { shadow: false });
