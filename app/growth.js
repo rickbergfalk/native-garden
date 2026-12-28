@@ -21,26 +21,28 @@ import { sizeAt, lightAt, overlap, smooth } from './footprint.js';
 // Index: the score in the data file, 1 to 5. A score that nobody has researched counts as 3.
 const SHOOTS = [0, 0.05, 0.2, 0.5, 1, 1.4]; // root shoots of one plant in a year, by aggressiveness
 const SHOOT_REACH_IN = [0, 3, 5, 8, 14, 26]; // how far past its own edge most shoots come up
-const SEEDLINGS = [0, 3, 6, 10, 15, 20]; // seedlings that one long-lived plant tries to start in a year, by self_seeding. Most find no room or no light.
+const SEEDLINGS = [0, 5, 10, 16, 24, 32]; // seedlings that one long-lived plant tries to start in a year, by self_seeding. Most find no room or no light.
 const EASE = [0, 0.6, 0.8, 1, 1.1, 1.2]; // a small factor, because self_seeding already shows part of it
-const SHORT_LIVED = 2, ANNUAL = 1.5; // times as many seedlings, because they live only by seed
-const REACH_IN = { seed_wind: 72, seed_animal: 40, seed_explosive: 30, seed_gravity: 16 }; // how far most of the seed goes
+const SHORT_LIVED = 2, ANNUAL = 1; // times as many seedlings. A short-lived plant lives only by seed
+const REACH_IN = { seed_wind: 72, seed_animal: 40, seed_explosive: 30, seed_gravity: 24 }; // how far most of the seed goes
 export const BY_ROOTS = ['rhizome', 'stolon', 'root_sprout'];
-const ROOT_AGE = 3; // a plant sends its first shoots in the spring of this year of its life
+const RUNNERS = 2; // times as many shoots by stolons: they root in many places along the ground
+const ROOT_AGE = 2; // a plant sends its first shoots in the spring of this year of its life
 const BANK_YEARS = 3; // seed of a dead plant stays alive in the soil this long, and half of it is lost each year
 // The light on the soil (0..1) at which none and all of the new plants live. A root shoot gets food from its parent. An annual
 // starts from seed each spring, so it needs the most: annuals fill a young garden, and fade when the long-lived plants close it.
 const LIGHT = { roots: [0.2, 0.7], seed: [0.4, 0.9], annual: [0.7, 1] };
 // A new plant keeps this far from the ground of each neighbor, as a share of its own full foliage: it needs room to grow.
-const OWN_ROOM = { roots: 0.25, seed: 0.35, short: 0.6, annual: 0.9 };
+const OWN_ROOM = { roots: 0.25, mat: -0.3, seed: 0.2, short: 0.25, annual: 0.9 }; // mat: stolons knit one plant into the next
 // Many plants of its own kind this close make a seedling live less often. So one good seeder does not take the whole bed.
 const KIN_NEAR_IN = 30, KIN_LOSS = 0.5;
 // Crowding. PRESS: how much the pressure of the neighbors counts. The strength (vigor, 0..1) goes this share of the way to its new value in a year.
 const SUITS = 1.2; // a plant that suits the soil better presses this much more on one that does not suit it
 const FREE = 1.4, PRESS = 2.1, PACE = 0.3, GIVES_WAY = 0.3, KIN = 0.5; // KIN: plants of one species share the ground
-export const MOST_PLANTS = 400; // no new plants above this number, so that a phone can draw the garden
+export const MOST_PLANTS = 1000; // no new plants above this number, so that a phone can draw the garden. It fills about 700 square feet of small plants
 const value = (fact) => fact?.value ?? null;
-const methods = (plant) => value(plant.simulation?.spread_methods) || [];
+// A plant with no facts about its spread drops its seed close by, like most plants. (The public site is without the facts of some sources.)
+const methods = (plant) => value(plant.simulation?.spread_methods) ?? ['seed_gravity'];
 const score = (plant, key) => value(plant.simulation?.[key]) ?? 3;
 
 // The seedlings of one long-lived plant in a year, and how far they go (inches).
@@ -52,7 +54,7 @@ export function seedOf(plant) {
 export function shootsOf(plant) {
   if (!methods(plant).some((m) => BY_ROOTS.includes(m))) return { count: 0, reach: 0 };
   const a = score(plant, 'aggressiveness');
-  return { count: SHOOTS[a], reach: SHOOT_REACH_IN[a] };
+  return { count: SHOOTS[a] * (methods(plant).includes('stolon') ? RUNNERS : 1), reach: SHOOT_REACH_IN[a] };
 }
 
 // How much two species agree on soil moisture: 1 for the same needs, 0 for none in common.
@@ -115,7 +117,8 @@ export function growth(first, years, { dataOf, sizeOf, calOf, isOpen = () => tru
       if (standing.length >= MOST_PLANTS) break;
       const ground = isOpen(t.x, t.z);
       if (!ground || (ground === 'mulch' && t.by === 'seed')) continue;
-      const way = t.by === 'roots' ? 'roots' : of.annual ? 'annual' : 'seed', room = OWN_ROOM[way === 'seed' && of.short ? 'short' : way] * of.full;
+      const way = t.by === 'roots' ? 'roots' : of.annual ? 'annual' : 'seed';
+      const room = OWN_ROOM[way === 'seed' && of.short ? 'short' : way === 'roots' && methods(of.data).includes('stolon') ? 'mat' : way] * of.full;
       let light = 1, kin = 0;
       for (const p of near.at(t.x, t.z)) {
         const d = Math.hypot(p.x - t.x, p.z - t.z);
