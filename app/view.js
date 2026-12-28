@@ -3,7 +3,7 @@
 //     or 'grows' (plants spread by roots and seed over open soil, and short-lived plants die; see growth.js)
 const KEY = 'plant-view';
 export const CHOICES = {
-  lives: [['planted', 'As planted'], ['grows', 'Grows and spreads']],
+  lives: [['grows', 'Grows and spreads'], ['planted', 'As planted']], // the first one is the default
 };
 const OLD = { return: 'planted', dieoff: 'grows', reseed: 'grows' }; // names from before 2026-12-27, in saved choices and links
 const valid = (k, v) => CHOICES[k].some(([x]) => x === v);
