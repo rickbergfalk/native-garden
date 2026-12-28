@@ -92,12 +92,12 @@ export class PlantField {
     if (!this.chunks.has(key)) this.chunks.set(key, { spots: new Set(), dirty: false, mesh: null, wait: 0, box: new THREE.Box3() });
     s.chunk = this.chunks.get(key);
     s.chunk.spots.add(s);
-    s.chunk.dirty = true;
+    if (s.group) s.chunk.dirty = true; // a plant with nothing to draw changes no mesh
   }
 
   leave(s) {
     s.chunk.spots.delete(s);
-    s.chunk.dirty = true;
+    if (s.group) s.chunk.dirty = true;
   }
 
   place(s) {
@@ -180,6 +180,7 @@ export class PlantField {
   }
 
   rebuild(s) {
+    const had = !!s.group;
     if (s.group) disposeMerged(s.group);
     s.group = null;
     if (!s.next.gone) {
@@ -192,7 +193,7 @@ export class PlantField {
     s.key = s.nextKey;
     s.since = null;
     this.pending.delete(s);
-    s.chunk.dirty = true;
+    if (had || s.group) s.chunk.dirty = true;
   }
 
   merge(c) {

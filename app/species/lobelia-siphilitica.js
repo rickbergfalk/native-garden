@@ -70,7 +70,7 @@ export function buildPlant(P, plant, seed, looks = null, state = BLOOM) {
     }
 
     for (let i = 0, most = stemCount(S.first_bloom_stems, P.stems, bloomYear, P.stem_years); i < most; i++) {
-      const rng = makeRng(seed * 101 + i), far = Math.sqrt(i / P.stems), yaw = turned + i * GOLDEN + rng.uniform(-0.4, 0.4), h = H * (i ? rng.uniform(...P.stem_height_share) : 1) * (bloomYear === 1 ? S.first_bloom_height : 1), lean = R * far * rng.uniform(0.3, 0.75) + rng.uniform(-0.6, 0.6), sway = rng.uniform(-1, 1) * P.stem_sway * h, falls = rng.next(), lag = i ? rng.uniform(...P.stem_lag) : 0, shade = rng.uniform(0.92, 1.08);
+      const rng = makeRng(seed * 101 + i), far = Math.sqrt(i / P.stems), yaw = turned + i * GOLDEN + rng.uniform(-0.4, 0.4), h = H * (i ? rng.uniform(...P.stem_height_share) : 1) * (bloomYear === 1 ? S.first_bloom_height : 1), lean = R * far * rng.uniform(...P.reach_share) + rng.uniform(-0.6, 0.6), sway = rng.uniform(-1, 1) * P.stem_sway * h, falls = rng.next(), lag = i ? rng.uniform(...P.stem_lag) : 0, shade = rng.uniform(0.92, 1.08);
       if (decay > 0.15 + 0.6 * falls) continue; // The old stems break off one by one.
       const x = old ? 9 : clock - lag, g = old ? 1 : ease(ramp(-1, -0.2, x)), zone = P.spike_share * rng.uniform(0.85, 1.1), front = old ? 1 : clamp01(x / P.open_span), above = P.bud_crowding, place = (u) => (u < front ? u : front + (u - front) * above), stretch = place(1); // The buds above the last open flower (front) stand close together in a knob. The spike lengthens while its flowers open.
       const top = (1 - zone) * g + zone * stretch * g;

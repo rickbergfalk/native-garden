@@ -9,7 +9,8 @@ export const COLUMNS = MONTH_START.flatMap((d) => [d + 4, d + 14, d + 24]); // t
 export function yearOfColor(plants, age) {
   const groups = Map.groupBy(plants, (p) => p.plant);
   const rows = [...groups].map(([plant, list]) => {
-    const share = (test) => COLUMNS.map((day) => list.filter((p) => test(plantState(p.cal, day, age - (p.born ?? 1) + 1))).length / list.length);
+    const states = COLUMNS.map((day) => list.map((p) => plantState(p.cal, day, age - (p.born ?? 1) + 1)));
+    const share = (test) => states.map((all) => all.filter(test).length / list.length);
     return {
       plant, count: list.length,
       bloom: share((st) => !st.dead && st.head >= 2 && st.head < 4),

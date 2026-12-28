@@ -371,8 +371,8 @@ function advanceDays(n) {
     addYearOption(state.age);
     $('age').value = state.age;
     showNewPlants();
-    showStrip();
-    countLost();
+    // The colors of the year and the counts take time, so they come a moment later, not all in one frame.
+    setTimeout(showStrip, 60); setTimeout(countLost, 120);
   }
   state.date = dateOfDay(day);
   showDate();
